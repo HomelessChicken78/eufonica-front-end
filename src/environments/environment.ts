@@ -1,5 +1,6 @@
 export const environment = {
   production: true,
+  apiUrl: 'http://localhost:8080/api',
   cognito: {
     issuer: 'https://cognito-idp.eu-south-1.amazonaws.com/eu-south-1_rpMtC6rUt',
     clientId: '5muonm5hnms06at4d8s7m2ibkr',
