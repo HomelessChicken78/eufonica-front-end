@@ -15,9 +15,14 @@ export class Auth {
     redirectUri: environment.cognito.redirectUri,
     responseType: 'code',
     scope: 'openid email',
+    strictDiscoveryDocumentValidation: false
   };
 
-  constructor(private oAuthService: OAuthService, private http: HttpClient, private router: Router) {
+  constructor(
+    private oAuthService: OAuthService,
+    private http: HttpClient,
+    private router: Router,
+  ) {
     this.oAuthService.configure(this.authConfig);
   }
 
@@ -34,7 +39,7 @@ export class Auth {
           if (body?.reason === 'IDENTITY_NOT_RECOGNIZED') {
             this.router.navigate(['/signup']);
           }
-        }
+        },
       });
     } else {
       this.oAuthService.initCodeFlow();
