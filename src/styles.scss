@@ -1,2 +1,7 @@
 /* You can add global styles to this file, and also import other style files */
 @use './material-theme' as material-theme;
+
+:root {
+  --mat-sys-secondary: #009d9d;
+  --mat-sys-secondary-text-color: #71fafa
+}
