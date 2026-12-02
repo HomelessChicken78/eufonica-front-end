@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
 import { environment } from '../../environments/environment';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
@@ -15,8 +15,11 @@ export class Auth {
     redirectUri: environment.cognito.redirectUri,
     responseType: 'code',
     scope: 'openid email',
-    strictDiscoveryDocumentValidation: false
+    strictDiscoveryDocumentValidation: false,
   };
+
+  private _isLoggedIn = signal(false);
+  public readonly isLoggedIn = this._isLoggedIn.asReadonly();
 
   constructor(
     private oAuthService: OAuthService,
@@ -33,7 +36,7 @@ export class Auth {
   login() {
     if (this.oAuthService.hasValidAccessToken()) {
       this.http.get('/users/me').subscribe({
-        next: () => {},
+        next: () => {this._isLoggedIn.set(true)},
         error: (err: HttpErrorResponse) => {
           const body = err.error as GeneralErrorResponse | null;
           if (body?.reason === 'IDENTITY_NOT_RECOGNIZED') {

@@ -10,7 +10,7 @@ import { Auth } from '../../auth/auth';
   styleUrl: './header.css',
 })
 export class Header {
-  constructor(private auth: Auth) {}
+  constructor(public auth: Auth) {}
 
   login() {
     this.auth.login();

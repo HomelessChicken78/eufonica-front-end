@@ -1,4 +1,7 @@
 <mat-toolbar class="toolbar">
   <span style="font-weight: 1000">Eufonica</span>
-  <button matButton="filled" class="button" (click)="login()">Accedi</button>
+
+  @if (!auth.isLoggedIn()) {
+    <button matButton="filled" class="button" (click)="login()">Accedi</button>
+  }
 </mat-toolbar>
