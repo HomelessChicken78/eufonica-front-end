@@ -1,0 +1,10 @@
+.toolbar {
+  background-color: var(--mat-sys-primary);
+  display: flex;
+  justify-content: space-between;
+  color: var(--mat-sys-secondary-text-color)
+}
+
+.button {
+  background-color: var(--mat-sys-secondary) !important;
+}
