@@ -27,7 +27,7 @@ export class Auth {
   }
 
   async initLogin() {
-    await this.oAuthService.loadDiscoveryDocumentAndTryLogin();
+    return await this.oAuthService.loadDiscoveryDocumentAndTryLogin();
   }
 
   login() {
