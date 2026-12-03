@@ -15,8 +15,9 @@ export class App implements OnInit {
   constructor(private auth: Auth) {}
 
   async ngOnInit() {
-    const loggedInViaRedirect = await this.auth.initLogin();
-    if (loggedInViaRedirect) {
+    const hasAuthCode = new URLSearchParams(window.location.search).has('code');
+    await this.auth.initLogin();
+    if (hasAuthCode) {
       this.auth.login();
     }
   }
