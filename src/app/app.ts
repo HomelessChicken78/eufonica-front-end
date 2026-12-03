@@ -15,10 +15,9 @@ export class App implements OnInit {
   constructor(private auth: Auth) {}
 
   async ngOnInit() {
-    const hasAuthCode = new URLSearchParams(window.location.search).has('code');
-    await this.auth.initLogin();
-    if (hasAuthCode) {
-      this.auth.login();
+    const isReturningFromCognito = new URLSearchParams(window.location.search).has('code');
+    if (isReturningFromCognito) {
+      await this.auth.login();
     }
   }
 }

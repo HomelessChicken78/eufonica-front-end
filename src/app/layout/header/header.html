@@ -4,4 +4,9 @@
   @if (!auth.isLoggedIn()) {
     <button matButton="filled" class="button" (click)="login()">Accedi</button>
   }
+  @else {
+    <button matButton="filled" style="background-color: red" (click)="auth.logout()">
+      <mat-icon>logout</mat-icon>Esci
+    </button>
+  }
 </mat-toolbar>

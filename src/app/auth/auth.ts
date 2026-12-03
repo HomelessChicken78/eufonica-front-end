@@ -1,6 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { AuthConfig, OAuthService } from 'angular-oauth2-oidc';
-import { environment } from '../../environments/environment';
+import { signInWithRedirect, signOut, fetchAuthSession } from 'aws-amplify/auth';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { GeneralErrorResponse } from '../core/models/general-error-response';
@@ -9,34 +8,21 @@ import { GeneralErrorResponse } from '../core/models/general-error-response';
   providedIn: 'root',
 })
 export class Auth {
-  private authConfig: AuthConfig = {
-    issuer: environment.cognito.issuer,
-    clientId: environment.cognito.clientId,
-    redirectUri: environment.cognito.redirectUri,
-    responseType: 'code',
-    scope: 'openid email',
-    strictDiscoveryDocumentValidation: false,
-  };
-
   private _isLoggedIn = signal(false);
   public readonly isLoggedIn = this._isLoggedIn.asReadonly();
 
   constructor(
-    private oAuthService: OAuthService,
     private http: HttpClient,
     private router: Router,
-  ) {
-    this.oAuthService.configure(this.authConfig);
-  }
+  ) {}
 
-  async initLogin() {
-    return await this.oAuthService.loadDiscoveryDocumentAndTryLogin();
-  }
-
-  login() {
-    if (this.oAuthService.hasValidAccessToken()) {
+  async login() {
+    const session = await fetchAuthSession();
+    if (session.tokens !== undefined) {
       this.http.get('/users/me').subscribe({
-        next: () => {this._isLoggedIn.set(true)},
+        next: () => {
+          this._isLoggedIn.set(true);
+        },
         error: (err: HttpErrorResponse) => {
           const body = err.error as GeneralErrorResponse | null;
           if (body?.reason === 'IDENTITY_NOT_RECOGNIZED') {
@@ -45,7 +31,12 @@ export class Auth {
         },
       });
     } else {
-      this.oAuthService.initCodeFlow();
+      signInWithRedirect();
     }
+  }
+
+  async logout() {
+    await signOut();
+    this._isLoggedIn.set(false);
   }
 }
