@@ -1,9 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButton } from '@angular/material/button';
 import { Auth } from '../../auth/auth';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
+import { NavigationEnd, Router } from '@angular/router';
+import { filter } from 'rxjs';
 
 @Component({
   selector: 'app-header',
@@ -12,7 +14,18 @@ import { TranslatePipe } from '@ngx-translate/core';
   styleUrl: './header.css',
 })
 export class Header {
-  constructor(public auth: Auth) {}
+  isOnSignupPage = signal(false);
+
+  constructor(
+    public auth: Auth,
+    private router: Router,
+  ) {
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd)
+    ).subscribe(() => {
+      this.isOnSignupPage.set(this.router.url === '/signup');
+    });
+  }
 
   login() {
     this.auth.login();
