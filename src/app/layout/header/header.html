@@ -2,11 +2,11 @@
   <span style="font-weight: 1000">Eufonica</span>
 
   @if (!auth.isLoggedIn()) {
-    <button matButton="filled" class="button" (click)="login()">Accedi</button>
+    <button matButton="filled" class="button" (click)="login()">{{ 'auth.login' | translate }}</button>
   }
   @else {
     <button matButton="filled" style="background-color: red" (click)="auth.logout()">
-      <mat-icon>logout</mat-icon>Esci
+      <mat-icon>logout</mat-icon>{{ 'auth.logout' | translate }}
     </button>
   }
 </mat-toolbar>
