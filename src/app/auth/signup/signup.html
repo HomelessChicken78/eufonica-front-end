@@ -1,1 +1,77 @@
-<p>signup works!</p>
+<form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="form">
+  <h1 class="form-title">{{ 'auth.loginForm.welcomeTitle' | translate }}</h1>
+  <mat-form-field subscriptSizing="dynamic">
+    <mat-label>{{ 'auth.loginForm.displayName' | translate }}</mat-label>
+    <input matInput formControlName="displayName" />
+    @if (signupForm.controls.displayName.invalid && signupForm.controls.displayName.touched) {
+      <mat-error class="form-error"><mat-icon>error</mat-icon>
+        @if (signupForm.controls.displayName.hasError('required')) {
+          {{ 'shared.errorMessages.required' | translate }}
+        }
+        @if (signupForm.controls.displayName.hasError('minlength')) {
+          {{ 'shared.errorMessages.minLength' | translate: { min: 4 } }}
+        }
+        @if (signupForm.controls.displayName.hasError('maxlength')) {
+          {{ 'shared.errorMessages.maxLength' | translate: { max: 20 } }}
+        }
+        @if (signupForm.controls.displayName.hasError('pattern')) {
+          {{ 'shared.errorMessages.illegalCharacters.onlyAlphanumeric' | translate }}
+        }
+      </mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field subscriptSizing="dynamic">
+    <mat-label>{{ 'auth.loginForm.firstName' | translate }}</mat-label>
+    <input matInput formControlName="firstName" />
+    @if (signupForm.controls.firstName.invalid && signupForm.controls.firstName.touched) {
+      <mat-error class="form-error"><mat-icon>error</mat-icon>
+        @if (signupForm.controls.firstName.hasError('minlength')) {
+          {{ 'shared.errorMessages.minLength' | translate: { min: 4 } }}
+        }
+        @if (signupForm.controls.firstName.hasError('maxlength')) {
+          {{ 'shared.errorMessages.maxLength' | translate: { max: 20 } }}
+        }
+        @if (signupForm.controls.firstName.hasError('pattern')) {
+          {{ 'shared.errorMessages.illegalCharacters.onlyLetters' | translate }}
+        }
+      </mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field subscriptSizing="dynamic">
+    <mat-label>{{ 'auth.loginForm.middleName' | translate }}</mat-label>
+    <input matInput formControlName="middleName" />
+    <mat-error class="form-error"><mat-icon>error</mat-icon>
+      @if (signupForm.controls.middleName.hasError('minlength')) {
+        {{ 'shared.errorMessages.minLength' | translate: { min: 4 } }}
+      }
+      @if (signupForm.controls.middleName.hasError('maxlength')) {
+        {{ 'shared.errorMessages.maxLength' | translate: { max: 20 } }}
+      }
+      @if (signupForm.controls.middleName.hasError('pattern')) {
+        {{ 'shared.errorMessages.illegalCharacters.onlyLetters' | translate }}
+      }
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field subscriptSizing="dynamic">
+    <mat-label>{{ 'auth.loginForm.lastName' | translate }}</mat-label>
+    <input matInput formControlName="lastName" />
+    <mat-error class="form-error"><mat-icon>error</mat-icon>
+      @if (signupForm.controls.lastName.hasError('minlength')) {
+        {{ 'shared.errorMessages.minLength' | translate: { min: 4 } }}
+      }
+      @if (signupForm.controls.lastName.hasError('maxlength')) {
+        {{ 'shared.errorMessages.maxLength' | translate: { max: 20 } }}
+      }
+      @if (signupForm.controls.lastName.hasError('pattern')) {
+        {{ 'shared.errorMessages.illegalCharacters.onlyLetters' | translate }}
+      }
+    </mat-error>
+  </mat-form-field>
+
+  <button matButton="filled" class="button" style="margin-top: 2rem" type="submit" [disabled]=signupForm.invalid>
+    {{ 'auth.signup' | translate }}
+  </button>
+</form>

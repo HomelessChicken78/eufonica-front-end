@@ -1,6 +1,26 @@
 {
   "auth": {
     "login": "Accedi",
-    "logout": "Esci"
+    "logout": "Esci",
+    "signup": "Iscriviti",
+    "loginForm": {
+      "welcomeTitle": "BENVENUTO IN EUFONICA !",
+      "displayName": "Nome visualizzato",
+      "firstName": "Nome",
+      "middleName": "Secondo nome",
+      "lastName": "Cognome"
+    }
+  },
+  "shared": {
+    "sendButton": "Invia",
+    "errorMessages": {
+      "required": "Questo campo è obbligatorio.",
+      "minLength": "Deve contenere almeno {{min}} caratteri.",
+      "maxLength": "Non deve superare {{max}} caratteri.",
+      "illegalCharacters": {
+        "onlyAlphanumeric": "Può contenere solo lettere, numeri e trattini bassi (_).",
+        "onlyLetters": "Può contenere solo lettere."
+      }
+    }
   }
 }
