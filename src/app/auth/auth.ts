@@ -16,12 +16,16 @@ export class Auth {
     private router: Router,
   ) {}
 
+  markAsLoggedIn() {
+    this._isLoggedIn.set(true);
+  }
+
   async login() {
     const session = await fetchAuthSession();
     if (session.tokens !== undefined) {
       this.http.get('/users/me').subscribe({
         next: () => {
-          this._isLoggedIn.set(true);
+          this.markAsLoggedIn();
         },
         error: (err: HttpErrorResponse) => {
           const body = err.error as GeneralErrorResponse | null;

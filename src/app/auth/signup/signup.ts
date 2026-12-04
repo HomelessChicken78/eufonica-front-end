@@ -10,6 +10,7 @@ import { SignupRequest } from '../models/signup-request';
 import { GeneralErrorResponse } from '../../core/models/general-error-response';
 import { finalize } from 'rxjs';
 import { Router } from '@angular/router';
+import { Auth } from '../auth';
 
 @Component({
   selector: 'app-signup',
@@ -55,6 +56,7 @@ export class Signup {
 
   constructor(
     private http: HttpClient,
+    private auth: Auth,
     private router: Router,
     private toast: NgxMatToastService,
     private translate: TranslateService,
@@ -79,7 +81,10 @@ export class Signup {
           }),
         )
         .subscribe({
-          next: () => {this.router.navigate(['/home']);},
+          next: () => {
+            this.auth.markAsLoggedIn();
+            this.router.navigate(['/home']);
+          },
           error: (err: HttpErrorResponse) => {
             const body = err.error as GeneralErrorResponse | null;
             const reason = body?.reason;
