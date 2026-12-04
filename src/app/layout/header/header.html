@@ -1,5 +1,5 @@
 <mat-toolbar class="toolbar">
-  <span style="font-weight: 1000">Eufonica</span>
+  <img src="/Header_logo.png" alt="Logo" style="max-width: 180px; height: auto;">
 
   @if (!auth.isLoggedIn() && !isOnSignupPage()) {
     <button matButton="filled" class="button" (click)="login()">{{ 'auth.login' | translate }}</button>
