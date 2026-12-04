@@ -8,7 +8,12 @@
       "displayName": "Display Name",
       "firstName": "First Name",
       "middleName": "Middle Name",
-      "lastName": "Last Name"
+      "lastName": "Last Name",
+      "errorMessages": {
+        "reservedDisplayName": "Display name cannot be {{displayName}}.",
+        "displayNameAlreadyInUse": "Display name {{displayName}} is already in use.",
+        "alreadySignedUp": "You are already logged in."
+      }
     }
   },
   "shared": {
@@ -20,7 +25,8 @@
       "illegalCharacters": {
         "onlyAlphanumeric": "Can only contain letters, numbers and underscores.",
         "onlyLetters": "Can only contain letters."
-      }
+      },
+      "unexpected": "An unexpected error occurred."
     }
   }
 }

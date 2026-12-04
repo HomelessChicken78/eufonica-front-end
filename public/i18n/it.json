@@ -8,7 +8,12 @@
       "displayName": "Nome visualizzato",
       "firstName": "Nome",
       "middleName": "Secondo nome",
-      "lastName": "Cognome"
+      "lastName": "Cognome",
+      "errorMessages": {
+        "reservedDisplayName": "Il nome visualizzato non può essere {{displayName}}.",
+        "displayNameAlreadyInUse": "Nome visualizzato già in utilizzo da un altro utente.",
+        "alreadySignedUp": "Sei già registrato/a."
+      }
     }
   },
   "shared": {
@@ -20,7 +25,8 @@
       "illegalCharacters": {
         "onlyAlphanumeric": "Può contenere solo lettere, numeri e trattini bassi (_).",
         "onlyLetters": "Può contenere solo lettere."
-      }
+      },
+      "unexpected": "Errore sconosciuto."
     }
   }
 }

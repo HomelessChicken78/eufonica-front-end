@@ -1,9 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatFormField, MatInput, MatLabel, MatError } from '@angular/material/input';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { NgxMatToastService } from 'ngx-mat-toast';
+import { SignupRequest } from '../models/signup-request';
+import { GeneralErrorResponse } from '../../core/models/general-error-response';
+import { finalize } from 'rxjs';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-signup',
@@ -45,9 +51,64 @@ export class Signup {
     ]),
   });
 
+  isSubmitting = signal(false);
+
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+    private toast: NgxMatToastService,
+    private translate: TranslateService,
+  ) {}
+
   onSubmit() {
     if (this.signupForm.valid) {
-      console.log('Funzia');
+      this.isSubmitting.set(true);
+
+      const request: SignupRequest = {
+        displayName: this.signupForm.value.displayName!,
+        firstName: this.signupForm.value.firstName || undefined,
+        middleName: this.signupForm.value.middleName || undefined,
+        lastName: this.signupForm.value.lastName || undefined,
+      };
+
+      this.http
+        .post('/auth/signup', request)
+        .pipe(
+          finalize(() => {
+            this.isSubmitting.set(false);
+          }),
+        )
+        .subscribe({
+          next: () => {this.router.navigate(['/home']);},
+          error: (err: HttpErrorResponse) => {
+            const body = err.error as GeneralErrorResponse | null;
+            const reason = body?.reason;
+
+            switch (reason) {
+              case 'RESERVED_DISPLAY_NAME':
+                this.toast.error(
+                  this.translate.instant('auth.loginForm.errorMessages.reservedDisplayName', {
+                    displayName: this.signupForm.value.displayName,
+                  }),
+                );
+                break;
+              case 'DISPLAY_NAME_ALREADY_IN_USE':
+                this.toast.error(
+                  this.translate.instant('auth.loginForm.errorMessages.displayNameAlreadyInUse', {
+                    displayName: this.signupForm.value.displayName,
+                  }),
+                );
+                break;
+              case 'ALREADY_SIGNED_UP':
+                this.toast.error(
+                  this.translate.instant('auth.loginForm.errorMessages.alreadySignedUp'),
+                );
+                break;
+              default:
+                this.toast.error(this.translate.instant('shared.errorMessages.unexpected'));
+            }
+          },
+        });
     }
   }
 }

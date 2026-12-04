@@ -71,7 +71,7 @@
     </mat-error>
   </mat-form-field>
 
-  <button matButton="filled" class="button" style="margin-top: 2rem" type="submit" [disabled]=signupForm.invalid>
+  <button matButton="filled" class="button" style="margin-top: 2rem" type="submit" [disabled]="signupForm.invalid || isSubmitting()">
     {{ 'auth.signup' | translate }}
   </button>
 </form>
