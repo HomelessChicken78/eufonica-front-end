@@ -10,6 +10,8 @@ import { MatTab, MatTabChangeEvent, MatTabGroup } from '@angular/material/tabs';
 import { SongService } from '../songs/song-service';
 import { PlaylistService } from '../playlists/playlist-service';
 import { NgxMatToastService } from 'ngx-mat-toast';
+import { AlbumService } from '../albums/album-service';
+import { ArtistService } from '../artists/artist-service';
 
 @Component({
   selector: 'app-catalog-home',
@@ -40,6 +42,8 @@ export class CatalogHome implements OnDestroy {
   constructor(
     songService: SongService,
     playlistService: PlaylistService,
+    artistService: ArtistService,
+    albumService: AlbumService,
     toast: NgxMatToastService,
   ) {
     this.searchTermChanged.subscribe((term) => {
@@ -53,6 +57,12 @@ export class CatalogHome implements OnDestroy {
         playlistService.search({ name: term }).subscribe({
           next: (value) => console.log("playlists: ", value),
         });
+      }
+
+      if (this.isSelectedTabAllOr(3)) {
+        artistService.search({ "name": term }).subscribe({
+          next: (value) => {console.log("artists: ", value)}
+        })
       }
     });
   }
