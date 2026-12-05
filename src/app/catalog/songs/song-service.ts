@@ -5,6 +5,7 @@ import { PageResponse } from '../../core/models/page-response';
 import { SongShort } from './models/song-short';
 import { SongSearchFilters } from './models/song-search-filters';
 import { toHttpParams } from '../../shared/utils/http-params.util';
+import { SongSortOrder } from './models/song-sort-order';
 
 @Injectable({
   providedIn: 'root',
@@ -12,8 +13,14 @@ import { toHttpParams } from '../../shared/utils/http-params.util';
 export class SongService {
   constructor(private http: HttpClient) {}
 
-  search(filters: SongSearchFilters, pageSize = 10, pageNumber = 1): Observable<PageResponse<SongShort>> {
+  search(
+    filters: SongSearchFilters,
+    sorting: SongSortOrder = 'AMOUNT_LIKES_DESC',
+    pageSize = 10,
+    pageNumber = 1,
+  ): Observable<PageResponse<SongShort>> {
     const params = toHttpParams(filters)
+      .set('sortOrder', sorting)
       .set('pageSize', pageSize)
       .set('pageNumber', pageNumber);
     return this.http.get<PageResponse<SongShort>>('/songs', { params });
