@@ -64,6 +64,12 @@ export class CatalogHome implements OnDestroy {
           next: (value) => {console.log("artists: ", value)}
         })
       }
+
+      if (this.isSelectedTabAllOr(4)) {
+        albumService.search({ "name": term }).subscribe({
+          next: (value) => {console.log("albums: ", value)}
+        })
+      }
     });
   }
 

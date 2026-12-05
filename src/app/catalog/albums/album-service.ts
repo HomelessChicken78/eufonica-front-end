@@ -1,0 +1,28 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { PlaylistSearchFilters } from '../playlists/models/playlist-search-filters';
+import { PlaylistSortOrder } from '../playlists/models/playlist-sort-order';
+import { Observable } from 'rxjs';
+import { PageResponse } from '../../core/models/page-response';
+import { SongShort } from '../songs/models/song-short';
+import { toHttpParams } from '../../shared/utils/http-params.util';
+import { AlbumShort } from './models/album-short';
+import { AlbumSearchFilters } from './models/album-search-filters';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class AlbumService {
+  constructor(private http: HttpClient) {}
+
+  search(
+    filters: AlbumSearchFilters,
+    pageSize = 10,
+    pageNumber = 1,
+  ): Observable<PageResponse<AlbumShort>> {
+    const params = toHttpParams(filters)
+      .set('pageSize', pageSize)
+      .set('pageNumber', pageNumber);
+    return this.http.get<PageResponse<AlbumShort>>('/albums', { params });
+  }
+}
