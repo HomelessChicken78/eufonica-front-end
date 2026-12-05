@@ -18,6 +18,7 @@
   },
   "shared": {
     "sendButton": "Invia",
+    "searchInputLabel": "Cerca...",
     "errorMessages": {
       "required": "Questo campo è obbligatorio.",
       "minLength": "Deve contenere almeno {{min}} caratteri.",

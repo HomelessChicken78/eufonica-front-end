@@ -10,8 +10,8 @@
   font-size: 18px;
 }
 
-.send-button {
-  background-color: var(--mat-sys-secondary);
+.clear-button {
+  background-color: gray;
   margin-right: 8px;
   border-radius: 8px;
   width: 48px;

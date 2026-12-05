@@ -18,6 +18,7 @@
   },
   "shared": {
     "sendButton": "Send",
+    "searchInputLabel": "Search...",
     "errorMessages": {
       "required": "The field is required.",
       "minLength": "Must be at least {{min}} characters long.",
