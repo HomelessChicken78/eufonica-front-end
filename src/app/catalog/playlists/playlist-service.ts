@@ -8,6 +8,7 @@ import { SongShort } from '../songs/models/song-short';
 import { toHttpParams } from '../../shared/utils/http-params.util';
 import { PlaylistSearchFilters } from './models/playlist-search-filters';
 import { PlaylistSortOrder } from './models/playlist-sort-order';
+import { PlaylistShort } from './models/playlist-short';
 
 @Injectable({
   providedIn: 'root',
@@ -20,12 +21,12 @@ export class PlaylistService {
     sorting: PlaylistSortOrder = 'LIKES_DESC',
     pageSize = 10,
     pageNumber = 1,
-  ): Observable<PageResponse<SongShort>> {
+  ): Observable<PageResponse<PlaylistShort>> {
     const params = toHttpParams(filters)
       .set('sortOrder', sorting)
       .set('pageSize', pageSize)
       .set('pageNumber', pageNumber);
-    return this.http.get<PageResponse<SongShort>>('/playlists', { params });
+    return this.http.get<PageResponse<PlaylistShort>>('/playlists', { params });
   }
 }
 
