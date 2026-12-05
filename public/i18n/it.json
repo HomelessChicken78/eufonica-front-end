@@ -16,6 +16,13 @@
       }
     }
   },
+  "catalog": {
+    "all": "Tutti",
+    "songs": "Canzoni",
+    "albums": "Album",
+    "artists": "Artisti",
+    "playlists": "Playlist"
+  },
   "shared": {
     "sendButton": "Invia",
     "searchInputLabel": "Cerca...",

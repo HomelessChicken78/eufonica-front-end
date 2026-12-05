@@ -6,6 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
 import { translate, TranslatePipe } from '@ngx-translate/core';
 import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
+import { MatTab, MatTabChangeEvent, MatTabGroup } from '@angular/material/tabs';
 
 @Component({
   selector: 'app-catalog-home',
@@ -17,6 +18,8 @@ import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
     MatButtonModule,
     FormsModule,
     TranslatePipe,
+    MatTabGroup,
+    MatTab,
   ],
   templateUrl: './catalog-home.html',
   styleUrl: './catalog-home.css',
@@ -24,6 +27,8 @@ import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
 export class CatalogHome implements OnDestroy {
   searchValue = '';
   protected readonly translate = translate;
+
+  protected selectedTabIndex = 0;
 
   private readonly searchInput$ = new Subject<string>();
 

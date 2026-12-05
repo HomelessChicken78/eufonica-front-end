@@ -16,6 +16,13 @@
       }
     }
   },
+  "catalog": {
+    "all": "All",
+    "songs": "Songs",
+    "albums": "Albums",
+    "artists": "Artists",
+    "playlists": "Playlists"
+  },
   "shared": {
     "sendButton": "Send",
     "searchInputLabel": "Search...",
