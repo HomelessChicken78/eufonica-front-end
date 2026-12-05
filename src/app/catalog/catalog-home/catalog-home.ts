@@ -9,6 +9,7 @@ import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
 import { MatTab, MatTabChangeEvent, MatTabGroup } from '@angular/material/tabs';
 import { SongService } from '../songs/song-service';
 import { PlaylistService } from '../playlists/playlist-service';
+import { NgxMatToastService } from 'ngx-mat-toast';
 
 @Component({
   selector: 'app-catalog-home',
@@ -38,19 +39,26 @@ export class CatalogHome implements OnDestroy {
 
   constructor(
     songService: SongService,
-    playlistService: PlaylistService
+    playlistService: PlaylistService,
+    toast: NgxMatToastService,
   ) {
     this.searchTermChanged.subscribe((term) => {
-      songService.search({"title": term})
-        .subscribe({
-          next: value => console.log(value)
-        })
+      if (this.isSelectedTabAllOr(1)) {
+        songService.search({ title: term }).subscribe({
+          next: (value) => {console.log("songs: ", value)},
+        });
+      }
 
-      playlistService.search({"name": term})
-        .subscribe({
-          next: value => console.log(value)
-        })
+      if (this.isSelectedTabAllOr(2)) {
+        playlistService.search({ name: term }).subscribe({
+          next: (value) => console.log("playlists: ", value),
+        });
+      }
     });
+  }
+
+  private isSelectedTabAllOr(index: number) {
+    return this.selectedTabIndex === 0 || this.selectedTabIndex === index;
   }
 
   onSearchChange(value: string): void {
