@@ -1,9 +1,15 @@
 <div class="search-container">
   <mat-form-field appearance="outline">
-    <input matInput [placeholder]="'shared.searchInputLabel' | translate" [(ngModel)]="searchValue">
+    <input
+      matInput
+      maxlength="100"
+      [placeholder]="'shared.searchInputLabel' | translate"
+      [ngModel]="searchValue"
+      (ngModelChange)="onSearchChange($event)"
+    >
     <mat-icon matSuffix>search</mat-icon>
     @if (searchValue) {
-      <button mat-icon-button matSuffix class="clear-button">
+      <button mat-icon-button matSuffix class="clear-button" (click)="clearSearch()">
         <mat-icon>close</mat-icon>
       </button>
     }
