@@ -1,0 +1,18 @@
+.search-container {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.search-container mat-form-field {
+  width: 90%;
+  max-width: 1700px;
+  font-size: 18px;
+}
+
+.send-button {
+  background-color: var(--mat-sys-secondary);
+  margin-right: 8px;
+  border-radius: 8px;
+  width: 48px;
+}
