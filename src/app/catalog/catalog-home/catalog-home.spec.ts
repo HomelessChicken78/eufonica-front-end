@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Home } from './home';
+import { CatalogHome } from './catalog-home';
 
-describe('Home', () => {
-  let component: Home;
-  let fixture: ComponentFixture<Home>;
+describe('CatalogHome', () => {
+  let component: CatalogHome;
+  let fixture: ComponentFixture<CatalogHome>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Home],
+      imports: [CatalogHome],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Home);
+    fixture = TestBed.createComponent(CatalogHome);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
