@@ -7,6 +7,8 @@ import { FormsModule } from '@angular/forms';
 import { translate, TranslatePipe } from '@ngx-translate/core';
 import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
 import { MatTab, MatTabChangeEvent, MatTabGroup } from '@angular/material/tabs';
+import { SongService } from '../songs/song-service';
+import { PlaylistService } from '../playlists/playlist-service';
 
 @Component({
   selector: 'app-catalog-home',
@@ -34,9 +36,20 @@ export class CatalogHome implements OnDestroy {
 
   readonly searchTermChanged = this.searchInput$.pipe(debounceTime(300), distinctUntilChanged());
 
-  constructor() {
+  constructor(
+    songService: SongService,
+    playlistService: PlaylistService
+  ) {
     this.searchTermChanged.subscribe((term) => {
-      console.log('search:', term);
+      songService.search({"title": term})
+        .subscribe({
+          next: value => console.log(value)
+        })
+
+      playlistService.search({"name": term})
+        .subscribe({
+          next: value => console.log(value)
+        })
     });
   }
 
