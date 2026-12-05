@@ -1,0 +1,21 @@
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { PageResponse } from '../../core/models/page-response';
+import { SongShort } from './models/song-short';
+import { SongSearchFilters } from './models/song-search-filters';
+import { toHttpParams } from '../../shared/utils/http-params.util';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class SongService {
+  constructor(private http: HttpClient) {}
+
+  search(filters: SongSearchFilters, pageSize = 10, pageNumber = 1): Observable<PageResponse<SongShort>> {
+    const params = toHttpParams(filters)
+      .set('pageSize', pageSize)
+      .set('pageNumber', pageNumber);
+    return this.http.get<PageResponse<SongShort>>('/songs', { params });
+  }
+}
