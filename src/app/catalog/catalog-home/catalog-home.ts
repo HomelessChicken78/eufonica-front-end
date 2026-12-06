@@ -12,6 +12,7 @@ import { PlaylistService } from '../playlists/playlist-service';
 import { NgxMatToastService } from 'ngx-mat-toast';
 import { AlbumService } from '../albums/album-service';
 import { ArtistService } from '../artists/artist-service';
+import { CatalogService } from '../catalog-service';
 
 @Component({
   selector: 'app-catalog-home',
@@ -40,41 +41,12 @@ export class CatalogHome implements OnDestroy {
   readonly searchTermChanged = this.searchInput$.pipe(debounceTime(300), distinctUntilChanged());
 
   constructor(
-    songService: SongService,
-    playlistService: PlaylistService,
-    artistService: ArtistService,
-    albumService: AlbumService,
-    toast: NgxMatToastService,
+    private catalogService: CatalogService,
+    private toast: NgxMatToastService,
   ) {
     this.searchTermChanged.subscribe((term) => {
-      if (this.isSelectedTabAllOr(1)) {
-        songService.search({ title: term }).subscribe({
-          next: (value) => {console.log("songs: ", value)},
-        });
-      }
-
-      if (this.isSelectedTabAllOr(2)) {
-        playlistService.search({ name: term }).subscribe({
-          next: (value) => console.log("playlists: ", value),
-        });
-      }
-
-      if (this.isSelectedTabAllOr(3)) {
-        artistService.search({ "name": term }).subscribe({
-          next: (value) => {console.log("artists: ", value)}
-        })
-      }
-
-      if (this.isSelectedTabAllOr(4)) {
-        albumService.search({ "name": term }).subscribe({
-          next: (value) => {console.log("albums: ", value)}
-        })
-      }
+      catalogService.runSearches(term, this.selectedTabIndex);
     });
-  }
-
-  private isSelectedTabAllOr(index: number) {
-    return this.selectedTabIndex === 0 || this.selectedTabIndex === index;
   }
 
   onSearchChange(value: string): void {
