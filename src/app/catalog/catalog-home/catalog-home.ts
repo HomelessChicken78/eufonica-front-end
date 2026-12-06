@@ -5,14 +5,11 @@ import { MatIcon } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
 import { translate, TranslatePipe } from '@ngx-translate/core';
-import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
+import { Subject, debounceTime, distinctUntilChanged, startWith } from 'rxjs';
 import { MatTab, MatTabChangeEvent, MatTabGroup } from '@angular/material/tabs';
-import { SongService } from '../songs/song-service';
-import { PlaylistService } from '../playlists/playlist-service';
 import { NgxMatToastService } from 'ngx-mat-toast';
-import { AlbumService } from '../albums/album-service';
-import { ArtistService } from '../artists/artist-service';
 import { CatalogService } from '../catalog-service';
+import { combineLatest } from 'rxjs';
 
 @Component({
   selector: 'app-catalog-home',
@@ -31,27 +28,59 @@ import { CatalogService } from '../catalog-service';
   styleUrl: './catalog-home.css',
 })
 export class CatalogHome implements OnDestroy {
-  searchValue = '';
   protected readonly translate = translate;
 
-  protected selectedTabIndex = 0;
+  protected selectedTabIndex$ = new Subject<number>();
+  readonly tabChanged = this.selectedTabIndex$.pipe(startWith(0));
+  selectedTabIndex = 0;
 
   private readonly searchInput$ = new Subject<string>();
-
-  readonly searchTermChanged = this.searchInput$.pipe(debounceTime(300), distinctUntilChanged());
+  readonly searchTermChanged = this.searchInput$.pipe(
+    startWith(''),
+    debounceTime(300),
+    distinctUntilChanged(),
+  );
+  searchValue = '';
 
   constructor(
     private catalogService: CatalogService,
     private toast: NgxMatToastService,
   ) {
-    this.searchTermChanged.subscribe((term) => {
-      catalogService.runSearches(term, this.selectedTabIndex);
-    });
+    combineLatest({ term: this.searchTermChanged, tab: this.tabChanged }).subscribe(
+      ({ term, tab }) => {
+        const searches = this.catalogService.runSearches(term, tab);
+
+        if (searches.songs !== undefined)
+          searches.songs.subscribe({
+            next: (result) => console.log(result)
+          })
+
+        if (searches.playlists !== undefined)
+          searches.playlists.subscribe({
+            next: (result) => console.log(result)
+          })
+
+        if (searches.artists !== undefined)
+          searches.artists.subscribe({
+            next: (result) => console.log(result),
+          })
+
+        if (searches.albums !== undefined)
+          searches.albums.subscribe({
+            next: (result) => console.log(result),
+          });
+      },
+    );
   }
 
   onSearchChange(value: string): void {
     this.searchValue = value;
     this.searchInput$.next(value);
+  }
+
+  onTabChange(e: MatTabChangeEvent) {
+    this.selectedTabIndex = e.index;
+    this.selectedTabIndex$.next(e.index);
   }
 
   clearSearch(): void {

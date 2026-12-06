@@ -16,7 +16,7 @@
       }
     </mat-form-field>
   </div>
-  <mat-tab-group [(selectedIndex)]="selectedTabIndex">
+  <mat-tab-group [selectedIndex]="selectedTabIndex" (selectedTabChange)="onTabChange($event)">
     <mat-tab [label]="'catalog.all' | translate"></mat-tab>
     <mat-tab [label]="'catalog.songs' | translate"></mat-tab>
     <mat-tab [label]="'catalog.playlists' | translate"></mat-tab>
