@@ -15,6 +15,7 @@ import { SongShort } from '../songs/models/song-short';
 import { PlaylistShort } from '../playlists/models/playlist-short';
 import { ArtistShort } from '../artists/models/artist-short';
 import { AlbumShort } from '../albums/models/album-short';
+import { SongList } from '../songs/song-list/song-list';
 
 @Component({
   selector: 'app-catalog-home',
@@ -28,6 +29,7 @@ import { AlbumShort } from '../albums/models/album-short';
     TranslatePipe,
     MatTabGroup,
     MatTab,
+    SongList,
   ],
   templateUrl: './catalog-home.html',
   styleUrl: './catalog-home.css',

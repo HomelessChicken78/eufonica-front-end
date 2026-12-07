@@ -23,4 +23,8 @@
     <mat-tab [label]="'catalog.artists' | translate"></mat-tab>
     <mat-tab [label]="'catalog.albums' | translate"></mat-tab>
   </mat-tab-group>
+  
+  @if (selectedTabIndex === 0 || selectedTabIndex === 1) {
+    <app-song-list [songs]="songResults()?.content ?? []" />
+  }
 </div>
