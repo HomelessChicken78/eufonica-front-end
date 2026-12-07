@@ -1,15 +1,20 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, signal } from '@angular/core';
 import { MatFormField, MatSuffix } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatIcon } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
-import { translate, TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Subject, debounceTime, distinctUntilChanged, startWith } from 'rxjs';
 import { MatTab, MatTabChangeEvent, MatTabGroup } from '@angular/material/tabs';
 import { NgxMatToastService } from 'ngx-mat-toast';
 import { CatalogService } from '../catalog-service';
 import { combineLatest } from 'rxjs';
+import { PageResponse } from '../../core/models/page-response';
+import { SongShort } from '../songs/models/song-short';
+import { PlaylistShort } from '../playlists/models/playlist-short';
+import { ArtistShort } from '../artists/models/artist-short';
+import { AlbumShort } from '../albums/models/album-short';
 
 @Component({
   selector: 'app-catalog-home',
@@ -40,6 +45,11 @@ export class CatalogHome implements OnDestroy {
   );
   searchValue = '';
 
+  songResults = signal<PageResponse<SongShort> | null>(null);
+  playlistResults = signal<PageResponse<PlaylistShort> | null>(null);
+  artistResults = signal<PageResponse<ArtistShort> | null>(null);
+  albumResults = signal<PageResponse<AlbumShort> | null>(null);
+
   constructor(
     private catalogService: CatalogService,
     private translate: TranslateService,
@@ -51,10 +61,10 @@ export class CatalogHome implements OnDestroy {
 
         if (searches.songs !== undefined)
           searches.songs.subscribe({
-            next: (result) => console.log(result),
-            error: (error) =>
+            next: (result) => this.songResults.set(result),
+            error: () =>
               this.toast.error(
-                translate.instant('shared.errorMessages.unexpectedSearch', {
+                this.translate.instant('shared.errorMessages.unexpectedSearch', {
                   resource: translate.instant('catalog.songs').toLowerCase(),
                 }),
               ),
@@ -62,10 +72,10 @@ export class CatalogHome implements OnDestroy {
 
         if (searches.playlists !== undefined)
           searches.playlists.subscribe({
-            next: (result) => console.log(result),
-            error: (error) =>
+            next: (result) => this.playlistResults.set(result),
+            error: () =>
               this.toast.error(
-                translate.instant('shared.errorMessages.unexpectedSearch', {
+                this.translate.instant('shared.errorMessages.unexpectedSearch', {
                   resource: translate.instant('catalog.playlists').toLowerCase(),
                 }),
               ),
@@ -73,10 +83,10 @@ export class CatalogHome implements OnDestroy {
 
         if (searches.artists !== undefined)
           searches.artists.subscribe({
-            next: (result) => console.log(result),
-            error: (error) =>
+            next: (result) => this.artistResults.set(result),
+            error: () =>
               this.toast.error(
-                translate.instant('shared.errorMessages.unexpectedSearch', {
+                this.translate.instant('shared.errorMessages.unexpectedSearch', {
                   resource: translate.instant('catalog.artists').toLowerCase(),
                 }),
               ),
@@ -84,10 +94,10 @@ export class CatalogHome implements OnDestroy {
 
         if (searches.albums !== undefined)
           searches.albums.subscribe({
-            next: (result) => console.log(result),
-            error: (error) =>
+            next: (result) => this.albumResults.set(result),
+            error: () =>
               this.toast.error(
-                translate.instant('shared.errorMessages.unexpectedSearch', {
+                this.translate.instant('shared.errorMessages.unexpectedSearch', {
                   resource: translate.instant('catalog.albums').toLowerCase(),
                 }),
               ),
