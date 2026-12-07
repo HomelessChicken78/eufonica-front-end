@@ -16,6 +16,7 @@ import { PlaylistShort } from '../playlists/models/playlist-short';
 import { ArtistShort } from '../artists/models/artist-short';
 import { AlbumShort } from '../albums/models/album-short';
 import { SongList } from '../songs/song-list/song-list';
+import { MatDivider } from '@angular/material/list';
 
 @Component({
   selector: 'app-catalog-home',
@@ -30,6 +31,7 @@ import { SongList } from '../songs/song-list/song-list';
     MatTabGroup,
     MatTab,
     SongList,
+    MatDivider,
   ],
   templateUrl: './catalog-home.html',
   styleUrl: './catalog-home.css',
