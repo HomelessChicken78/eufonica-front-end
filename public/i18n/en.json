@@ -34,7 +34,8 @@
         "onlyAlphanumeric": "Can only contain letters, numbers and underscores.",
         "onlyLetters": "Can only contain letters."
       },
-      "unexpected": "An unexpected error occurred."
+      "unexpected": "An unexpected error occurred.",
+      "unexpectedSearch": "An unexpected error occurred while searching for {{resource}}."
     }
   }
 }

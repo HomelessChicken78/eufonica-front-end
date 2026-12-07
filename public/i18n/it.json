@@ -34,7 +34,8 @@
         "onlyAlphanumeric": "Può contenere solo lettere, numeri e trattini bassi (_).",
         "onlyLetters": "Può contenere solo lettere."
       },
-      "unexpected": "Errore sconosciuto."
+      "unexpected": "Errore sconosciuto.",
+      "unexpectedSearch": "Errore sconosciuto durante la ricerca di {{resource}}."
     }
   }
 }
