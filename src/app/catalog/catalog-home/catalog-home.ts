@@ -20,6 +20,7 @@ import { MatDivider } from '@angular/material/list';
 import { PlaylistList } from '../playlists/playlist-list/playlist-list';
 import { ArtistList } from '../artists/artist-list/artist-list';
 import { AlbumList } from '../albums/album-list/album-list';
+import { CatalogSection } from '../catalog-section/catalog-section';
 
 @Component({
   selector: 'eufonica-app-catalog-home',
@@ -38,6 +39,7 @@ import { AlbumList } from '../albums/album-list/album-list';
     PlaylistList,
     ArtistList,
     AlbumList,
+    CatalogSection,
   ],
   templateUrl: './catalog-home.html',
   styleUrl: './catalog-home.css',

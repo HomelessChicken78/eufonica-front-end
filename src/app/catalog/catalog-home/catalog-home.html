@@ -25,25 +25,21 @@
   </mat-tab-group>
 
   @if (selectedTabIndex === 0) {
-    <h1>{{ 'catalog.songs' | translate }}</h1>
-    <mat-divider></mat-divider>
+    <eufonica-catalog-section title="catalog.songs">
+      <eufonica-song-list [songs]="songResults()?.content ?? []" />
+    </eufonica-catalog-section>
 
-    <eufonica-song-list [songs]="songResults()?.content ?? []" />
+    <eufonica-catalog-section title="catalog.playlists">
+      <eufonica-playlist-list [playlists]="playlistResults()?.content ?? []" />
+    </eufonica-catalog-section>
 
-    <h1>{{ 'catalog.playlists' | translate }}</h1>
-    <mat-divider></mat-divider>
+    <eufonica-catalog-section title="catalog.artists">
+      <eufonica-artist-list [artists]="artistResults()?.content ?? []" />
+    </eufonica-catalog-section>
 
-    <eufonica-playlist-list [playlists]="playlistResults()?.content ?? []"></eufonica-playlist-list>
-
-    <h1>{{ 'catalog.artists' | translate }}</h1>
-    <mat-divider></mat-divider>
-
-    <eufonica-artist-list [artists]="artistResults()?.content ?? []"></eufonica-artist-list>
-
-    <h1>{{ 'catalog.albums' | translate }}</h1>
-    <mat-divider></mat-divider>
-
-    <eufonica-album-list [albums]="albumResults()?.content ?? []"></eufonica-album-list>
+    <eufonica-catalog-section title="catalog.albums">
+      <eufonica-album-list [albums]="albumResults()?.content ?? []" />
+    </eufonica-catalog-section>
   }
   @if (selectedTabIndex === 1) {
     <eufonica-song-list [songs]="songResults()?.content ?? []" />
