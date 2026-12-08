@@ -5,9 +5,13 @@
   <div class="catalog-card-data">
     <span class="catalog-stat">{{ song().durationSec }}s</span>
     <span class="catalog-stat">{{ song().amountListens }}
-      <mat-icon>headphones</mat-icon>
+      <mat-icon
+        [matTooltip]="song().amountListens === 1 ? ('catalog.listen' | translate) : ('catalog.listens' | translate)"
+      >headphones</mat-icon>
     </span>
-    <span class="catalog-stat">{{ song().amountLikes }}
+    <span class="catalog-stat"
+        [matTooltip]="song().amountLikes === 1 ? ('catalog.like' | translate) : ('catalog.likes' | translate)"
+    >{{ song().amountLikes }}
       <mat-icon>favorite</mat-icon>
     </span>
   </div>

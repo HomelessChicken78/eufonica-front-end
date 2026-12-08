@@ -5,10 +5,14 @@
   </div>
   <div class="catalog-card-data">
     <span class="catalog-stat">{{ playlist().numberOfEntries }}
-      <mat-icon>queue_music</mat-icon>
+      <mat-icon
+        [matTooltip]="playlist().numberOfEntries === 1 ? ('catalog.entry' | translate) : ('catalog.entries' | translate)"
+      >queue_music</mat-icon>
     </span>
     <span class="catalog-stat">{{ playlist().amountLikes }}
-        <mat-icon>favorite</mat-icon>
+        <mat-icon
+         [matTooltip]="playlist().amountLikes === 1 ? ('catalog.like' | translate) : ('catalog.likes' | translate)"
+        >favorite</mat-icon>
     </span>
   </div>
 </div>
