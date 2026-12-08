@@ -16,7 +16,6 @@ import { PlaylistShort } from '../playlists/models/playlist-short';
 import { ArtistShort } from '../artists/models/artist-short';
 import { AlbumShort } from '../albums/models/album-short';
 import { SongList } from '../songs/song-list/song-list';
-import { MatDivider } from '@angular/material/list';
 import { PlaylistList } from '../playlists/playlist-list/playlist-list';
 import { ArtistList } from '../artists/artist-list/artist-list';
 import { AlbumList } from '../albums/album-list/album-list';
@@ -35,7 +34,6 @@ import { CatalogSection } from '../catalog-section/catalog-section';
     MatTabGroup,
     MatTab,
     SongList,
-    MatDivider,
     PlaylistList,
     ArtistList,
     AlbumList,
