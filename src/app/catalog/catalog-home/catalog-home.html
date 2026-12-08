@@ -24,33 +24,36 @@
     <mat-tab [label]="'catalog.albums' | translate"></mat-tab>
   </mat-tab-group>
 
-  @if (selectedTabIndex === 0) {
-    <eufonica-catalog-section title="catalog.songs">
+  @switch (selectedTabIndex) {
+    @case (0) {
+      <eufonica-catalog-section title="catalog.songs">
+        <eufonica-song-list [songs]="songResults()?.content ?? []" />
+      </eufonica-catalog-section>
+
+      <eufonica-catalog-section title="catalog.playlists">
+        <eufonica-playlist-list [playlists]="playlistResults()?.content ?? []" />
+      </eufonica-catalog-section>
+
+      <eufonica-catalog-section title="catalog.artists">
+        <eufonica-artist-list [artists]="artistResults()?.content ?? []" />
+      </eufonica-catalog-section>
+
+      <eufonica-catalog-section title="catalog.albums">
+        <eufonica-album-list [albums]="albumResults()?.content ?? []" />
+      </eufonica-catalog-section>
+    }
+    @case (1) {
       <eufonica-song-list [songs]="songResults()?.content ?? []" />
-    </eufonica-catalog-section>
-
-    <eufonica-catalog-section title="catalog.playlists">
+    }
+    @case (2) {
       <eufonica-playlist-list [playlists]="playlistResults()?.content ?? []" />
-    </eufonica-catalog-section>
-
-    <eufonica-catalog-section title="catalog.artists">
+    }
+    @case (3) {
       <eufonica-artist-list [artists]="artistResults()?.content ?? []" />
-    </eufonica-catalog-section>
-
-    <eufonica-catalog-section title="catalog.albums">
+    }
+    @case (4) {
       <eufonica-album-list [albums]="albumResults()?.content ?? []" />
-    </eufonica-catalog-section>
+    }
   }
-  @if (selectedTabIndex === 1) {
-    <eufonica-song-list [songs]="songResults()?.content ?? []" />
-  }
-  @if (selectedTabIndex === 2) {
-    <eufonica-playlist-list [playlists]="playlistResults()?.content ?? []"></eufonica-playlist-list>
-  }
-  @if (selectedTabIndex === 3) {
-    <eufonica-artist-list [artists]="artistResults()?.content ?? []"></eufonica-artist-list>
-  }
-  @if (selectedTabIndex === 4) {
-    <eufonica-album-list [albums]="albumResults()?.content ?? []"></eufonica-album-list>
-  }
+
 </div>
