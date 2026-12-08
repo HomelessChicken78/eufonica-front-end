@@ -23,7 +23,11 @@
     "artists": "Artisti",
     "playlists": "Playlist",
     "listens": "Ascolti",
-    "listen": "Listen"
+    "listen": "Listen",
+    "entries": "Brani",
+    "entry": "Brano",
+    "likes": "Like",
+    "like": "Like"
   },
   "shared": {
     "sendButton": "Invia",

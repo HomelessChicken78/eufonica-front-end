@@ -23,7 +23,11 @@
     "artists": "Artists",
     "playlists": "Playlists",
     "listens": "Listens",
-    "listen": "Listen"
+    "listen": "Listen",
+    "entries": "Entries",
+    "entry": "Entry",
+    "likes": "Likes",
+    "like": "Like"
   },
   "shared": {
     "sendButton": "Send",

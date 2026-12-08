@@ -25,12 +25,20 @@
   </mat-tab-group>
 
   @if (selectedTabIndex === 0) {
-    <h1>Songs</h1>
+    <h1>{{ 'catalog.songs' | translate }}</h1>
     <mat-divider></mat-divider>
 
-    <app-song-list [songs]="songResults()?.content ?? []" />
+    <song-list [songs]="songResults()?.content ?? []" />
+
+    <h1>{{ 'catalog.playlists' | translate }}</h1>
+    <mat-divider></mat-divider>
+
+    <playlist-list [playlists]="playlistResults()?.content ?? []"></playlist-list>
   }
   @if (selectedTabIndex === 1) {
-    <app-song-list [songs]="songResults()?.content ?? []" />
+    <song-list [songs]="songResults()?.content ?? []" />
+  }
+  @if (selectedTabIndex === 2) {
+    <playlist-list [playlists]="playlistResults()?.content ?? []"></playlist-list>
   }
 </div>
