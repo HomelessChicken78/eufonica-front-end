@@ -58,7 +58,6 @@ export class CatalogHome implements OnDestroy {
   searchValue = '';
 
   songResults = signal<PageResponse<SongShort> | null>(null);
-  likedSongIds = signal<Set<string>>(new Set());
   playlistResults = signal<PageResponse<PlaylistShort> | null>(null);
   likedPlaylistIds = signal<Set<string>>(new Set());
   artistResults = signal<PageResponse<ArtistShort> | null>(null);
@@ -66,7 +65,7 @@ export class CatalogHome implements OnDestroy {
 
   constructor(
     private catalogService: CatalogService,
-    private likeService: LikeService,
+    public likeService: LikeService,
     private translate: TranslateService,
     private toast: NgxMatToastService,
   ) {
@@ -83,11 +82,7 @@ export class CatalogHome implements OnDestroy {
                 return this.likeService.checkLikedSongs(ids);
               }),
             )
-            .subscribe({
-              next: (likedIds) => {
-                this.likedSongIds.set(new Set(likedIds));
-              },
-            });
+            .subscribe();
 
         if (searches.playlists !== undefined)
           searches.playlists.subscribe({

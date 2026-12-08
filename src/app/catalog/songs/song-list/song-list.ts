@@ -1,6 +1,7 @@
 import { Component, input } from '@angular/core';
 import { SongShort } from '../models/song-short';
 import { SongCard } from '../song-card/song-card';
+import { LikeService } from '../../likes/like-service';
 
 @Component({
   selector: 'eufonica-song-list',
@@ -9,6 +10,6 @@ import { SongCard } from '../song-card/song-card';
   styleUrl: './song-list.css',
 })
 export class SongList {
+  constructor(public likeService: LikeService) {}
   songs = input<SongShort[]>([]);
-  likedSongIds = input<Set<string>>(new Set());
 }
