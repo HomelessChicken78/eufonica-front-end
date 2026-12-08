@@ -54,11 +54,23 @@ mat-error.form-error mat-icon {
   height: 24px !important;
 }
 
+.catalog-card-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+
 .catalog-card {
   width: 100%;
-  padding: 0.75rem;
+  padding: 0.75rem 1rem;
   border: 1px solid #ddd;
   border-radius: 8px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  justify-content: space-between;
 }
 
 .catalog-card-title {
@@ -69,16 +81,21 @@ mat-error.form-error mat-icon {
   text-overflow: ellipsis;
 }
 
-.catalog-card-data {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.85rem;
-  color: #666;
+.catalog-card-subtitle {
+  font-size: 0.75rem;
+  color: #999;
+  text-transform: uppercase;
 }
 
-.catalog-list {
+.catalog-card-data {
   display: flex;
-  flex-direction: column;
-  flex-wrap: wrap;
-  gap: 1rem;
+  gap: 2.5rem;
+  flex: 0 0 auto;
+}
+
+.catalog-card-data span {
+  font-size: 0.85rem;
+  color: #666;
+  width: 90px;
+  text-align: right;
 }

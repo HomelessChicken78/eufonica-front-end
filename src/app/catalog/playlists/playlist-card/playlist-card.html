@@ -1,12 +1,14 @@
 <div class="catalog-card">
-  <div class="catalog-card-title">{{ playlist().name }}</div>
+  <div class="catalog-card-main">
+    <div class="catalog-card-title">{{ playlist().name }}</div>
+    <span class="catalog-card-subtitle">{{ playlist().visibility }}</span>
+  </div>
   <div class="catalog-card-data">
-    <span>{{ playlist().visibility }}</span>
     <span>{{ playlist().numberOfEntries }}
-      {{ playlist().numberOfEntries === 1 ? ('catalog.entry' | translate) : ('catalog.entries' | translate) }}
+      <mat-icon>queue_music</mat-icon>
     </span>
     <span>{{ playlist().amountLikes }}
-      {{ playlist().amountLikes === 1 ? ('catalog.like' | translate) : ('catalog.likes' | translate) }}
+        <mat-icon>favorite</mat-icon>
     </span>
   </div>
 </div>

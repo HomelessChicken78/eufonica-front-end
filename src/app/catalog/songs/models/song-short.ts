@@ -7,5 +7,7 @@ export interface SongShort {
 
   amountListens: number;
 
+  amountLikes: number;
+
   artistOwnerId: string;
 }
