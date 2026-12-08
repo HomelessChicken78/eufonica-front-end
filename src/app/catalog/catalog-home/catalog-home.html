@@ -34,11 +34,19 @@
     <mat-divider></mat-divider>
 
     <playlist-list [playlists]="playlistResults()?.content ?? []"></playlist-list>
+
+    <h1>{{ 'catalog.artists' | translate }}</h1>
+    <mat-divider></mat-divider>
+
+    <artist-list [artists]="artistResults()?.content ?? []"></artist-list>
   }
   @if (selectedTabIndex === 1) {
     <song-list [songs]="songResults()?.content ?? []" />
   }
   @if (selectedTabIndex === 2) {
     <playlist-list [playlists]="playlistResults()?.content ?? []"></playlist-list>
+  }
+  @if (selectedTabIndex === 3) {
+    <artist-list [artists]="artistResults()?.content ?? []"></artist-list>
   }
 </div>

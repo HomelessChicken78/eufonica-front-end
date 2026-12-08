@@ -1,0 +1,5 @@
+<div class="catalog-list">
+  @for (artist of artists(); track artist.id) {
+    <artist-card [artist]="artist"></artist-card>
+  }
+</div>
