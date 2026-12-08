@@ -26,19 +26,19 @@
 
   @switch (selectedTabIndex) {
     @case (0) {
-      <eufonica-catalog-section title="catalog.songs">
+      <eufonica-catalog-section [title]="'catalog.songs' | translate">
         <eufonica-song-list [songs]="songResults()?.content ?? []" />
       </eufonica-catalog-section>
 
-      <eufonica-catalog-section title="catalog.playlists">
+      <eufonica-catalog-section [title]="'catalog.playlists' | translate">
         <eufonica-playlist-list [playlists]="playlistResults()?.content ?? []" />
       </eufonica-catalog-section>
 
-      <eufonica-catalog-section title="catalog.artists">
+      <eufonica-catalog-section [title]="'catalog.artists' | translate">
         <eufonica-artist-list [artists]="artistResults()?.content ?? []" />
       </eufonica-catalog-section>
 
-      <eufonica-catalog-section title="catalog.albums">
+      <eufonica-catalog-section [title]="'catalog.albums' | translate">
         <eufonica-album-list [albums]="albumResults()?.content ?? []" />
       </eufonica-catalog-section>
     }
