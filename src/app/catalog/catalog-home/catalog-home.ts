@@ -20,6 +20,8 @@ import { PlaylistList } from '../playlists/playlist-list/playlist-list';
 import { ArtistList } from '../artists/artist-list/artist-list';
 import { AlbumList } from '../albums/album-list/album-list';
 import { CatalogSection } from '../catalog-section/catalog-section';
+import { switchMap } from 'rxjs/operators';
+import { LikeService } from '../likes/like-service';
 
 @Component({
   selector: 'eufonica-app-catalog-home',
@@ -56,12 +58,15 @@ export class CatalogHome implements OnDestroy {
   searchValue = '';
 
   songResults = signal<PageResponse<SongShort> | null>(null);
+  likedSongIds = signal<Set<string>>(new Set());
   playlistResults = signal<PageResponse<PlaylistShort> | null>(null);
+  likedPlaylistIds = signal<Set<string>>(new Set());
   artistResults = signal<PageResponse<ArtistShort> | null>(null);
   albumResults = signal<PageResponse<AlbumShort> | null>(null);
 
   constructor(
     private catalogService: CatalogService,
+    private likeService: LikeService,
     private translate: TranslateService,
     private toast: NgxMatToastService,
   ) {
@@ -70,15 +75,19 @@ export class CatalogHome implements OnDestroy {
         const searches = this.catalogService.runSearches(term, tab);
 
         if (searches.songs !== undefined)
-          searches.songs.subscribe({
-            next: (result) => this.songResults.set(result),
-            error: () =>
-              this.toast.error(
-                this.translate.instant('shared.errorMessages.unexpectedSearch', {
-                  resource: translate.instant('catalog.songs').toLowerCase(),
-                }),
-              ),
-          });
+          searches.songs
+            .pipe(
+              switchMap((result) => {
+                this.songResults.set(result);
+                const ids = result.content.map((s) => s.id);
+                return this.likeService.checkLikedSongs(ids);
+              }),
+            )
+            .subscribe({
+              next: (likedIds) => {
+                this.likedSongIds.set(new Set(likedIds));
+              },
+            });
 
         if (searches.playlists !== undefined)
           searches.playlists.subscribe({

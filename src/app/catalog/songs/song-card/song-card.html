@@ -12,7 +12,7 @@
     <span class="catalog-stat"
         [matTooltip]="song().amountLikes === 1 ? ('catalog.like' | translate) : ('catalog.likes' | translate)"
     >{{ song().amountLikes }}
-      <mat-icon>favorite</mat-icon>
+      <mat-icon [style.color]="isLiked() ? 'red' : 'null'" style="cursor: pointer;">favorite</mat-icon>
     </span>
   </div>
 </div>

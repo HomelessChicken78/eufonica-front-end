@@ -10,4 +10,5 @@ import { SongCard } from '../song-card/song-card';
 })
 export class SongList {
   songs = input<SongShort[]>([]);
+  likedSongIds = input<Set<string>>(new Set());
 }

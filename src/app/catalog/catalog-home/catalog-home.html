@@ -27,7 +27,7 @@
   @switch (selectedTabIndex) {
     @case (0) {
       <eufonica-catalog-section [title]="'catalog.songs' | translate">
-        <eufonica-song-list [songs]="songResults()?.content ?? []" />
+        <eufonica-song-list [songs]="songResults()?.content ?? []" [likedSongIds]="likedSongIds()" />
       </eufonica-catalog-section>
 
       <eufonica-catalog-section [title]="'catalog.playlists' | translate">

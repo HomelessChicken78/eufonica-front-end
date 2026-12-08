@@ -12,4 +12,6 @@ import { MatTooltip } from '@angular/material/tooltip';
 })
 export class SongCard {
   song = input.required<SongShort>();
+
+  isLiked = input.required<boolean>();
 }
