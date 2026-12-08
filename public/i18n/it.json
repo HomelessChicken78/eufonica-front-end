@@ -27,7 +27,11 @@
     "entries": "Brani",
     "entry": "Brano",
     "likes": "Like",
-    "like": "Like"
+    "like": "Like",
+    "errorMessages": {
+      "failedLike": "Impossibile mettere 'Mi Piace' per un motivo sconosciuto.",
+      "failedUnlike": "Impossibile rimuovere il 'Mi Piace' per un motivo sconosciuto."
+    }
   },
   "shared": {
     "sendButton": "Invia",

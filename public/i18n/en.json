@@ -27,7 +27,11 @@
     "entries": "Entries",
     "entry": "Entry",
     "likes": "Likes",
-    "like": "Like"
+    "like": "Like",
+    "errorMessages": {
+      "failedLike": "Failed to like due to unknown reason.",
+      "failedUnlike": "Failed to remove like due to unknown reason."
+    }
   },
   "shared": {
     "sendButton": "Send",

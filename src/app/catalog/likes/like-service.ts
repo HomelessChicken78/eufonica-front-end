@@ -1,6 +1,8 @@
 import { Injectable, signal } from '@angular/core';
-import { Observable, tap } from 'rxjs';
-import { HttpClient } from '@angular/common/http';
+import { catchError, Observable, tap, throwError } from 'rxjs';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { NgxMatToastService } from 'ngx-mat-toast';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable({
   providedIn: 'root',
@@ -9,7 +11,11 @@ export class LikeService {
   private readonly likedSongIds = signal<Set<string>>(new Set());
   readonly likedSongIds$ = this.likedSongIds.asReadonly();
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private translate: TranslateService,
+    private toast: NgxMatToastService,
+  ) {}
 
   isSongLiked(songId: string): boolean {
     return this.likedSongIds().has(songId);
@@ -19,5 +25,37 @@ export class LikeService {
     return this.http
       .post<string[]>('/songs/likes/check', songIds)
       .pipe(tap((likedIds) => this.likedSongIds.set(new Set(likedIds))));
+  }
+
+  toggleSongLike(songId: string): Observable<void> {
+    return this.isSongLiked(songId) ? this.unlikeSong(songId) : this.likeSong(songId);
+  }
+
+  private likeSong(songId: string): Observable<void> {
+    return this.http.put<void>(`/songs/${songId}/likes`, {}).pipe(
+      tap(() => {
+        const updated = new Set(this.likedSongIds());
+        updated.add(songId);
+        this.likedSongIds.set(updated);
+      }),
+      catchError((err: HttpErrorResponse) => {
+        this.toast.error(this.translate.instant('catalog.errorMessages.failedLike'));
+        return throwError(() => err);
+      }),
+    );
+  }
+
+  private unlikeSong(songId: string): Observable<void> {
+    return this.http.delete<void>(`/songs/${songId}/likes`).pipe(
+      tap(() => {
+        const updated = new Set(this.likedSongIds());
+        updated.delete(songId);
+        this.likedSongIds.set(updated);
+      }),
+      catchError((err: HttpErrorResponse) => {
+        this.toast.error(this.translate.instant('catalog.errorMessages.failedUnlike'));
+        return throwError(() => err);
+      }),
+    );
   }
 }
