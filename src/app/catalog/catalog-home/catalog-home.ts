@@ -19,6 +19,7 @@ import { SongList } from '../songs/song-list/song-list';
 import { MatDivider } from '@angular/material/list';
 import { PlaylistList } from '../playlists/playlist-list/playlist-list';
 import { ArtistList } from '../artists/artist-list/artist-list';
+import { AlbumList } from '../albums/album-list/album-list';
 
 @Component({
   selector: 'app-catalog-home',
@@ -36,6 +37,7 @@ import { ArtistList } from '../artists/artist-list/artist-list';
     MatDivider,
     PlaylistList,
     ArtistList,
+    AlbumList,
   ],
   templateUrl: './catalog-home.html',
   styleUrl: './catalog-home.css',
