@@ -1,5 +1,5 @@
 <div class="catalog-list">
   @for (song of songs(); track song.id) {
-    <eufonica-song-card [song]="song" [isLiked]="likeService.likedSongIds$().has(song.id)"></eufonica-song-card>
+    <eufonica-song-card [song]="song" [isLiked]="likeService.isSongLiked(song.id)"></eufonica-song-card>
   }
 </div>

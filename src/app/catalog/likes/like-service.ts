@@ -11,6 +11,10 @@ export class LikeService {
 
   constructor(private http: HttpClient) {}
 
+  isSongLiked(songId: string): boolean {
+    return this.likedSongIds().has(songId);
+  }
+
   checkLikedSongs(songIds: string[]): Observable<string[]> {
     return this.http
       .post<string[]>('/songs/likes/check', songIds)
