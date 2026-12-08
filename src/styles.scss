@@ -74,3 +74,9 @@ mat-error.form-error mat-icon {
   font-size: 0.85rem;
   color: #666;
 }
+
+.catalog-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
