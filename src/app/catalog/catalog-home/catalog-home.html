@@ -28,33 +28,33 @@
     <h1>{{ 'catalog.songs' | translate }}</h1>
     <mat-divider></mat-divider>
 
-    <song-list [songs]="songResults()?.content ?? []" />
+    <eufonica-song-list [songs]="songResults()?.content ?? []" />
 
     <h1>{{ 'catalog.playlists' | translate }}</h1>
     <mat-divider></mat-divider>
 
-    <playlist-list [playlists]="playlistResults()?.content ?? []"></playlist-list>
+    <eufonica-playlist-list [playlists]="playlistResults()?.content ?? []"></eufonica-playlist-list>
 
     <h1>{{ 'catalog.artists' | translate }}</h1>
     <mat-divider></mat-divider>
 
-    <artist-list [artists]="artistResults()?.content ?? []"></artist-list>
+    <eufonica-artist-list [artists]="artistResults()?.content ?? []"></eufonica-artist-list>
 
     <h1>{{ 'catalog.albums' | translate }}</h1>
     <mat-divider></mat-divider>
 
-    <album-list [albums]="albumResults()?.content ?? []"></album-list>
+    <eufonica-album-list [albums]="albumResults()?.content ?? []"></eufonica-album-list>
   }
   @if (selectedTabIndex === 1) {
-    <song-list [songs]="songResults()?.content ?? []" />
+    <eufonica-song-list [songs]="songResults()?.content ?? []" />
   }
   @if (selectedTabIndex === 2) {
-    <playlist-list [playlists]="playlistResults()?.content ?? []"></playlist-list>
+    <eufonica-playlist-list [playlists]="playlistResults()?.content ?? []"></eufonica-playlist-list>
   }
   @if (selectedTabIndex === 3) {
-    <artist-list [artists]="artistResults()?.content ?? []"></artist-list>
+    <eufonica-artist-list [artists]="artistResults()?.content ?? []"></eufonica-artist-list>
   }
   @if (selectedTabIndex === 4) {
-    <album-list [albums]="albumResults()?.content ?? []"></album-list>
+    <eufonica-album-list [albums]="albumResults()?.content ?? []"></eufonica-album-list>
   }
 </div>

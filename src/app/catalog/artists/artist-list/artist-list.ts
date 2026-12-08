@@ -3,7 +3,7 @@ import { ArtistShort } from '../models/artist-short';
 import { ArtistCard } from '../artist-card/artist-card';
 
 @Component({
-  selector: 'artist-list',
+  selector: 'eufonica-artist-list',
   imports: [ArtistCard],
   templateUrl: './artist-list.html',
   styleUrl: './artist-list.css',

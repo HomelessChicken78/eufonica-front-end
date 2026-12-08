@@ -22,7 +22,7 @@ import { ArtistList } from '../artists/artist-list/artist-list';
 import { AlbumList } from '../albums/album-list/album-list';
 
 @Component({
-  selector: 'app-catalog-home',
+  selector: 'eufonica-app-catalog-home',
   imports: [
     MatFormField,
     MatInput,

@@ -2,7 +2,7 @@ import { Component, input } from '@angular/core';
 import { ArtistShort } from '../models/artist-short';
 
 @Component({
-  selector: 'artist-card',
+  selector: 'eufonica-artist-card',
   imports: [],
   templateUrl: './artist-card.html',
   styleUrl: './artist-card.css',

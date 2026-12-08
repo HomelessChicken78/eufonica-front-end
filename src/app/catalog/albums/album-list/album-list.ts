@@ -3,7 +3,7 @@ import { AlbumShort } from '../models/album-short';
 import { AlbumCard } from '../album-card/album-card';
 
 @Component({
-  selector: 'album-list',
+  selector: 'eufonica-album-list',
   imports: [AlbumCard],
   templateUrl: './album-list.html',
   styleUrl: './album-list.css',

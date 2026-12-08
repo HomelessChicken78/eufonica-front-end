@@ -13,7 +13,7 @@ import { Router } from '@angular/router';
 import { Auth } from '../auth';
 
 @Component({
-  selector: 'app-signup',
+  selector: 'eufonica-signup',
   imports: [
     ReactiveFormsModule,
     MatFormField,

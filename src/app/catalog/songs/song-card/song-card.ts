@@ -3,7 +3,7 @@ import { SongShort } from '../models/song-short';
 import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
-  selector: 'song-card',
+  selector: 'eufonica-song-card',
   imports: [TranslatePipe],
   templateUrl: './song-card.html',
   styleUrl: './song-card.css',
