@@ -15,7 +15,7 @@ export class SongService {
 
   search(
     filters: SongSearchFilters,
-    sorting: SongSortOrder = 'AMOUNT_LIKES_DESC',
+    sorting: SongSortOrder = 'AMOUNT_LISTENS_DESC',
     pageSize = 10,
     pageNumber = 1,
   ): Observable<PageResponse<SongShort>> {
