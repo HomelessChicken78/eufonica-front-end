@@ -9,5 +9,5 @@ import { AlbumCard } from '../album-card/album-card';
   styleUrl: './album-list.css',
 })
 export class AlbumList {
-  albums = input<AlbumShort[]>();
+  albums = input<AlbumShort[]>([]);
 }

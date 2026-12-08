@@ -9,5 +9,5 @@ import { ArtistCard } from '../artist-card/artist-card';
   styleUrl: './artist-list.css',
 })
 export class ArtistList {
-  artists = input<ArtistShort[]>();
+  artists = input<ArtistShort[]>([]);
 }

@@ -9,5 +9,5 @@ import { PlaylistShort } from '../models/playlist-short';
   styleUrl: './playlist-list.css',
 })
 export class PlaylistList {
-  playlists = input<PlaylistShort[]>();
+  playlists = input<PlaylistShort[]>([]);
 }
