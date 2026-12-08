@@ -1,0 +1,9 @@
+<div class="catalog-card">
+  <div class="catalog-card-title">{{ song().title }}</div>
+  <div class="catalog-card-data">
+    <span>{{ song().durationSec }}s</span>
+    <span>{{ song().amountListens }}
+      {{ song().amountListens === 1 ? ('catalog.listen' | translate) : ('catalog.listens' | translate) }}
+    </span>
+  </div>
+</div>

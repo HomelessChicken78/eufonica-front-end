@@ -21,7 +21,9 @@
     "songs": "Canzoni",
     "albums": "Album",
     "artists": "Artisti",
-    "playlists": "Playlist"
+    "playlists": "Playlist",
+    "listens": "Ascolti",
+    "listen": "Listen"
   },
   "shared": {
     "sendButton": "Invia",
