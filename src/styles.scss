@@ -99,3 +99,16 @@ mat-error.form-error mat-icon {
   width: 90px;
   text-align: right;
 }
+
+.catalog-card-data span.catalog-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.catalog-card-data mat-icon {
+  font-size: 1rem;
+  width: 1rem;
+  height: 1rem;
+  line-height: 1rem;
+}

@@ -3,11 +3,11 @@
     <div class="catalog-card-title">{{ song().title }}</div>
   </div>
   <div class="catalog-card-data">
-    <span>{{ song().durationSec }}s</span>
-    <span>{{ song().amountListens }}
+    <span class="catalog-stat">{{ song().durationSec }}s</span>
+    <span class="catalog-stat">{{ song().amountListens }}
       <mat-icon>headphones</mat-icon>
     </span>
-    <span>{{ song().amountLikes }}
+    <span class="catalog-stat">{{ song().amountLikes }}
       <mat-icon>favorite</mat-icon>
     </span>
   </div>
