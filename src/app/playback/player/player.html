@@ -44,6 +44,7 @@
     </mat-slider>
 
     <div class="player-duration-controls">
+      <span class="player-duration-text">{{ formatDuration(playerService.currentTime$()) }}</span>
       <mat-slider
         min="0"
         [max]="playerService.duration$()"
@@ -56,6 +57,7 @@
           (input)="onSeek($event)"
         />
       </mat-slider>
+      <span class="player-duration-text">{{ formatDuration(playerService.duration$()) }}</span>
     </div>
   </div>
 }
