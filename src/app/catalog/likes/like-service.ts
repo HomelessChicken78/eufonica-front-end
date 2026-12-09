@@ -36,9 +36,11 @@ export class LikeService {
 
   private likeSong(songId: string): Observable<void> {
     return this.http
-      .put<void>(`/songs/${songId}/likes`, {
-        context: new HttpContext().set(SKIP_ERROR_INTERCEPTOR, true),
-      })
+      .put<void>(
+        `/songs/${songId}/likes`,
+        {},
+        { context: new HttpContext().set(SKIP_ERROR_INTERCEPTOR, true) },
+      )
       .pipe(
         tap(() => {
           this.songService.updateLikes(songId, +1);
