@@ -4,6 +4,77 @@
   left: 0;
   right: 0;
   z-index: 999;
+  max-height: 50%;
   background-color: #15302f;
-  color: white
+  color: white;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0.8rem 2rem;
+  box-sizing: border-box;
+}
+
+.player-track {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex: 1;
+  min-width: 0;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.player-track mat-icon {
+  margin-left: auto;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.player-controls {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.player-controls button {
+  color: var(--mat-sys-primary) !important;
+  width: 4rem;
+  height: 4rem;
+}
+
+.player-controls button.player-play-button {
+  background-color: var(--mat-sys-secondary) !important;
+  color: var(--mat-sys-primary) !important;
+  width: 4rem;
+  height: 4rem;
+  margin-inline: 1rem;
+}
+
+.player-controls button mat-icon {
+  font-size: 2rem;
+  width: 2rem;
+  height: 2rem;
+  line-height: 2.4rem;
+}
+
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 10rem;
+}
+
+.volume-control mat-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.volume-control mat-slider {
+  flex: 1;
 }

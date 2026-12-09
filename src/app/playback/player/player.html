@@ -12,15 +12,17 @@
       </mat-icon>
     </div>
 
-    <button (click)="playerService.previous()">
-      <mat-icon>skip_previous</mat-icon>
-    </button>
-    <button (click)="playerService.togglePlayPause()">
-      <mat-icon>{{ playerService.isPlaying$() ? "stop" : "play_arrow" }}</mat-icon>
-    </button>
-    <button (click)="playerService.next()">
-      <mat-icon>skip_next</mat-icon>
-    </button>
+    <div class="player-controls">
+      <button mat-icon-button (click)="playerService.previous()">
+        <mat-icon>skip_previous</mat-icon>
+      </button>
+      <button class="player-play-button" mat-icon-button (click)="playerService.togglePlayPause()">
+        <mat-icon>{{ playerService.isPlaying$() ? "pause" : "play_arrow" }}</mat-icon>
+      </button>
+      <button mat-icon-button (click)="playerService.next()">
+        <mat-icon>skip_next</mat-icon>
+      </button>
+    </div>
 
     <mat-icon>
       {{

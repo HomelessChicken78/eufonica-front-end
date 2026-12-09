@@ -5,10 +5,11 @@ import { SongShort } from '../../catalog/songs/models/song-short';
 import { MatIcon } from '@angular/material/icon';
 import { Auth } from '../../auth/auth';
 import { MatSlider, MatSliderThumb } from '@angular/material/slider';
+import { MatIconButton } from '@angular/material/button';
 
 @Component({
   selector: 'eufonica-player',
-  imports: [MatIcon, MatSlider, MatSliderThumb],
+  imports: [MatIcon, MatSlider, MatSliderThumb, MatIconButton],
   templateUrl: './player.html',
   styleUrl: './player.css',
 })
