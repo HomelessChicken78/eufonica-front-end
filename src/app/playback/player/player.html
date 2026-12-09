@@ -1,0 +1,8 @@
+<p> {{ playerService.currentSong()?.title }}</p>
+<audio
+  #audioElement
+  (timeupdate)="onTimeUpdate()"
+  (loadedmetadata)="onLoadedMetadata()"
+  (ended)="playerService.onSongEnded()"
+  style="display: none"
+></audio>

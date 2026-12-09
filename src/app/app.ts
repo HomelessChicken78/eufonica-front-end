@@ -2,10 +2,11 @@ import { Component, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { Auth } from './auth/auth';
 import { Header } from './layout/header/header';
+import { Player } from './playback/player/player';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header],
+  imports: [RouterOutlet, Header, Player],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
