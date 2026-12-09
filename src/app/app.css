@@ -1,0 +1,7 @@
+.page-content {
+  padding-bottom: 80px;
+}
+
+router-outlet + * {
+
+}
