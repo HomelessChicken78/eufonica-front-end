@@ -56,11 +56,18 @@ mat-error.form-error mat-icon {
 
 .catalog-card-main {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
   flex: 1 1 auto;
   min-width: 0;
 }
 
+.catalog-card-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
 
 .catalog-card {
   width: 100%;
@@ -111,4 +118,8 @@ mat-error.form-error mat-icon {
   width: 1.5rem;
   height: 1.5rem;
   line-height: 1.5rem;
+}
+
+.catalog-play-button {
+  background-color: var(--mat-sys-secondary) !important;
 }

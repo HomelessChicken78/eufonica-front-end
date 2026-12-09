@@ -1,10 +1,12 @@
 <div class="catalog-card">
   <div class="catalog-card-main">
-    <button mat-mini-fab style="background-color: purple" aria-label="Play"
+    <button mat-mini-fab class="catalog-play-button" aria-label="Play"
             (click)="playerService.playOrStop(song())">
       <mat-icon>{{ playerService.isCurrentlyPlaying(song().id) ? "stop" : "play_arrow" }}</mat-icon>
     </button>
-    <div class="catalog-card-title">{{ song().title }}</div>
+    <div class="catalog-card-text">
+      <div class="catalog-card-title">{{ song().title }}</div>
+    </div>
   </div>
   <div class="catalog-card-data">
     <span class="catalog-stat">{{ song().durationSec }}s</span>
@@ -14,7 +16,7 @@
       >headphones</mat-icon>
     </span>
     <span class="catalog-stat"
-        [matTooltip]="song().amountLikes === 1 ? ('catalog.like' | translate) : ('catalog.likes' | translate)"
+          [matTooltip]="song().amountLikes === 1 ? ('catalog.like' | translate) : ('catalog.likes' | translate)"
     >{{ song().amountLikes }}
       <mat-icon
         [style.color]="isLiked() ? 'red' : null" style="cursor: pointer;"
