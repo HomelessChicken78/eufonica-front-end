@@ -81,35 +81,16 @@ export class CatalogHome implements OnDestroy {
             .subscribe();
 
         if (searches.playlists !== undefined)
-          searches.playlists.subscribe({
-            error: () =>
-              this.toast.error(
-                this.translate.instant('shared.errorMessages.unexpectedSearch', {
-                  resource: translate.instant('catalog.playlists').toLowerCase(),
-                }),
-              ),
-          });
+          searches.playlists.subscribe();
 
         if (searches.artists !== undefined)
           searches.artists.subscribe({
             next: (result) => this.artistResults.set(result),
-            error: () =>
-              this.toast.error(
-                this.translate.instant('shared.errorMessages.unexpectedSearch', {
-                  resource: translate.instant('catalog.artists').toLowerCase(),
-                }),
-              ),
           });
 
         if (searches.albums !== undefined)
           searches.albums.subscribe({
             next: (result) => this.albumResults.set(result),
-            error: () =>
-              this.toast.error(
-                this.translate.instant('shared.errorMessages.unexpectedSearch', {
-                  resource: translate.instant('catalog.albums').toLowerCase(),
-                }),
-              ),
           });
       },
     );

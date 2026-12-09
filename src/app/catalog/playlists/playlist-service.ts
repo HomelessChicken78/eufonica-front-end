@@ -1,12 +1,14 @@
 import { Injectable, signal } from '@angular/core';
 import { HttpClient, HttpContext } from '@angular/common/http';
-import { Observable, tap } from 'rxjs';
+import { catchError, Observable, tap, throwError } from 'rxjs';
 import { PageResponse } from '../../core/models/page-response';
 import { toHttpParams } from '../../shared/utils/http-params.util';
 import { PlaylistSearchFilters } from './models/playlist-search-filters';
 import { PlaylistSortOrder } from './models/playlist-sort-order';
 import { PlaylistShort } from './models/playlist-short';
 import { SKIP_ERROR_INTERCEPTOR } from '../../shared/http/http-context-tokens';
+import { TranslateService } from '@ngx-translate/core';
+import { NgxMatToastService } from 'ngx-mat-toast';
 
 @Injectable({
   providedIn: 'root',
@@ -15,7 +17,11 @@ export class PlaylistService {
   private readonly playlistResults = signal<PageResponse<PlaylistShort> | null>(null);
   readonly playlistResults$ = this.playlistResults.asReadonly();
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private translate: TranslateService,
+    private toast: NgxMatToastService
+  ) {}
 
   search(
     filters: PlaylistSearchFilters,
@@ -32,7 +38,16 @@ export class PlaylistService {
         params,
         context: new HttpContext().set(SKIP_ERROR_INTERCEPTOR, true),
       })
-      .pipe(tap((result) => this.playlistResults.set(result)));
+      .pipe(
+        tap((result) => this.playlistResults.set(result)),
+        catchError((err) => {
+          this.toast.error(this.translate.instant(
+            'shared.errorMessages.unexpectedSearch',
+            { "resource": this.translate.instant('catalog.playlists').toLowerCase() }
+          ));
+          return throwError(() => err)
+        })
+      );
   }
 
   updateLikes(playlistId: string, delta: number) {
