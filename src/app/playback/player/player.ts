@@ -61,4 +61,10 @@ export class Player {
     this.audioRef.nativeElement.volume = volume;
     this.playerService.updateVolume(volume);
   }
+
+  onSeek(event: Event): void {
+    const seconds = Number((event.target as HTMLInputElement).value);
+    this.audioRef.nativeElement.currentTime = seconds;
+    this.playerService.updateCurrentTime(seconds);
+  }
 }

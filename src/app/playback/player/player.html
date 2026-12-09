@@ -42,6 +42,21 @@
         aria-label="Volume"
       />
     </mat-slider>
+
+    <div class="player-duration-controls">
+      <mat-slider
+        min="0"
+        [max]="playerService.duration$()"
+        step="1"
+        discrete
+      >
+        <input
+          matSliderThumb
+          [value]="playerService.currentTime$()"
+          (input)="onSeek($event)"
+        />
+      </mat-slider>
+    </div>
   </div>
 }
 
