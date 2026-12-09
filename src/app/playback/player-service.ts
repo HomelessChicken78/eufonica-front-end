@@ -84,7 +84,7 @@ export class PlayerService {
   }
 
   isCurrentlyPlaying(songId: string): boolean {
-    return this.isPlaying$() && this.currentSong()?.id === songId;
+    return this.isPlaying() && this.currentSong()?.id === songId;
   }
 
   updateCurrentTime(seconds: number): void {
@@ -97,6 +97,11 @@ export class PlayerService {
 
   togglePlayPause(): void {
     this.isPlaying.update((v) => !v);
+  }
+
+  playOrStop(song: SongShort) {
+    if (this.currentSong()?.id === song.id) this.togglePlayPause();
+    else this.play(song);
   }
 
   play(song: SongShort): void {
