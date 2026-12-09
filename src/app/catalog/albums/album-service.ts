@@ -1,10 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { HttpClient, HttpContext } from '@angular/common/http';
-import { PlaylistSearchFilters } from '../playlists/models/playlist-search-filters';
-import { PlaylistSortOrder } from '../playlists/models/playlist-sort-order';
 import { catchError, Observable, tap, throwError } from 'rxjs';
 import { PageResponse } from '../../core/models/page-response';
-import { SongShort } from '../songs/models/song-short';
 import { toHttpParams } from '../../shared/utils/http-params.util';
 import { AlbumShort } from './models/album-short';
 import { AlbumSearchFilters } from './models/album-search-filters';
@@ -16,6 +13,9 @@ import { NgxMatToastService } from 'ngx-mat-toast';
   providedIn: 'root',
 })
 export class AlbumService {
+  private readonly albumResults = signal<PageResponse<AlbumShort> | null>(null);
+  readonly albumResults$ = this.albumResults.asReadonly();
+
   constructor(
     private http: HttpClient,
     private translate: TranslateService,
@@ -34,6 +34,7 @@ export class AlbumService {
         context: new HttpContext().set(SKIP_ERROR_INTERCEPTOR, true),
       })
       .pipe(
+        tap((result) => this.albumResults.set(result)),
         catchError((err) => {
           this.toast.error(
             this.translate.instant('shared.errorMessages.unexpectedSearch', {

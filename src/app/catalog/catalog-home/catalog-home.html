@@ -39,7 +39,7 @@
       </eufonica-catalog-section>
 
       <eufonica-catalog-section [title]="'catalog.albums' | translate">
-        <eufonica-album-list [albums]="albumResults()?.content ?? []" />
+        <eufonica-album-list />
       </eufonica-catalog-section>
     }
     @case (1) {
@@ -52,7 +52,7 @@
       <eufonica-artist-list />
     }
     @case (4) {
-      <eufonica-album-list [albums]="albumResults()?.content ?? []" />
+      <eufonica-album-list />
     }
   }
 
