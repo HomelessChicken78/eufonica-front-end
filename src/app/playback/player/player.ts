@@ -42,7 +42,7 @@ export class Player {
       if (!audioElement || !src) return;
 
       audioElement.src = src;
-      audioElement.play();
+      audioElement.play().catch(() => {});
     });
   }
 
