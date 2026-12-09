@@ -8,6 +8,7 @@ import { ArtistShort } from './models/artist-short';
 import { SKIP_ERROR_INTERCEPTOR } from '../../shared/http/http-context-tokens';
 import { TranslateService } from '@ngx-translate/core';
 import { NgxMatToastService } from 'ngx-mat-toast';
+import { ArtistFull } from './models/artist-full';
 
 @Injectable({
   providedIn: 'root',
@@ -44,5 +45,9 @@ export class ArtistService {
           return throwError(() => err);
         }),
       );
+  }
+
+  getArtistById(artistId: string): Observable<ArtistFull> {
+    return this.http.get<ArtistFull>(`/artists/${artistId}`);
   }
 }

@@ -1,8 +1,9 @@
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, effect, Injectable, signal } from '@angular/core';
 import { SongShort } from '../catalog/songs/models/song-short';
 import { LikeService } from '../catalog/likes/like-service';
 import { SongAudioService } from '../catalog/songs/song-audio-service';
 import { ListenService } from '../catalog/songs/listen-service';
+import { ArtistService } from '../catalog/artists/artist-service';
 
 @Injectable({
   providedIn: 'root',
@@ -24,6 +25,9 @@ export class PlayerService {
     return song !== null && this.likeService.isSongLiked(song.id);
   });
 
+  private readonly artistName = signal<string | null>(null);
+  readonly artistName$ = this.artistName.asReadonly();
+
   private readonly audioSrc = signal<string | null>(null);
   readonly audioSrc$ = this.audioSrc.asReadonly();
 
@@ -43,7 +47,22 @@ export class PlayerService {
     private likeService: LikeService,
     private listenService: ListenService,
     private audioService: SongAudioService,
-  ) {}
+    private artistService: ArtistService,
+  ) {
+    effect(() => {
+      const song = this.currentSong();
+
+      if (!song) {
+        this.artistName.set(null);
+        return;
+      }
+
+      this.artistService.getArtistById(song.artistOwnerId).subscribe({
+        next: (art) => this.artistName.set(art.name),
+        error: () => this.artistName.set(null),
+      });
+    });
+  }
 
   private loadAndPlay(song: SongShort): void {
     this.audioService.getAudioUrl(song.id).subscribe({
@@ -113,6 +132,16 @@ export class PlayerService {
     this.queue.set(newQueue);
     this.currentIndex.set(insertAt);
     this.loadAndPlay(song);
+  }
+
+  playFromQueue(index: number): void {
+    if (index < 0 || index >= this.queue().length) return;
+    this.currentIndex.set(index);
+    this.loadAndPlay(this.queue()[index]);
+  }
+
+  seekTo(seconds: number): void {
+    this.currentTime.set(seconds);
   }
 
   next(): void {
