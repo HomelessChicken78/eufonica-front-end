@@ -4,6 +4,7 @@ import { HttpClient, HttpContext, HttpErrorResponse } from '@angular/common/http
 import { NgxMatToastService } from 'ngx-mat-toast';
 import { TranslateService } from '@ngx-translate/core';
 import { SKIP_ERROR_INTERCEPTOR } from '../../shared/http/http-context-tokens';
+import { SongService } from '../songs/song-service';
 
 @Injectable({
   providedIn: 'root',
@@ -14,6 +15,7 @@ export class LikeService {
 
   constructor(
     private http: HttpClient,
+    private songService: SongService,
     private translate: TranslateService,
     private toast: NgxMatToastService,
   ) {}
@@ -39,6 +41,7 @@ export class LikeService {
       })
       .pipe(
         tap(() => {
+          this.songService.updateLikes(songId, +1);
           const updated = new Set(this.likedSongIds());
           updated.add(songId);
           this.likedSongIds.set(updated);
@@ -53,6 +56,7 @@ export class LikeService {
   private unlikeSong(songId: string): Observable<void> {
     return this.http.delete<void>(`/songs/${songId}/likes`).pipe(
       tap(() => {
+        this.songService.updateLikes(songId, -1);
         const updated = new Set(this.likedSongIds());
         updated.delete(songId);
         this.likedSongIds.set(updated);
