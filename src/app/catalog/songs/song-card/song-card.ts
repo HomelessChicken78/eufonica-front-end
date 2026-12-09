@@ -13,11 +13,13 @@ import { Auth } from '../../../auth/auth';
   styleUrl: './song-card.css',
 })
 export class SongCard {
-  constructor(public likeService: LikeService, public auth: Auth) {}
-
   song = input.required<SongShort>();
-
   isLiked = input.required<boolean>();
+
+  constructor(
+    public likeService: LikeService,
+    public auth: Auth,
+  ) {}
 
   onLikeClick(): void {
     this.likeService.toggleSongLike(this.song().id).subscribe();
