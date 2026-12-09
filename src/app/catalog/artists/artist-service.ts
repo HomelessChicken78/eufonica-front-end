@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { HttpClient, HttpContext } from '@angular/common/http';
 import { catchError, Observable, tap, throwError } from 'rxjs';
 import { PageResponse } from '../../core/models/page-response';
@@ -13,6 +13,9 @@ import { NgxMatToastService } from 'ngx-mat-toast';
   providedIn: 'root',
 })
 export class ArtistService {
+  private readonly artistResults = signal<PageResponse<ArtistShort> | null>(null);
+  readonly artistResults$ = this.artistResults.asReadonly();
+
   constructor(
     private http: HttpClient,
     private translate: TranslateService,
@@ -31,6 +34,7 @@ export class ArtistService {
         context: new HttpContext().set(SKIP_ERROR_INTERCEPTOR, true),
       })
       .pipe(
+        tap((result) => this.artistResults.set(result)),
         catchError((err) => {
           this.toast.error(
             this.translate.instant('shared.errorMessages.unexpectedSearch', {

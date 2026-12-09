@@ -57,7 +57,6 @@ export class CatalogHome implements OnDestroy {
   );
   searchValue = '';
 
-  artistResults = signal<PageResponse<ArtistShort> | null>(null);
   albumResults = signal<PageResponse<AlbumShort> | null>(null);
 
   constructor(
@@ -84,9 +83,7 @@ export class CatalogHome implements OnDestroy {
           searches.playlists.subscribe();
 
         if (searches.artists !== undefined)
-          searches.artists.subscribe({
-            next: (result) => this.artistResults.set(result),
-          });
+          searches.artists.subscribe();
 
         if (searches.albums !== undefined)
           searches.albums.subscribe({

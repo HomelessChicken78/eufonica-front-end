@@ -1,6 +1,7 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { ArtistShort } from '../models/artist-short';
 import { ArtistCard } from '../artist-card/artist-card';
+import { ArtistService } from '../artist-service';
 
 @Component({
   selector: 'eufonica-artist-list',
@@ -9,5 +10,7 @@ import { ArtistCard } from '../artist-card/artist-card';
   styleUrl: './artist-list.css',
 })
 export class ArtistList {
-  artists = input<ArtistShort[]>([]);
+  constructor(private artistService: ArtistService) {}
+
+  artists = computed(() => this.artistService.artistResults$()?.content ?? []);
 }
