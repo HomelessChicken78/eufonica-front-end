@@ -60,4 +60,15 @@ export class SongService {
 
     this.songResults.set({ ...current, content: updatedContent });
   }
+
+  updateListens(songId: string, delta: number) {
+    const current = this.songResults();
+    if (!current) return;
+
+    const updatedContent = current.content.map((song) =>
+      song.id === songId ? { ...song, amountListens: song.amountListens + delta } : song,
+    );
+
+    this.songResults.set({ ...current, content: updatedContent });
+  }
 }
