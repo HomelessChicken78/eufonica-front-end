@@ -57,7 +57,6 @@ export class CatalogHome implements OnDestroy {
   );
   searchValue = '';
 
-  songResults = signal<PageResponse<SongShort> | null>(null);
   playlistResults = signal<PageResponse<PlaylistShort> | null>(null);
   likedPlaylistIds = signal<Set<string>>(new Set());
   artistResults = signal<PageResponse<ArtistShort> | null>(null);
@@ -77,7 +76,6 @@ export class CatalogHome implements OnDestroy {
           searches.songs
             .pipe(
               switchMap((result) => {
-                this.songResults.set(result);
                 const ids = result.content.map((s) => s.id);
                 return this.likeService.checkLikedSongs(ids);
               }),

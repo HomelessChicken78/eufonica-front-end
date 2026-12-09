@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 import { PageResponse } from '../../core/models/page-response';
 import { SongShort } from './models/song-short';
 import { SongSearchFilters } from './models/song-search-filters';
@@ -11,6 +11,9 @@ import { SongSortOrder } from './models/song-sort-order';
   providedIn: 'root',
 })
 export class SongService {
+  private readonly songResults = signal<PageResponse<SongShort> | null>(null);
+  readonly songResults$ = this.songResults.asReadonly();
+
   constructor(private http: HttpClient) {}
 
   search(
@@ -23,6 +26,19 @@ export class SongService {
       .set('sortOrder', sorting)
       .set('pageSize', pageSize)
       .set('pageNumber', pageNumber);
-    return this.http.get<PageResponse<SongShort>>('/songs', { params });
+    return this.http
+      .get<PageResponse<SongShort>>('/songs', { params })
+      .pipe(tap((response) => this.songResults.set(response)));
+  }
+
+  updateLikes(songId: string, delta: number) {
+    const current = this.songResults();
+    if (!current) return;
+
+    const updatedContent = current.content.map((song) =>
+      song.id === songId ? { ...song, amountLikes: song.amountLikes + delta } : song,
+    );
+
+    this.songResults.set({ ...current, content: updatedContent });
   }
 }
