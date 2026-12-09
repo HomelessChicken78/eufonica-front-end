@@ -20,7 +20,7 @@ export class Auth {
     this._isLoggedIn.set(true);
   }
 
-  async login() {
+  async checkSession(): Promise<void> {
     const session = await fetchAuthSession();
     if (session.tokens !== undefined) {
       this.http.get('/users/me').subscribe({
@@ -34,6 +34,13 @@ export class Auth {
           }
         },
       });
+    }
+  }
+
+  async login() {
+    const session = await fetchAuthSession();
+    if (session.tokens !== undefined) {
+      await this.checkSession();
     } else {
       signInWithRedirect();
     }

@@ -18,6 +18,8 @@ export class App implements OnInit {
     const isReturningFromCognito = new URLSearchParams(window.location.search).has('code');
     if (isReturningFromCognito) {
       await this.auth.login();
+    } else {
+      await this.auth.checkSession();
     }
   }
 }
