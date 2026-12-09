@@ -10,9 +10,12 @@
       >queue_music</mat-icon>
     </span>
     <span class="catalog-stat">{{ playlist().amountLikes }}
-        <mat-icon
-         [matTooltip]="playlist().amountLikes === 1 ? ('catalog.like' | translate) : ('catalog.likes' | translate)"
-        >favorite</mat-icon>
+      <mat-icon
+        [style.color]="isLiked() ? 'red' : null" style="cursor: pointer;"
+        [style.cursor]="auth.isLoggedIn() ? 'pointer' : 'default'"
+        [style.opacity]="auth.isLoggedIn() ? 1 : 0.5"
+        (click)="onLikeClick()"
+      >favorite</mat-icon>
     </span>
   </div>
 </div>

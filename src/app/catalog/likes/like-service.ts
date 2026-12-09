@@ -5,6 +5,7 @@ import { NgxMatToastService } from 'ngx-mat-toast';
 import { TranslateService } from '@ngx-translate/core';
 import { SKIP_ERROR_INTERCEPTOR } from '../../shared/http/http-context-tokens';
 import { SongService } from '../songs/song-service';
+import { PlaylistService } from '../playlists/playlist-service';
 
 @Injectable({
   providedIn: 'root',
@@ -13,9 +14,13 @@ export class LikeService {
   private readonly likedSongIds = signal<Set<string>>(new Set());
   readonly likedSongIds$ = this.likedSongIds.asReadonly();
 
+  private readonly likedPlaylistIds = signal<Set<string>>(new Set());
+  readonly likedPlaylistIds$ = this.likedPlaylistIds.asReadonly();
+
   constructor(
     private http: HttpClient,
     private songService: SongService,
+    private playlistService: PlaylistService,
     private translate: TranslateService,
     private toast: NgxMatToastService,
   ) {}
@@ -56,17 +61,77 @@ export class LikeService {
   }
 
   private unlikeSong(songId: string): Observable<void> {
-    return this.http.delete<void>(`/songs/${songId}/likes`).pipe(
-      tap(() => {
-        this.songService.updateLikes(songId, -1);
-        const updated = new Set(this.likedSongIds());
-        updated.delete(songId);
-        this.likedSongIds.set(updated);
-      }),
-      catchError((err: HttpErrorResponse) => {
-        this.toast.error(this.translate.instant('catalog.errorMessages.failedUnlike'));
-        return throwError(() => err);
-      }),
-    );
+    return this.http
+      .delete<void>(`/songs/${songId}/likes`, {
+        context: new HttpContext().set(SKIP_ERROR_INTERCEPTOR, true),
+      })
+      .pipe(
+        tap(() => {
+          this.songService.updateLikes(songId, -1);
+          const updated = new Set(this.likedSongIds());
+          updated.delete(songId);
+          this.likedSongIds.set(updated);
+        }),
+        catchError((err: HttpErrorResponse) => {
+          this.toast.error(this.translate.instant('catalog.errorMessages.failedUnlike'));
+          return throwError(() => err);
+        }),
+      );
+  }
+
+  isPlaylistLiked(playlistId: string): boolean {
+    return this.likedPlaylistIds().has(playlistId);
+  }
+
+  checkLikedPlaylists(playlistIds: string[]): Observable<string[]> {
+    return this.http
+      .post<string[]>('/playlists/likes/check', playlistIds)
+      .pipe(tap((likedIds) => this.likedPlaylistIds.set(new Set(likedIds))));
+  }
+
+  togglePlaylistLike(playlistId: string): Observable<void> {
+    return this.isPlaylistLiked(playlistId)
+      ? this.unlikePlaylist(playlistId)
+      : this.likePlaylist(playlistId);
+  }
+
+  private likePlaylist(playlistId: string): Observable<void> {
+    return this.http
+      .put<void>(
+        `/playlists/${playlistId}/likes`,
+        {},
+        { context: new HttpContext().set(SKIP_ERROR_INTERCEPTOR, true) },
+      )
+      .pipe(
+        tap(() => {
+          this.playlistService.updateLikes(playlistId, +1);
+          const updated = new Set(this.likedPlaylistIds());
+          updated.add(playlistId);
+          this.likedPlaylistIds.set(updated);
+        }),
+        catchError((err: HttpErrorResponse) => {
+          this.toast.error(this.translate.instant('catalog.errorMessages.failedLike'));
+          return throwError(() => err);
+        }),
+      );
+  }
+
+  private unlikePlaylist(playlistId: string): Observable<void> {
+    return this.http
+      .delete<void>(`/playlists/${playlistId}/likes`, {
+        context: new HttpContext().set(SKIP_ERROR_INTERCEPTOR, true),
+      })
+      .pipe(
+        tap(() => {
+          this.playlistService.updateLikes(playlistId, -1);
+          const updated = new Set(this.likedPlaylistIds());
+          updated.delete(playlistId);
+          this.likedPlaylistIds.set(updated);
+        }),
+        catchError((err: HttpErrorResponse) => {
+          this.toast.error(this.translate.instant('catalog.errorMessages.failedUnlike'));
+          return throwError(() => err);
+        }),
+      );
   }
 }

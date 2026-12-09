@@ -2,6 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { PlaylistCard } from '../playlist-card/playlist-card';
 import { PlaylistShort } from '../models/playlist-short';
 import { PlaylistService } from '../playlist-service';
+import { LikeService } from '../../likes/like-service';
 
 @Component({
   selector: 'eufonica-playlist-list',
@@ -10,7 +11,10 @@ import { PlaylistService } from '../playlist-service';
   styleUrl: './playlist-list.css',
 })
 export class PlaylistList {
-  constructor(private playlistService: PlaylistService) {}
+  constructor(
+    private playlistService: PlaylistService,
+    public likeService: LikeService,
+  ) {}
 
   playlists = computed(() => this.playlistService.playlistResults$()?.content ?? []);
 }

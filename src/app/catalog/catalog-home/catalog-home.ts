@@ -1,4 +1,4 @@
-import { Component, OnDestroy, signal } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { MatFormField, MatSuffix } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatIcon } from '@angular/material/icon';
@@ -10,11 +10,6 @@ import { MatTab, MatTabChangeEvent, MatTabGroup } from '@angular/material/tabs';
 import { NgxMatToastService } from 'ngx-mat-toast';
 import { CatalogService } from '../catalog-service';
 import { combineLatest } from 'rxjs';
-import { PageResponse } from '../../core/models/page-response';
-import { SongShort } from '../songs/models/song-short';
-import { PlaylistShort } from '../playlists/models/playlist-short';
-import { ArtistShort } from '../artists/models/artist-short';
-import { AlbumShort } from '../albums/models/album-short';
 import { SongList } from '../songs/song-list/song-list';
 import { PlaylistList } from '../playlists/playlist-list/playlist-list';
 import { ArtistList } from '../artists/artist-list/artist-list';
@@ -78,7 +73,14 @@ export class CatalogHome implements OnDestroy {
             .subscribe();
 
         if (searches.playlists !== undefined)
-          searches.playlists.subscribe();
+          searches.playlists
+            .pipe(
+              switchMap((result) => {
+                const ids = result.content.map((p) => p.id);
+                return this.likeService.checkLikedPlaylists(ids);
+              }),
+            )
+            .subscribe();
 
         if (searches.artists !== undefined)
           searches.artists.subscribe();

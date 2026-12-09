@@ -3,6 +3,8 @@ import { PlaylistShort } from '../models/playlist-short';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MatTooltip } from '@angular/material/tooltip';
+import { LikeService } from '../../likes/like-service';
+import { Auth } from '../../../auth/auth';
 
 @Component({
   selector: 'eufonica-playlist-card',
@@ -12,4 +14,14 @@ import { MatTooltip } from '@angular/material/tooltip';
 })
 export class PlaylistCard {
   playlist = input.required<PlaylistShort>();
+  isLiked = input.required<boolean>();
+
+  constructor(
+    public likeService: LikeService,
+    public auth: Auth,
+  ) {}
+
+  onLikeClick(): void {
+    this.likeService.togglePlaylistLike(this.playlist().id).subscribe();
+  }
 }
