@@ -1,11 +1,12 @@
 import { Injectable, signal } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { PageResponse } from '../../core/models/page-response';
 import { SongShort } from './models/song-short';
 import { SongSearchFilters } from './models/song-search-filters';
 import { toHttpParams } from '../../shared/utils/http-params.util';
 import { SongSortOrder } from './models/song-sort-order';
+import { SKIP_ERROR_INTERCEPTOR } from '../../shared/http/http-context-tokens';
 
 @Injectable({
   providedIn: 'root',
@@ -27,7 +28,10 @@ export class SongService {
       .set('pageSize', pageSize)
       .set('pageNumber', pageNumber);
     return this.http
-      .get<PageResponse<SongShort>>('/songs', { params })
+      .get<PageResponse<SongShort>>('/songs', {
+        params,
+        context: new HttpContext().set(SKIP_ERROR_INTERCEPTOR, true),
+      })
       .pipe(tap((response) => this.songResults.set(response)));
   }
 

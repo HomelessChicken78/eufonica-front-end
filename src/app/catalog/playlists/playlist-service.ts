@@ -1,11 +1,12 @@
 import { Injectable, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { PageResponse } from '../../core/models/page-response';
 import { toHttpParams } from '../../shared/utils/http-params.util';
 import { PlaylistSearchFilters } from './models/playlist-search-filters';
 import { PlaylistSortOrder } from './models/playlist-sort-order';
 import { PlaylistShort } from './models/playlist-short';
+import { SKIP_ERROR_INTERCEPTOR } from '../../shared/http/http-context-tokens';
 
 @Injectable({
   providedIn: 'root',
@@ -26,10 +27,12 @@ export class PlaylistService {
       .set('sortOrder', sorting)
       .set('pageSize', pageSize)
       .set('pageNumber', pageNumber);
-    return this.http.get<PageResponse<PlaylistShort>>('/playlists', { params })
-      .pipe(
-        tap((result) => this.playlistResults.set(result))
-      );
+    return this.http
+      .get<PageResponse<PlaylistShort>>('/playlists', {
+        params,
+        context: new HttpContext().set(SKIP_ERROR_INTERCEPTOR, true),
+      })
+      .pipe(tap((result) => this.playlistResults.set(result)));
   }
 
   updateLikes(playlistId: string, delta: number) {

@@ -1,8 +1,9 @@
 import { Injectable, signal } from '@angular/core';
 import { catchError, Observable, tap, throwError } from 'rxjs';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpErrorResponse } from '@angular/common/http';
 import { NgxMatToastService } from 'ngx-mat-toast';
 import { TranslateService } from '@ngx-translate/core';
+import { SKIP_ERROR_INTERCEPTOR } from '../../shared/http/http-context-tokens';
 
 @Injectable({
   providedIn: 'root',
@@ -32,17 +33,21 @@ export class LikeService {
   }
 
   private likeSong(songId: string): Observable<void> {
-    return this.http.put<void>(`/songs/${songId}/likes`, {}).pipe(
-      tap(() => {
-        const updated = new Set(this.likedSongIds());
-        updated.add(songId);
-        this.likedSongIds.set(updated);
-      }),
-      catchError((err: HttpErrorResponse) => {
-        this.toast.error(this.translate.instant('catalog.errorMessages.failedLike'));
-        return throwError(() => err);
-      }),
-    );
+    return this.http
+      .put<void>(`/songs/${songId}/likes`, {
+        context: new HttpContext().set(SKIP_ERROR_INTERCEPTOR, true),
+      })
+      .pipe(
+        tap(() => {
+          const updated = new Set(this.likedSongIds());
+          updated.add(songId);
+          this.likedSongIds.set(updated);
+        }),
+        catchError((err: HttpErrorResponse) => {
+          this.toast.error(this.translate.instant('catalog.errorMessages.failedLike'));
+          return throwError(() => err);
+        }),
+      );
   }
 
   private unlikeSong(songId: string): Observable<void> {

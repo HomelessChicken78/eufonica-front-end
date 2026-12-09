@@ -8,11 +8,14 @@ import { accessTokenInterceptorFn } from './core/interceptors/api-access-token-h
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { provideTranslateService } from '@ngx-translate/core';
 import { provideNgxMatToast } from 'ngx-mat-toast';
+import { httpErrorInterceptor } from './core/interceptors/http-error-interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideHttpClient(withInterceptors([accessTokenInterceptorFn, httpInterceptorFn])),
+    provideHttpClient(
+      withInterceptors([accessTokenInterceptorFn, httpInterceptorFn, httpErrorInterceptor]),
+    ),
     provideRouter(routes),
     provideTranslateService({
       loader: provideTranslateHttpLoader({
@@ -25,6 +28,6 @@ export const appConfig: ApplicationConfig = {
     provideNgxMatToast({
       duration: 5000,
       position: { horizontal: 'end', vertical: 'top' },
-    })
+    }),
   ],
 };

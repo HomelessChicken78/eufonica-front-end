@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpContext } from '@angular/common/http';
 import { PlaylistSearchFilters } from '../playlists/models/playlist-search-filters';
 import { PlaylistSortOrder } from '../playlists/models/playlist-sort-order';
 import { Observable } from 'rxjs';
@@ -8,6 +8,7 @@ import { SongShort } from '../songs/models/song-short';
 import { toHttpParams } from '../../shared/utils/http-params.util';
 import { AlbumShort } from './models/album-short';
 import { AlbumSearchFilters } from './models/album-search-filters';
+import { SKIP_ERROR_INTERCEPTOR } from '../../shared/http/http-context-tokens';
 
 @Injectable({
   providedIn: 'root',
@@ -23,6 +24,9 @@ export class AlbumService {
     const params = toHttpParams(filters)
       .set('pageSize', pageSize)
       .set('pageNumber', pageNumber);
-    return this.http.get<PageResponse<AlbumShort>>('/albums', { params });
+    return this.http.get<PageResponse<AlbumShort>>('/albums', {
+      params,
+      context: new HttpContext().set(SKIP_ERROR_INTERCEPTOR, true),
+    });
   }
 }
