@@ -4,6 +4,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';
 import { LikeService } from '../../likes/like-service';
+import { Auth } from '../../../auth/auth';
 
 @Component({
   selector: 'eufonica-song-card',
@@ -12,7 +13,7 @@ import { LikeService } from '../../likes/like-service';
   styleUrl: './song-card.css',
 })
 export class SongCard {
-  constructor(public likeService: LikeService) {}
+  constructor(public likeService: LikeService, public auth: Auth) {}
 
   song = input.required<SongShort>();
 
