@@ -1,16 +1,25 @@
 import { Component, effect, ElementRef, ViewChild } from '@angular/core';
 import { PlayerService } from '../player-service';
+import { LikeService } from '../../catalog/likes/like-service';
+import { SongShort } from '../../catalog/songs/models/song-short';
+import { MatIcon } from '@angular/material/icon';
+import { Auth } from '../../auth/auth';
+import { MatSlider, MatSliderThumb } from '@angular/material/slider';
 
 @Component({
   selector: 'eufonica-player',
-  imports: [],
+  imports: [MatIcon, MatSlider, MatSliderThumb],
   templateUrl: './player.html',
   styleUrl: './player.css',
 })
 export class Player {
   @ViewChild('audioElement') audioRef!: ElementRef<HTMLAudioElement>;
 
-  constructor(protected playerService: PlayerService) {
+  constructor(
+    protected playerService: PlayerService,
+    protected auth: Auth,
+    protected likeService: LikeService,
+  ) {
     effect(() => {
       const playing = this.playerService.isPlaying$();
       const src = this.playerService.audioSrc$();
@@ -43,5 +52,12 @@ export class Player {
 
   onLoadedMetadata(): void {
     this.playerService.updateDuration(this.audioRef.nativeElement.duration);
+  }
+
+  onVolumeChange(event: Event): void {
+    const volume = Number((event.target as HTMLInputElement).value) / 100;
+
+    this.audioRef.nativeElement.volume = volume;
+    this.playerService.updateVolume(volume);
   }
 }

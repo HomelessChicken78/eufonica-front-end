@@ -110,6 +110,12 @@ export class PlayerService {
     this.currentTime.set(seconds);
   }
 
+  updateVolume(value: number): void {
+    if (value < 0 || value > 1) return;
+
+    this.volume.set(value);
+  }
+
   updateDuration(seconds: number): void {
     this.duration.set(seconds);
   }

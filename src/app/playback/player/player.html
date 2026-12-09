@@ -1,4 +1,48 @@
-<p> {{ playerService.currentSong()?.title }}</p>
+@if (playerService.currentSong(); as song) {
+  <div class="player">
+    <div class="player-track">
+      <div>{{ song.title }}</div>
+      <div>{{ playerService.artistName$() }}</div>
+      <mat-icon
+        [style.color]="playerService.isCurrentSongLiked() ? 'red' : null" style="cursor: pointer;"
+        [style.cursor]="auth.isLoggedIn() ? 'pointer' : 'default'"
+        [style.opacity]="auth.isLoggedIn() ? 1 : 0.5"
+        (click)="likeService.toggleSongLike(song.id).subscribe()"
+      >favorite
+      </mat-icon>
+    </div>
+
+    <button (click)="playerService.previous()">
+      <mat-icon>skip_previous</mat-icon>
+    </button>
+    <button (click)="playerService.togglePlayPause()">
+      <mat-icon>{{ playerService.isPlaying$() ? "stop" : "play_arrow" }}</mat-icon>
+    </button>
+    <button (click)="playerService.next()">
+      <mat-icon>skip_next</mat-icon>
+    </button>
+
+    <mat-icon>
+      {{
+        playerService.volume$() === 0
+          ? 'volume_mute'
+          : playerService.volume$() < 0.5
+            ? 'volume_down'
+            : 'volume_up'
+      }}
+    </mat-icon>
+
+    <mat-slider min="0" max="100" step="1" discrete>
+      <input
+        matSliderThumb
+        [value]="playerService.volume$() * 100"
+        (input)="onVolumeChange($event)"
+        aria-label="Volume"
+      />
+    </mat-slider>
+  </div>
+}
+
 <audio
   #audioElement
   (timeupdate)="onTimeUpdate()"
