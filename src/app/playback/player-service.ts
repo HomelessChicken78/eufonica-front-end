@@ -83,6 +83,10 @@ export class PlayerService {
     }
   }
 
+  isCurrentlyPlaying(songId: string): boolean {
+    return this.isPlaying$() && this.currentSong()?.id === songId;
+  }
+
   updateCurrentTime(seconds: number): void {
     this.currentTime.set(seconds);
   }
