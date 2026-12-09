@@ -5,10 +5,12 @@ import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';
 import { LikeService } from '../../likes/like-service';
 import { Auth } from '../../../auth/auth';
+import { MatMiniFabButton } from '@angular/material/button';
+import { PlayerService } from '../../../playback/player-service';
 
 @Component({
   selector: 'eufonica-song-card',
-  imports: [MatIcon, TranslatePipe, MatTooltip],
+  imports: [MatIcon, TranslatePipe, MatTooltip, MatMiniFabButton],
   templateUrl: './song-card.html',
   styleUrl: './song-card.css',
 })
@@ -18,6 +20,7 @@ export class SongCard {
 
   constructor(
     public likeService: LikeService,
+    protected playerService: PlayerService,
     public auth: Auth,
   ) {}
 

@@ -1,5 +1,9 @@
 <div class="catalog-card">
   <div class="catalog-card-main">
+    <button mat-mini-fab style="background-color: purple" aria-label="Play"
+            (click)="playerService.playOrStop(song())">
+      <mat-icon>{{ playerService.isCurrentlyPlaying(song().id) ? "stop" : "play_arrow" }}</mat-icon>
+    </button>
     <div class="catalog-card-title">{{ song().title }}</div>
   </div>
   <div class="catalog-card-data">
