@@ -1,11 +1,12 @@
 import { Injectable, signal } from '@angular/core';
-import { catchError, Observable, tap, throwError } from 'rxjs';
+import { catchError, EMPTY, Observable, tap, throwError } from 'rxjs';
 import { HttpClient, HttpContext, HttpErrorResponse } from '@angular/common/http';
 import { NgxMatToastService } from 'ngx-mat-toast';
 import { TranslateService } from '@ngx-translate/core';
 import { SKIP_ERROR_INTERCEPTOR } from '../../shared/http/http-context-tokens';
 import { SongService } from '../songs/song-service';
 import { PlaylistService } from '../playlists/playlist-service';
+import { Auth } from '../../auth/auth';
 
 @Injectable({
   providedIn: 'root',
@@ -21,6 +22,7 @@ export class LikeService {
     private http: HttpClient,
     private songService: SongService,
     private playlistService: PlaylistService,
+    private auth: Auth,
     private translate: TranslateService,
     private toast: NgxMatToastService,
   ) {}
@@ -36,6 +38,8 @@ export class LikeService {
   }
 
   toggleSongLike(songId: string): Observable<void> {
+    if (!this.auth.isLoggedIn()) return EMPTY;
+
     return this.isSongLiked(songId) ? this.unlikeSong(songId) : this.likeSong(songId);
   }
 
