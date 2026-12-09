@@ -57,8 +57,6 @@ export class CatalogHome implements OnDestroy {
   );
   searchValue = '';
 
-  playlistResults = signal<PageResponse<PlaylistShort> | null>(null);
-  likedPlaylistIds = signal<Set<string>>(new Set());
   artistResults = signal<PageResponse<ArtistShort> | null>(null);
   albumResults = signal<PageResponse<AlbumShort> | null>(null);
 
@@ -84,7 +82,6 @@ export class CatalogHome implements OnDestroy {
 
         if (searches.playlists !== undefined)
           searches.playlists.subscribe({
-            next: (result) => this.playlistResults.set(result),
             error: () =>
               this.toast.error(
                 this.translate.instant('shared.errorMessages.unexpectedSearch', {

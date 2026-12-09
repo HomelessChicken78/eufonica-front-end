@@ -1,6 +1,7 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { PlaylistCard } from '../playlist-card/playlist-card';
 import { PlaylistShort } from '../models/playlist-short';
+import { PlaylistService } from '../playlist-service';
 
 @Component({
   selector: 'eufonica-playlist-list',
@@ -9,5 +10,7 @@ import { PlaylistShort } from '../models/playlist-short';
   styleUrl: './playlist-list.css',
 })
 export class PlaylistList {
-  playlists = input<PlaylistShort[]>([]);
+  constructor(private playlistService: PlaylistService) {}
+
+  playlists = computed(() => this.playlistService.playlistResults$()?.content ?? []);
 }
