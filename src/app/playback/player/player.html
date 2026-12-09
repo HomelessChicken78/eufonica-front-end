@@ -4,7 +4,7 @@
       <div>{{ song.title }}</div>
       <div>{{ playerService.artistName$() }}</div>
       <mat-icon
-        [style.color]="playerService.isCurrentSongLiked() ? 'red' : null" style="cursor: pointer;"
+        [style.color]="playerService.isCurrentSongLiked() ? 'red' : null"
         [style.cursor]="auth.isLoggedIn() ? 'pointer' : 'default'"
         [style.opacity]="auth.isLoggedIn() ? 1 : 0.5"
         (click)="likeService.toggleSongLike(song.id).subscribe()"
@@ -24,48 +24,32 @@
       </button>
     </div>
 
-    <mat-icon>
-      {{
-        playerService.volume$() === 0
-          ? 'volume_mute'
-          : playerService.volume$() < 0.5
-            ? 'volume_down'
-            : 'volume_up'
-      }}
-    </mat-icon>
-
-    <mat-slider min="0" max="100" step="1" discrete>
-      <input
-        matSliderThumb
-        [value]="playerService.volume$() * 100"
-        (input)="onVolumeChange($event)"
-        aria-label="Volume"
-      />
-    </mat-slider>
-
     <div class="player-duration-controls">
       <span class="player-duration-text">{{ formatDuration(playerService.currentTime$()) }}</span>
-      <mat-slider
-        min="0"
-        [max]="playerService.duration$()"
-        step="1"
-        discrete
-      >
-        <input
-          matSliderThumb
-          [value]="playerService.currentTime$()"
-          (input)="onSeek($event)"
-        />
+      <mat-slider min="0" [max]="playerService.duration$()" step="1" discrete>
+        <input matSliderThumb [value]="playerService.currentTime$()" (input)="onSeek($event)" />
       </mat-slider>
       <span class="player-duration-text">{{ formatDuration(playerService.duration$()) }}</span>
     </div>
+
+    <div class="volume-control">
+      <mat-icon tabindex="0">
+        {{
+          playerService.volume$() === 0
+            ? 'volume_mute'
+            : playerService.volume$() < 0.5
+              ? 'volume_down'
+              : 'volume_up'
+        }}
+      </mat-icon>
+
+      <div class="volume-popover">
+        <div class="volume-popover-inner">
+          <mat-slider min="0" max="100" step="1" discrete>
+            <input matSliderThumb [value]="playerService.volume$() * 100" (input)="onVolumeChange($event)" aria-label="Volume" />
+          </mat-slider>
+        </div>
+      </div>
+    </div>
   </div>
 }
-
-<audio
-  #audioElement
-  (timeupdate)="onTimeUpdate()"
-  (loadedmetadata)="onLoadedMetadata()"
-  (ended)="playerService.onSongEnded()"
-  style="display: none"
-></audio>

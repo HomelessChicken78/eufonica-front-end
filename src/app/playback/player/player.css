@@ -63,18 +63,41 @@
 }
 
 .volume-control {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  min-width: 10rem;
+  flex: 0 0 auto;
 }
 
-.volume-control mat-icon {
-  flex-shrink: 0;
+.volume-popover {
+  position: absolute;
+  bottom: 100%;
+  right: -0.5rem;
+  width: 10rem;
+  box-sizing: border-box;
+  padding-bottom: 0.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 10;
+}
+
+.volume-popover-inner {
+  background-color: #1f3d3c;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
   display: flex;
   align-items: center;
 }
 
-.volume-control mat-slider {
-  flex: 1;
+.volume-control:hover .volume-popover,
+.volume-control:focus-within .volume-popover {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.volume-popover mat-slider {
+  width: 100%;
 }
