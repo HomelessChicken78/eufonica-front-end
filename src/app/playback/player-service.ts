@@ -1,6 +1,8 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { SongShort } from '../catalog/songs/models/song-short';
 import { LikeService } from '../catalog/likes/like-service';
+import { SongAudioService } from '../catalog/songs/song-audio-service';
+import { ListenService } from '../catalog/songs/listen-service';
 
 @Injectable({
   providedIn: 'root',
@@ -22,6 +24,9 @@ export class PlayerService {
     return song !== null && this.likeService.isSongLiked(song.id);
   });
 
+  private readonly audioSrc = signal<string | null>(null);
+  readonly audioSrc$ = this.audioSrc.asReadonly();
+
   private readonly isPlaying = signal(false);
   readonly isPlaying$ = this.isPlaying.asReadonly();
 
@@ -34,8 +39,49 @@ export class PlayerService {
   private readonly duration = signal(0);
   readonly duration$ = this.duration.asReadonly();
 
-  constructor(private likeService: LikeService) {}
+  constructor(
+    private likeService: LikeService,
+    private listenService: ListenService,
+    private audioService: SongAudioService,
+  ) {}
 
+  private loadAndPlay(song: SongShort): void {
+    this.audioService.getAudioUrl(song.id).subscribe({
+      next: (response) => {
+        this.audioSrc.set(response.url);
+        this.isPlaying.set(true);
+      },
+    });
+  }
+
+  private reportCurrentListen(secPlayed: number): void {
+    if (!this.currentSong()) return;
+    this.listenService.reportListen(this.currentSong()!.id, secPlayed).subscribe();
+  }
+
+  private advance(): void {
+    if (this.currentIndex() === null) return;
+
+    const nextIndex = this.currentIndex()! + 1;
+    if (nextIndex < this.queue().length) {
+      this.currentIndex.set(nextIndex);
+      this.loadAndPlay(this.queue()[nextIndex]);
+    } else {
+      this.isPlaying.set(false);
+    }
+  }
+
+  private retreat(): void {
+    if (this.currentIndex() === null) return;
+
+    const prevIndex = this.currentIndex()! - 1;
+    if (prevIndex >= 0) {
+      this.currentIndex.set(prevIndex);
+      this.loadAndPlay(this.queue()[prevIndex]);
+    } else {
+      this.isPlaying.set(false);
+    }
+  }
 
   updateCurrentTime(seconds: number): void {
     this.currentTime.set(seconds);
@@ -43,5 +89,35 @@ export class PlayerService {
 
   updateDuration(seconds: number): void {
     this.duration.set(seconds);
+  }
+
+  togglePlayPause(): void {
+    this.isPlaying.update((v) => !v);
+  }
+
+  play(song: SongShort): void {
+    const idx = this.currentIndex();
+
+    const insertAt = idx !== null ? idx + 1 : 0;
+    const newQueue = [...this.queue().slice(0, insertAt), song, ...this.queue().slice(insertAt)];
+
+    this.queue.set(newQueue);
+    this.currentIndex.set(insertAt);
+    this.loadAndPlay(song);
+  }
+
+  next(): void {
+    this.reportCurrentListen(this.currentTime());
+    this.advance();
+  }
+
+  previous(): void {
+    this.reportCurrentListen(this.currentTime());
+    this.retreat();
+  }
+
+  onSongEnded(): void {
+    this.reportCurrentListen(this.duration());
+    this.advance();
   }
 }
