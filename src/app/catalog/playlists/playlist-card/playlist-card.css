@@ -1,0 +1,20 @@
+.catalog-card {
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.catalog-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: #B2E5DC;
+  transform: translateY(-2px);
+}
+
+.catalog-card:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.catalog-card:focus-visible {
+  outline: 2px solid var(--mat-sys-secondary);
+  outline-offset: 2px;
+}
