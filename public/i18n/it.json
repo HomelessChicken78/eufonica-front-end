@@ -32,8 +32,10 @@
         "unlisted": "NON IN ELENCO"
       }
     },
-    "listens": "Ascolti",
-    "listen": "Listen",
+    "listens": {
+      "singular": "Ascolto",
+      "plural": "Ascolti"
+    },
     "entries": {
       "singular": "Brano",
       "plural": "Brani",

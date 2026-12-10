@@ -32,8 +32,10 @@
         "unlisted": "UNLISTED"
       }
     },
-    "listens": "Listens",
-    "listen": "Listen",
+    "listens": {
+      "singular": "Listen",
+      "plural": "Listens"
+    },
     "entries": {
       "singular": "Entry",
       "plural": "Entries",

@@ -12,7 +12,7 @@
     <span class="catalog-stat">{{ song().durationSec }}s</span>
     <span class="catalog-stat">{{ song().amountListens }}
       <mat-icon
-        [matTooltip]="song().amountListens === 1 ? ('catalog.listen' | translate) : ('catalog.listens' | translate)"
+        [matTooltip]="song().amountListens === 1 ? ('catalog.listens.singular' | translate) : ('catalog.listens.plural' | translate)"
       >headphones</mat-icon>
     </span>
     <span class="catalog-stat"
