@@ -1,13 +1,12 @@
- import { Component, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
- import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 export interface ConfirmActionData {
   title: string;
   message: string;
   confirmLabel?: string;
-  confirmButtonColor?: string;
 }
 
 @Component({

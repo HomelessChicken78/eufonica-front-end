@@ -19,6 +19,32 @@ html {
   );
 }
 
+.btn-danger {
+  @include mat.button-overrides(
+    (
+      outlined-label-text-color: var(--mat-sys-error),
+      outlined-outline-color: var(--mat-sys-error),
+      outlined-state-layer-color: var(--mat-sys-error),
+      outlined-ripple-color: color-mix(in srgb, var(--mat-sys-error) 12%, transparent),
+    )
+  );
+}
+
+.btn-danger-filled {
+  @include mat.button-overrides(
+    (
+      filled-container-color: var(--mat-sys-error),
+      filled-label-text-color: var(--mat-sys-on-error),
+      filled-state-layer-color: var(--mat-sys-on-error),
+      filled-ripple-color: color-mix(in srgb, var(--mat-sys-on-error) 12%, transparent),
+      protected-container-color: var(--mat-sys-error),
+      protected-label-text-color: var(--mat-sys-on-error),
+      protected-state-layer-color: var(--mat-sys-on-error),
+      protected-ripple-color: color-mix(in srgb, var(--mat-sys-on-error) 12%, transparent),
+    )
+  );
+}
+
 body {
   // Default the application to a light color theme. This can be changed to
   // `dark` to enable the dark color theme, or to `light dark` to defer to the

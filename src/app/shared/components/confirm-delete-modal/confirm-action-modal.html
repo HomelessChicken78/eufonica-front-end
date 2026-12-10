@@ -6,7 +6,7 @@
 
 <mat-dialog-actions align="end">
   <button mat-button (click)="onCancel()">{{ 'shared.cancel' | translate }}</button>
-  <button mat-raised-button [color]="data.confirmButtonColor ?? 'warn'" (click)="onConfirm()">
+  <button mat-raised-button class="btn-danger-filled" (click)="onConfirm()">
     {{ data.confirmLabel ?? ( 'shared.confirm' | translate ) }}
   </button>
 </mat-dialog-actions>

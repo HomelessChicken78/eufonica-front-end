@@ -96,6 +96,12 @@ export class PlaylistView {
     });
 
     dialogRef.afterClosed().subscribe((confirmed) => {
+      // Material returns focus to the button that opened the dialog, which
+      // leaves its focus-state-layer visibly "stuck on" (more noticeable now
+      // that it's colored red via .btn-danger). Blur it once the dialog is
+      // gone so it doesn't look like a lingering hover/active state.
+      (document.activeElement as HTMLElement | null)?.blur();
+
       if (confirmed) {
       }
     });

@@ -6,8 +6,8 @@
       </div>
       <div class="playlist-header-controls">
         <div class="playlist-delete-button">
-          <button class="btn-danger" (click)="onDeleteClick()">
-            <mat-icon>delete</mat-icon>
+          <button matButton="outlined" class="btn-danger" (click)="onDeleteClick()">
+            <mat-icon matButtonIcon>delete</mat-icon>
             {{ 'shared.delete' | translate }}
           </button>
         </div>
