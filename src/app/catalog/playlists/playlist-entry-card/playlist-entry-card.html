@@ -26,4 +26,9 @@
       </div>
     </div>
   }
+  @if (isOwner()) {
+    <mat-icon
+      [matTooltip]="'catalog.entries.remove' | translate"
+    >delete</mat-icon>
+  }
 </div>
