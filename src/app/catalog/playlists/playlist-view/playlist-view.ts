@@ -58,7 +58,7 @@ export class PlaylistView {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private navigationHistory: NavigationHistoryService,
+    protected navigationHistory: NavigationHistoryService,
     private translate: TranslateService,
     private auth: Auth,
     private playlistService: PlaylistService,

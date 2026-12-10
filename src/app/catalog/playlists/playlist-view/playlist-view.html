@@ -1,5 +1,14 @@
 @if (playlist$(); as playlist) {
   <div class="playlist-header">
+    <div class="back-to-previous-route-button">
+      <button>
+        {{
+          (navigationHistory.previousUrl$() === '/playlists/me'
+            ? 'nav.myPlaylists'
+            : 'nav.home') | translate
+        }}
+      </button>
+    </div>
     <div class="playlist-header-first-row">
       <div class="playlist-header-title">
         <h1>{{ playlist.name }}</h1>
