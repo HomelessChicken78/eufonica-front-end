@@ -6,6 +6,7 @@ import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
+import { NavService } from '../nav-service';
 
 @Component({
   selector: 'app-header',
@@ -18,6 +19,7 @@ export class Header {
 
   constructor(
     public auth: Auth,
+    protected navService: NavService,
     private router: Router,
   ) {
     this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => {
