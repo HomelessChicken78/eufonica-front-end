@@ -25,8 +25,10 @@
     "playlists": "Playlists",
     "listens": "Listens",
     "listen": "Listen",
-    "entries": "Entries",
-    "entry": "Entry",
+    "entries": {
+      "singular": "Entry",
+      "plural": "Entries"
+    },
     "likes": "Likes",
     "like": "Like",
     "errorMessages": {

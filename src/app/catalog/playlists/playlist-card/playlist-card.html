@@ -8,7 +8,7 @@
   <div class="catalog-card-data">
     <span class="catalog-stat">{{ playlist().numberOfEntries }}
       <mat-icon
-        [matTooltip]="playlist().numberOfEntries === 1 ? ('catalog.entry' | translate) : ('catalog.entries' | translate)"
+        [matTooltip]="playlist().numberOfEntries === 1 ? ('catalog.entries.singular' | translate) : ('catalog.entries.plural' | translate)"
       >queue_music</mat-icon>
     </span>
     <span class="catalog-stat">{{ playlist().amountLikes }}
