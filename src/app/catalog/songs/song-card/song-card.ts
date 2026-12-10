@@ -7,10 +7,11 @@ import { LikeService } from '../../likes/like-service';
 import { Auth } from '../../../auth/auth';
 import { MatMiniFabButton } from '@angular/material/button';
 import { PlayerService } from '../../../playback/player-service';
+import { PlaySongButton } from '../play-song-button/play-song-button';
 
 @Component({
   selector: 'eufonica-song-card',
-  imports: [MatIcon, TranslatePipe, MatTooltip, MatMiniFabButton],
+  imports: [MatIcon, TranslatePipe, MatTooltip, MatMiniFabButton, PlaySongButton],
   templateUrl: './song-card.html',
   styleUrl: './song-card.css',
 })
