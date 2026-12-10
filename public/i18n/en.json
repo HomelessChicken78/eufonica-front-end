@@ -32,7 +32,9 @@
     "playlists": {
       "plural": "Playlists",
       "addSongs": {
-        "name": "Add a song"
+        "name": "Add a song",
+        "success": "Song(s) added successfully!",
+        "errorNotOwner": "You are not allowed to add songs to this playlist."
       },
       "visibility": {
         "public": "PUBLIC",

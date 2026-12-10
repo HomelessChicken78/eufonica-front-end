@@ -7,11 +7,13 @@ import { PlaylistSearchFilters } from './models/playlist-search-filters';
 import { PlaylistSortOrder } from './models/playlist-sort-order';
 import { PlaylistShort } from './models/playlist-short';
 import { SKIP_ERROR_INTERCEPTOR } from '../../shared/http/http-context-tokens';
-import { TranslateService } from '@ngx-translate/core';
+import { translate, TranslateService } from '@ngx-translate/core';
 import { NgxMatToastService } from 'ngx-mat-toast';
 import { Playlist } from './models/playlist';
 import { Router } from '@angular/router';
 import { PlaylistEntrySortOrder } from './models/playlist-entry-sort-order';
+import { PlaylistEntryShort } from './models/playlist-entry-short';
+import { GeneralErrorResponse } from '../../core/models/general-error-response';
 
 @Injectable({
   providedIn: 'root',
@@ -79,6 +81,20 @@ export class PlaylistService {
 
   delete(playlistId: string): Observable<void> {
     return this.http.delete<void>(`/playlists/${playlistId}`);
+  }
+
+  addSongs(playlistId: string, songIds: string[]): Observable<PlaylistEntryShort[]> {
+    return this.http
+      .post<PlaylistEntryShort[]>(`/playlists/${playlistId}/entries`, { songIds })
+      .pipe(
+        catchError((err: HttpErrorResponse) => {
+          if (err.status === 403)
+            this.toast.error(this.translate.instant('catalog.playlists.addSongs.errorNotOwner'));
+          else if (err.status < 500)
+            this.toast.error(this.translate.instant('shared.errorMessages.unexpected'));
+          return throwError(() => err);
+        }),
+      );
   }
 
   updateLikes(playlistId: string, delta: number) {
