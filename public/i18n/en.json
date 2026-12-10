@@ -57,6 +57,9 @@
   },
   "shared": {
     "sendButton": "Send",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
     "searchInputLabel": "Search...",
     "loadMore": "Load more",
     "errorMessages": {
