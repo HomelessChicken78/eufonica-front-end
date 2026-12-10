@@ -19,7 +19,7 @@
   <mat-tab-group style="margin-bottom: 2rem" [selectedIndex]="selectedTabIndex" (selectedTabChange)="onTabChange($event)">
     <mat-tab [label]="'catalog.all' | translate"></mat-tab>
     <mat-tab [label]="'catalog.songs' | translate"></mat-tab>
-    <mat-tab [label]="'catalog.playlists' | translate"></mat-tab>
+    <mat-tab [label]="'catalog.playlists.plural' | translate"></mat-tab>
     <mat-tab [label]="'catalog.artists' | translate"></mat-tab>
     <mat-tab [label]="'catalog.albums' | translate"></mat-tab>
   </mat-tab-group>
@@ -30,7 +30,7 @@
         <eufonica-song-list/>
       </eufonica-catalog-section>
 
-      <eufonica-catalog-section [title]="'catalog.playlists' | translate">
+      <eufonica-catalog-section [title]="'catalog.playlists.plural' | translate">
         <eufonica-playlist-list />
       </eufonica-catalog-section>
 

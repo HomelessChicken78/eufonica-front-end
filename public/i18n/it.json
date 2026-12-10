@@ -22,7 +22,9 @@
     "albums": "Album",
     "artist": "Artista",
     "artists": "Artisti",
-    "playlists": "Playlist",
+    "playlists": {
+      "plural": "Playlist"
+    },
     "listens": "Ascolti",
     "listen": "Listen",
     "entries": {

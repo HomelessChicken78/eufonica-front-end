@@ -47,7 +47,7 @@ export class PlaylistService {
         catchError((err) => {
           this.toast.error(
             this.translate.instant('shared.errorMessages.unexpectedSearch', {
-              resource: this.translate.instant('catalog.playlists').toLowerCase(),
+              resource: this.translate.instant('catalog.playlists.plural').toLowerCase(),
             }),
           );
           return throwError(() => err);
