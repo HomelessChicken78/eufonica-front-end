@@ -38,7 +38,10 @@
       },
       "delete": {
         "title": "Delete the playlist?",
-        "message": "This action is permanent and irreversible."
+        "message": "This action is permanent and irreversible.",
+        "success": "Playlist deleted.",
+        "errorNotOwner": "You are not allowed to delete this playlist.",
+        "errorNotFound": "This playlist no longer exists."
       }
     },
     "listens": {

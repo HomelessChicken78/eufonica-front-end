@@ -12,6 +12,9 @@ import { MatButton } from '@angular/material/button';
 import { Auth } from '../../../auth/auth';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmActionModal } from '../../../shared/components/confirm-delete-modal/confirm-action-modal';
+import { NgxMatToastService } from 'ngx-mat-toast';
+import { HttpErrorResponse } from '@angular/common/http';
+import { NavigationHistoryService } from '../../../core/router-events/navigation-history-service';
 
 @Component({
   selector: 'eufonica-playlist-view',
@@ -46,11 +49,13 @@ export class PlaylistView {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
+    private navigationHistory: NavigationHistoryService,
     private translate: TranslateService,
     private auth: Auth,
     private playlistService: PlaylistService,
     private dialog: MatDialog,
     private uuidService: UuidService,
+    private toast: NgxMatToastService,
   ) {}
 
   private fetchPage(pageNumber: number, append: boolean): void {
@@ -103,7 +108,27 @@ export class PlaylistView {
       (document.activeElement as HTMLElement | null)?.blur();
 
       if (confirmed) {
+        this.deletePlaylist();
       }
+    });
+  }
+
+  private deletePlaylist(): void {
+    const id = this.playlistId();
+    if (!id) return;
+
+    this.playlistService.delete(id).subscribe({
+      next: () => {
+        this.toast.success(this.translate.instant('catalog.playlists.delete.success'));
+        this.router.navigate([this.navigationHistory.previousUrl$() ?? '/']);
+      },
+      error: (err: HttpErrorResponse) => {
+        if (err.status === 403) {
+          this.toast.error(this.translate.instant('catalog.playlists.delete.errorNotOwner'));
+        } else if (err.status === 404) {
+          this.toast.error(this.translate.instant('catalog.playlists.delete.errorNotFound'));
+        }
+      },
     });
   }
 }

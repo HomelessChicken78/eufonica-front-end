@@ -6,10 +6,12 @@
       </div>
       <div class="playlist-header-controls">
         <div class="playlist-delete-button">
-          <button matButton="outlined" class="btn-danger" (click)="onDeleteClick()">
-            <mat-icon matButtonIcon>delete</mat-icon>
-            {{ 'shared.delete' | translate }}
-          </button>
+          @if (isOwner()) {
+            <button matButton="outlined" class="btn-danger" (click)="onDeleteClick()">
+              <mat-icon matButtonIcon>delete</mat-icon>
+              {{ 'shared.delete' | translate }}
+            </button>
+          }
         </div>
       </div>
     </div>
@@ -17,7 +19,8 @@
       <span>{{
           ('catalog.playlists.visibility.' + playlist.visibility.toLowerCase()) | translate
         }}</span>
-      <span>{{ entries$().length }} / {{ playlist.playlistEntries.totalElements }} {{ 'catalog.entries.plural' | translate }}</span>
+      <span>{{ entries$().length }}
+        / {{ playlist.playlistEntries.totalElements }} {{ 'catalog.entries.plural' | translate }}</span>
       <span>{{ playlist.amountLikes }} like</span>
     </div>
   </div>
