@@ -23,7 +23,12 @@
     "artist": "Artista",
     "artists": "Artisti",
     "playlists": {
-      "plural": "Playlist"
+      "plural": "Playlist",
+      "visibility": {
+        "public": "PUBBLICA",
+        "private": "PRIVATA",
+        "unlisted": "NON IN ELENCO"
+      }
     },
     "listens": "Ascolti",
     "listen": "Listen",

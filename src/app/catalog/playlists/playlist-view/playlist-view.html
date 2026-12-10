@@ -2,7 +2,9 @@
   <div class="playlist-header">
     <h1>{{ playlist.name }}</h1>
     <div class="playlist-meta">
-      <span>{{ playlist.visibility }}</span>
+      <span>{{
+          ('catalog.playlists.visibility.' + playlist.visibility.toLowerCase()) | translate
+        }}</span>
       <span>{{ entries$().length }} / {{ playlist.playlistEntries.totalElements }} brani</span>
       <span>{{ playlist.amountLikes }} like</span>
     </div>

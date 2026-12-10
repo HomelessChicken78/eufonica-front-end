@@ -23,7 +23,12 @@
     "artist": "Artist",
     "artists": "Artists",
     "playlists": {
-      "plural": "Playlists"
+      "plural": "Playlists",
+      "visibility": {
+        "public": "PUBLIC",
+        "private": "PRIVATE",
+        "unlisted": "UNLISTED"
+      }
     },
     "listens": "Listens",
     "listen": "Listen",
