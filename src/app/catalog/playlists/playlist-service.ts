@@ -97,6 +97,27 @@ export class PlaylistService {
       );
   }
 
+  repositionEntry(
+    playlistId: string,
+    entryId: string,
+    newRankOrder: number,
+  ): Observable<PlaylistEntryRepositionResponse> {
+    return this.http
+      .patch<PlaylistEntryRepositionResponse>(
+        `/playlists/${playlistId}/entries/${entryId}/rank`,
+        { newRankOrder },
+      )
+      .pipe(
+        catchError((err: HttpErrorResponse) => {
+          if (err.status === 403)
+            this.toast.error(this.translate.instant('catalog.playlists.reposition.errorNotOwner'));
+          else if (err.status < 500)
+            this.toast.error(this.translate.instant('shared.errorMessages.unexpected'));
+          return throwError(() => err);
+        }),
+      );
+  }
+
   updateLikes(playlistId: string, delta: number) {
     const current = this.playlistResults();
     if (!current) return;
