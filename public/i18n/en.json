@@ -35,6 +35,10 @@
         "public": "PUBLIC",
         "private": "PRIVATE",
         "unlisted": "UNLISTED"
+      },
+      "delete": {
+        "title": "Delete the playlist?",
+        "message": "This action is permanent and irreversible."
       }
     },
     "listens": {

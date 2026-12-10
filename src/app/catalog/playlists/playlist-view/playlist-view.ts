@@ -6,10 +6,12 @@ import { PlaylistService } from '../playlist-service';
 import { UuidService } from '../../../shared/utils/uuid-service';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatIcon } from '@angular/material/icon';
-import { TranslatePipe } from '@ngx-translate/core';
+import { translate, TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { PlaylistEntryCard } from '../playlist-entry-card/playlist-entry-card';
 import { MatButton } from '@angular/material/button';
 import { Auth } from '../../../auth/auth';
+import { MatDialog } from '@angular/material/dialog';
+import { ConfirmActionModal } from '../../../shared/components/confirm-delete-modal/confirm-action-modal';
 
 @Component({
   selector: 'eufonica-playlist-view',
@@ -43,10 +45,12 @@ export class PlaylistView {
 
   constructor(
     private route: ActivatedRoute,
+    private router: Router,
+    private translate: TranslateService,
     private auth: Auth,
     private playlistService: PlaylistService,
+    private dialog: MatDialog,
     private uuidService: UuidService,
-    private router: Router,
   ) {}
 
   private fetchPage(pageNumber: number, append: boolean): void {
@@ -81,5 +85,19 @@ export class PlaylistView {
 
   loadMore(): void {
     this.fetchPage(this.currentPage + 1, true);
+  }
+
+  onDeleteClick() {
+    const dialogRef = this.dialog.open(ConfirmActionModal, {
+      data: {
+        title: this.translate.instant('catalog.playlists.delete.title'),
+        message: this.translate.instant('catalog.playlists.delete.message'),
+      },
+    });
+
+    dialogRef.afterClosed().subscribe((confirmed) => {
+      if (confirmed) {
+      }
+    });
   }
 }
