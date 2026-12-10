@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
-import { HttpClient, HttpContext } from '@angular/common/http';
-import { catchError, Observable, tap, throwError } from 'rxjs';
+import { HttpClient, HttpContext, HttpErrorResponse, HttpParams } from '@angular/common/http';
+import { catchError, EMPTY, Observable, tap, throwError } from 'rxjs';
 import { PageResponse } from '../../core/models/page-response';
 import { toHttpParams } from '../../shared/utils/http-params.util';
 import { PlaylistSearchFilters } from './models/playlist-search-filters';
@@ -9,6 +9,9 @@ import { PlaylistShort } from './models/playlist-short';
 import { SKIP_ERROR_INTERCEPTOR } from '../../shared/http/http-context-tokens';
 import { TranslateService } from '@ngx-translate/core';
 import { NgxMatToastService } from 'ngx-mat-toast';
+import { Playlist } from './models/playlist';
+import { Router } from '@angular/router';
+import { PlaylistEntrySortOrder } from './models/playlist-entry-sort-order';
 
 @Injectable({
   providedIn: 'root',
@@ -19,8 +22,9 @@ export class PlaylistService {
 
   constructor(
     private http: HttpClient,
+    private router: Router,
     private translate: TranslateService,
-    private toast: NgxMatToastService
+    private toast: NgxMatToastService,
   ) {}
 
   search(
@@ -41,13 +45,36 @@ export class PlaylistService {
       .pipe(
         tap((result) => this.playlistResults.set(result)),
         catchError((err) => {
-          this.toast.error(this.translate.instant(
-            'shared.errorMessages.unexpectedSearch',
-            { "resource": this.translate.instant('catalog.playlists').toLowerCase() }
-          ));
-          return throwError(() => err)
-        })
+          this.toast.error(
+            this.translate.instant('shared.errorMessages.unexpectedSearch', {
+              resource: this.translate.instant('catalog.playlists').toLowerCase(),
+            }),
+          );
+          return throwError(() => err);
+        }),
       );
+  }
+
+  find(
+    playlistId: string,
+    sorting: PlaylistEntrySortOrder = 'POSITION',
+    pageSize: number = 50,
+    pageNumber: number = 1,
+  ): Observable<Playlist> {
+    const params = new HttpParams()
+      .set('sortOrder', sorting)
+      .set('pageSize', pageSize)
+      .set('pageNumber', pageNumber);
+
+    return this.http.get<Playlist>(`/playlists/${playlistId}`, { params }).pipe(
+      catchError((err: HttpErrorResponse) => {
+        if (err.status === 404) {
+          this.router.navigate(['/not-found']);
+          return EMPTY;
+        }
+        return throwError(() => err);
+      }),
+    );
   }
 
   updateLikes(playlistId: string, delta: number) {
@@ -55,10 +82,11 @@ export class PlaylistService {
     if (!current) return;
 
     const updatedContent = current.content.map((playlist) =>
-      playlist.id === playlistId ? { ...playlist, amountLikes: playlist.amountLikes + delta } : playlist,
+      playlist.id === playlistId
+        ? { ...playlist, amountLikes: playlist.amountLikes + delta }
+        : playlist,
     );
 
     this.playlistResults.set({ ...current, content: updatedContent });
   }
 }
-

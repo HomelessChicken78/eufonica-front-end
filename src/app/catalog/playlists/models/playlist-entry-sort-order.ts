@@ -1,0 +1,6 @@
+export type PlaylistEntrySortOrder =
+  | 'POSITION'
+  | 'SONG_TITLE_ASC'
+  | 'SONG_TITLE_DESC'
+  | 'SONG_ARTIST_OWNER_NAME_ASC'
+  | 'SONG_ARTIST_OWNER_NAME_DESC';
