@@ -1,7 +1,7 @@
 @if (playlist$(); as playlist) {
   <div class="playlist-header">
     <div class="back-to-previous-route-button">
-      <button>
+      <button (click)="onBackButtonClick()">
         {{
           (navigationHistory.previousUrl$() === '/playlists/me'
             ? 'nav.myPlaylists'
