@@ -27,13 +27,13 @@
 
   <div class="entry-list" cdkDropList [cdkDropListDisabled]="!isOwner()">
     @for (entry of entries$(); track entry.id) {
-      <div cdkDrag [cdkDragDisabled]="!isOwner()">
+      <div cdkDrag [cdkDragDisabled]="!isOwner()" class="entry-drag-item">
         @if (isOwner()) {
-          <div cdkDragHandle>
+          <div class="entry-drag-handle" cdkDragHandle>
             <mat-icon>drag_indicator</mat-icon>
           </div>
         }
-        <eufonica-playlist-entry-card [entry]="entry"></eufonica-playlist-entry-card>
+        <eufonica-playlist-entry-card class="entry-drag-content" [entry]="entry"></eufonica-playlist-entry-card>
       </div>
     }
 
