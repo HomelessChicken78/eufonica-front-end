@@ -7,3 +7,21 @@
   color: #999;
   font-variant-numeric: tabular-nums;
 }
+
+.entry-title-deleted {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-style: italic;
+  color: #aaa;
+  font-size: 0.95rem;
+}
+
+.entry-title-deleted::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ddd;
+}
