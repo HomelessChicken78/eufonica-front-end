@@ -77,6 +77,10 @@ export class PlaylistService {
     );
   }
 
+  delete(playlistId: string): Observable<void> {
+    return this.http.delete<void>(`/playlists/${playlistId}`);
+  }
+
   updateLikes(playlistId: string, delta: number) {
     const current = this.playlistResults();
     if (!current) return;
