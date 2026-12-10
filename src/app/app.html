@@ -2,4 +2,8 @@
 <div class="page-content">
   <router-outlet></router-outlet>
 </div>
+
+@if (navService.isMenuOpen$()) {
+  <eufonica-nav-drawer />
+}
 <eufonica-player></eufonica-player>

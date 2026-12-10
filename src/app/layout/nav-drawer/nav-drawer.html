@@ -1,0 +1,67 @@
+<nav class="nav-drawer">
+  <div class="nav-section">
+    <a class="nav-link nav-link-primary" href="/" (click)="onLinkClick()">
+      <mat-icon>home</mat-icon>
+      Home
+    </a>
+  </div>
+
+  @if (auth.isLoggedIn()) {
+    <div class="nav-section">
+      <div class="nav-section-title">La mia libreria</div>
+      <a class="nav-link" href="/playlists/mine" (click)="onLinkClick()">
+        <mat-icon>queue_music</mat-icon>
+        Le mie playlist
+      </a>
+      <a class="nav-link" href="/likes" (click)="onLinkClick()">
+        <mat-icon>favorite</mat-icon>
+        I miei like
+      </a>
+    </div>
+  }
+
+  @if (auth.isLoggedIn() && !auth.isArtist()) {
+    <div class="nav-section">
+      <div class="nav-section-title">Artista</div>
+      <a class="nav-link" href="/artist/apply" (click)="onLinkClick()">
+        <mat-icon>mic</mat-icon>
+        Diventa artista
+      </a>
+    </div>
+  }
+
+  @if (auth.isArtist()) {
+    <div class="nav-section">
+      <div class="nav-section-title">Artista</div>
+      <a class="nav-link" routerLink="/" (click)="onLinkClick()">
+        <mat-icon>library_music</mat-icon>
+        I miei brani
+      </a>
+      <a class="nav-link" routerLink="/" (click)="onLinkClick()">
+        <mat-icon>album</mat-icon>
+        I miei album
+      </a>
+      <a class="nav-link" routerLink="/" (click)="onLinkClick()">
+        <mat-icon>history</mat-icon>
+        Le mie richieste
+      </a>
+    </div>
+  }
+
+  @if (auth.isAdmin()) {
+    <div class="nav-section">
+      <div class="nav-section-title">Amministrazione</div>
+      <a class="nav-link" routerLink="/" (click)="onLinkClick()">
+        <mat-icon>fact_check</mat-icon>
+        Richieste artisti
+      </a>
+    </div>
+  }
+
+  <div class="nav-section nav-section-bottom">
+    <a class="nav-link" routerLink="/" (click)="onLinkClick()">
+      <mat-icon>person</mat-icon>
+      Account
+    </a>
+  </div>
+</nav>
