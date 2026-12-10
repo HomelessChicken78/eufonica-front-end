@@ -2,6 +2,7 @@
   <div class="playlist-header">
     <div class="back-to-previous-route-button">
       <button (click)="onBackButtonClick()">
+        <mat-icon>arrow_back</mat-icon>
         {{
           (navigationHistory.previousUrl$() === '/playlists/me'
             ? 'nav.myPlaylists'
