@@ -20,6 +20,7 @@
     "all": "All",
     "songs": "Songs",
     "albums": "Albums",
+    "artist": "Artist",
     "artists": "Artists",
     "playlists": "Playlists",
     "listens": "Listens",
@@ -47,5 +48,20 @@
       "unexpected": "An unexpected error occurred.",
       "unexpectedSearch": "An unexpected error occurred while searching for {{resource}}."
     }
+  },
+  "nav": {
+    "home": "Home",
+    "myPlaylists": "My playlists",
+    "listenHistory": "Listen history",
+    "becomeArtist": "Become an artist",
+    "myLibrary": "My library",
+    "mySongs": "My songs",
+    "myAlbums": "My albums",
+    "myArtistRequests": "My requests",
+    "account": "Account"
+  },
+  "moderation": {
+    "name": "Moderation",
+    "artistRequests": "Artist requests"
   }
 }

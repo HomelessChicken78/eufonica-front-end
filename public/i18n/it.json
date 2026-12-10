@@ -20,6 +20,7 @@
     "all": "Tutti",
     "songs": "Canzoni",
     "albums": "Album",
+    "artist": "Artista",
     "artists": "Artisti",
     "playlists": "Playlist",
     "listens": "Ascolti",
@@ -47,5 +48,20 @@
       "unexpected": "Errore sconosciuto.",
       "unexpectedSearch": "Errore sconosciuto durante la ricerca di {{resource}}."
     }
+  },
+  "nav": {
+    "home": "Home",
+    "myPlaylists": "Le mie playlist",
+    "listenHistory": "Cronologia ascolti",
+    "becomeArtist": "Diventa un artista",
+    "myLibrary": "La mia libreria",
+    "mySongs": "I miei brani",
+    "myAlbums": "I miei album",
+    "myArtistRequests": "Le mie richieste",
+    "account": "Account"
+  },
+  "moderation": {
+    "name": "Amministrazione",
+    "artistRequests": "Richieste artisti"
   }
 }
