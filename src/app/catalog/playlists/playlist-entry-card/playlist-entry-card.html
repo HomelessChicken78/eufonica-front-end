@@ -5,7 +5,7 @@
         @if (isLoadingSong()) {
           <mat-progress-spinner mode="indeterminate" diameter="18"></mat-progress-spinner>
         } @else {
-          <mat-icon>{{ playerService.isCurrentlyPlaying(entry().songId!) ? "pause" : "play_arrow" }}</mat-icon>
+          <mat-icon>{{ playerService.isCurrentlyPlayingEntry(entry().id) ? "pause" : "play_arrow" }}</mat-icon>
         }
       </button>
       <div class="catalog-card-text">

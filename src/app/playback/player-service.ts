@@ -15,6 +15,10 @@ export class PlayerService {
   private readonly currentIndex = signal<number | null>(null);
   readonly currentIndex$ = this.currentIndex.asReadonly();
 
+  // NUOVO: a quale playlist-entry appartiene la riproduzione corrente (null = nessuna, es. dal catalogo)
+  private readonly currentEntryId = signal<string | null>(null);
+  readonly currentEntryId$ = this.currentEntryId.asReadonly();
+
   readonly currentSong = computed(() => {
     const i = this.currentIndex();
     return i !== null ? (this.queue()[i] ?? null) : null;
@@ -84,6 +88,7 @@ export class PlayerService {
     const nextIndex = this.currentIndex()! + 1;
     if (nextIndex < this.queue().length) {
       this.currentIndex.set(nextIndex);
+      this.currentEntryId.set(null);
       this.loadAndPlay(this.queue()[nextIndex]);
     } else {
       this.isPlaying.set(false);
@@ -96,6 +101,7 @@ export class PlayerService {
     const prevIndex = this.currentIndex()! - 1;
     if (prevIndex >= 0) {
       this.currentIndex.set(prevIndex);
+      this.currentEntryId.set(null);
       this.loadAndPlay(this.queue()[prevIndex]);
     } else {
       this.isPlaying.set(false);
@@ -106,13 +112,16 @@ export class PlayerService {
     return this.isPlaying() && this.currentSong()?.id === songId;
   }
 
+  isCurrentlyPlayingEntry(entryId: string): boolean {
+    return this.isPlaying() && this.currentEntryId() === entryId;
+  }
+
   updateCurrentTime(seconds: number): void {
     this.currentTime.set(seconds);
   }
 
   updateVolume(value: number): void {
     if (value < 0 || value > 1) return;
-
     this.volume.set(value);
   }
 
@@ -124,12 +133,18 @@ export class PlayerService {
     this.isPlaying.update((v) => !v);
   }
 
-  playOrStop(song: SongShort) {
-    if (this.currentSong()?.id === song.id) this.togglePlayPause();
-    else this.play(song);
+  playOrStop(song: SongShort, entryId: string | null = null) {
+    const isSameSong = this.currentSong()?.id === song.id;
+    const isSameEntry = this.currentEntryId() === entryId;
+
+    if (isSameSong && isSameEntry) {
+      this.togglePlayPause();
+    } else {
+      this.play(song, entryId);
+    }
   }
 
-  play(song: SongShort): void {
+  play(song: SongShort, entryId: string | null = null): void {
     const idx = this.currentIndex();
 
     const insertAt = idx !== null ? idx + 1 : 0;
@@ -137,12 +152,14 @@ export class PlayerService {
 
     this.queue.set(newQueue);
     this.currentIndex.set(insertAt);
+    this.currentEntryId.set(entryId);
     this.loadAndPlay(song);
   }
 
   playFromQueue(index: number): void {
     if (index < 0 || index >= this.queue().length) return;
     this.currentIndex.set(index);
+    this.currentEntryId.set(null);
     this.loadAndPlay(this.queue()[index]);
   }
 
