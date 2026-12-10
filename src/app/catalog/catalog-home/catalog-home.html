@@ -21,7 +21,7 @@
     <mat-tab [label]="'catalog.songs.plural' | translate"></mat-tab>
     <mat-tab [label]="'catalog.playlists.plural' | translate"></mat-tab>
     <mat-tab [label]="'catalog.artists' | translate"></mat-tab>
-    <mat-tab [label]="'catalog.albums' | translate"></mat-tab>
+    <mat-tab [label]="'catalog.albums.plural' | translate"></mat-tab>
   </mat-tab-group>
 
   @switch (selectedTabIndex) {
@@ -38,7 +38,7 @@
         <eufonica-artist-list />
       </eufonica-catalog-section>
 
-      <eufonica-catalog-section [title]="'catalog.albums' | translate">
+      <eufonica-catalog-section [title]="'catalog.albums.plural' | translate">
         <eufonica-album-list />
       </eufonica-catalog-section>
     }

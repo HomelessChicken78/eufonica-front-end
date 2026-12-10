@@ -38,7 +38,7 @@ export class AlbumService {
         catchError((err) => {
           this.toast.error(
             this.translate.instant('shared.errorMessages.unexpectedSearch', {
-              resource: this.translate.instant('catalog.albums').toLowerCase(),
+              resource: this.translate.instant('catalog.albums.plural').toLowerCase(),
             }),
           );
           return throwError(() => err);

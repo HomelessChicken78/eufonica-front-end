@@ -21,7 +21,9 @@
     "songs": {
       "plural": "Songs"
     },
-    "albums": "Album",
+    "albums": {
+      "plural": "Album"
+    },
     "artist": "Artista",
     "artists": "Artisti",
     "playlists": {
