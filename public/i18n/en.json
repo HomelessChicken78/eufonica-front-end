@@ -61,6 +61,7 @@
         "errorNotOwner": "You are not allowed to remove songs from this playlist."
       },
       "edit": {
+        "modalTitle": "Edit playlist",
         "errorNotOwner": "You are not allowed to edit this playlist."
       }
     },

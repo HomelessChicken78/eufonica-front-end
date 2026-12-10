@@ -62,6 +62,7 @@
         "errorNotOwner": "Non hai il permesso di rimuovere brani da questa playlist."
       },
       "edit": {
+        "modalTitle": "Modifica playlist",
         "errorNotOwner": "Non hai il permesso di modificare questa playlist."
       }
     },
