@@ -1,4 +1,4 @@
-<div class="catalog-card">
+<div class="catalog-card" (click)="onCardClick()">
   <div class="catalog-card-main">
     <div class="catalog-card-text">
       <div class="catalog-card-title">{{ playlist().name }}</div>
@@ -19,7 +19,7 @@
         [style.color]="isLiked() ? 'red' : null" style="cursor: pointer;"
         [style.cursor]="auth.isLoggedIn() ? 'pointer' : 'default'"
         [style.opacity]="auth.isLoggedIn() ? 1 : 0.5"
-        (click)="onLikeClick()"
+        (click)="onLikeClick($event)"
       >favorite</mat-icon>
     </span>
   </div>

@@ -5,6 +5,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { MatTooltip } from '@angular/material/tooltip';
 import { LikeService } from '../../likes/like-service';
 import { Auth } from '../../../auth/auth';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'eufonica-playlist-card',
@@ -18,10 +19,16 @@ export class PlaylistCard {
 
   constructor(
     public likeService: LikeService,
+    private router: Router,
     public auth: Auth,
   ) {}
 
-  onLikeClick(): void {
+  onLikeClick(e: MouseEvent): void {
+    e.stopPropagation();
     this.likeService.togglePlaylistLike(this.playlist().id).subscribe();
+  }
+
+  onCardClick(): void {
+    this.router.navigate(['/playlists', this.playlist().id]);
   }
 }
