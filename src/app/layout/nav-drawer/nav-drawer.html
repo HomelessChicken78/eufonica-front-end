@@ -1,4 +1,8 @@
 <nav class="nav-drawer">
+  <button class="nav-close-btn" aria-label="Chiudi menu" (click)="navService.close()">
+    <mat-icon>close</mat-icon>
+  </button>
+
   <div class="nav-section">
     <a class="nav-link nav-link-primary" routerLink="/" (click)="onLinkClick()">
       <mat-icon>home</mat-icon>
