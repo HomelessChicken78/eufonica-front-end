@@ -26,8 +26,10 @@
       @if (isLoadingMore$()) {
         <mat-progress-spinner mode="indeterminate" diameter="18"></mat-progress-spinner>
       } @else {
-        <mat-icon>expand_more</mat-icon>
-        {{ 'shared.loadMore' | translate }}
+        <ng-container>
+          <mat-icon>expand_more</mat-icon>
+          {{ 'shared.loadMore' | translate }}
+        </ng-container>
       }
     </button>
   }
