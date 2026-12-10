@@ -1,0 +1,9 @@
+.catalog-entry-rank-order {
+  flex: 0 0 auto;
+  width: 1.75rem;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #999;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,4 +1,5 @@
 <div class="catalog-card">
+  <div class="catalog-entry-rank-order">{{ entry().rankOrder }}</div>
   @if (entry().title !== null) {
     <div class="catalog-card-main">
       <button mat-mini-fab class="catalog-play-button" aria-label="Play" (click)="onPlayClick()">
