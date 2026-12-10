@@ -1,0 +1,72 @@
+import { Component, computed, signal } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Playlist } from '../models/playlist';
+import { PlaylistEntry } from '../models/playlist-entry';
+import { PlaylistService } from '../playlist-service';
+import { UuidService } from '../../../shared/utils/uuid-service';
+
+@Component({
+  selector: 'eufonica-playlist-view',
+  imports: [],
+  templateUrl: './playlist-view.html',
+  styleUrl: './playlist-view.css',
+})
+export class PlaylistView {
+  private readonly playlistId = signal<string | null>(null);
+  protected readonly playlistId$ = this.playlistId.asReadonly();
+
+  private readonly playlist = signal<Playlist | null>(null);
+  protected readonly playlist$ = this.playlist.asReadonly();
+  private readonly entries = signal<PlaylistEntry[]>([]);
+  protected readonly entries$ = this.entries.asReadonly();
+  private readonly isLoadingMore = signal(false);
+  protected readonly isLoadingMore$ = this.isLoadingMore.asReadonly();
+
+  private currentPage = 1;
+
+  protected readonly hasMorePages = computed(() => {
+    const p = this.playlist();
+    return p !== null && p.playlistEntries.currentPage < p.playlistEntries.totalPages;
+  });
+
+  constructor(
+    private route: ActivatedRoute,
+    private playlistService: PlaylistService,
+    private uuidService: UuidService,
+    private router: Router,
+  ) {}
+
+  private fetchPage(pageNumber: number, append: boolean): void {
+    const id = this.playlistId();
+    if (!id) return;
+
+    if (!this.uuidService.isValid(id)) {
+      this.router.navigate(['/not-found']);
+      return;
+    }
+
+    this.isLoadingMore.set(true);
+    this.playlistService.find(id, 'POSITION', 50, pageNumber).subscribe({
+      next: (result) => {
+        this.currentPage = pageNumber;
+        this.playlist.set(result);
+        this.entries.update((prev) =>
+          append ? [...prev, ...result.playlistEntries.content] : result.playlistEntries.content,
+        );
+        this.isLoadingMore.set(false);
+      },
+      error: () => {
+        this.isLoadingMore.set(false);
+      }
+    });
+  }
+
+  ngOnInit() {
+    this.playlistId.set(this.route.snapshot.paramMap.get('id'));
+    this.fetchPage(1, false);
+  }
+
+  loadMore(): void {
+    this.fetchPage(this.currentPage + 1, true);
+  }
+}
