@@ -24,8 +24,10 @@
     "albums": {
       "plural": "Albums"
     },
-    "artist": "Artist",
-    "artists": "Artists",
+    "artists": {
+      "singular": "Artist",
+      "plural": "Artists"
+    },
     "playlists": {
       "plural": "Playlists",
       "visibility": {

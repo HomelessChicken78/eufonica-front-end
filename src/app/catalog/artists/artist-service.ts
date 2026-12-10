@@ -39,7 +39,7 @@ export class ArtistService {
         catchError((err) => {
           this.toast.error(
             this.translate.instant('shared.errorMessages.unexpectedSearch', {
-              resource: this.translate.instant('catalog.artists').toLowerCase(),
+              resource: this.translate.instant('catalog.artists.plural').toLowerCase(),
             }),
           );
           return throwError(() => err);

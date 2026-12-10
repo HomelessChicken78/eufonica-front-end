@@ -26,7 +26,7 @@
 
   @if (auth.isLoggedIn() && !auth.isArtist()) {
     <div class="nav-section">
-      <div class="nav-section-title">{{ 'catalog.artist' | translate }}</div>
+      <div class="nav-section-title">{{ 'catalog.artists.singular' | translate }}</div>
       <a class="nav-link" routerLink="/" (click)="onLinkClick()">
         <mat-icon>mic</mat-icon>
         {{ 'nav.becomeArtist' | translate }}
@@ -40,7 +40,7 @@
 
   @if (auth.isArtist()) {
     <div class="nav-section">
-      <div class="nav-section-title">{{ 'catalog.artist' | translate }}</div>
+      <div class="nav-section-title">{{ 'catalog.artists.singular' | translate }}</div>
       <a class="nav-link" routerLink="/" (click)="onLinkClick()">
         <mat-icon>library_music</mat-icon>
         {{ 'nav.mySongs' | translate }}
