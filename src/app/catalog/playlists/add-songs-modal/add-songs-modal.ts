@@ -32,8 +32,12 @@ import { SongSelectRow } from './song-select-row/song-select-row';
 })
 export class AddSongsModal implements OnDestroy {
   searchValue = '';
-  results: SongShort[] = [];
-  isLoading = false;
+
+  private readonly results = signal<SongShort[]>([]);
+  protected readonly results$ = this.results.asReadonly();
+
+  private readonly isLoading = signal(false);
+  protected readonly isLoading$ = this.isLoading.asReadonly();
 
   private readonly selectedIds = signal<Set<string>>(new Set());
   protected readonly selectedIds$ = this.selectedIds.asReadonly();
@@ -52,17 +56,17 @@ export class AddSongsModal implements OnDestroy {
     this.searchTermChanged
       .pipe(
         switchMap((term) => {
-          this.isLoading = true;
+          this.isLoading.set(true);
           return this.songService.search({ title: term || null });
         }),
       )
       .subscribe({
         next: (result) => {
-          this.results = result.content;
-          this.isLoading = false;
+          this.results.set(result.content);
+          this.isLoading.set(false);
         },
         error: () => {
-          this.isLoading = false;
+          this.isLoading.set(false);
         },
       });
   }
