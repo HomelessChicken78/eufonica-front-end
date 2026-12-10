@@ -83,6 +83,8 @@
   },
   "moderation": {
     "name": "Amministrazione",
-    "artistRequests": "Richieste artisti"
+    "artistRequests": {
+      "plural": "Richieste artisti"
+    }
   }
 }

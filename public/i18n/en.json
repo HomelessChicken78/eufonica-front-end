@@ -83,6 +83,8 @@
   },
   "moderation": {
     "name": "Moderation",
-    "artistRequests": "Artist requests"
+    "artistRequests": {
+      "plural": "Artist requests"
+    }
   }
 }
