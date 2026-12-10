@@ -15,10 +15,9 @@
         [matTooltip]="song().amountListens === 1 ? ('catalog.listens.singular' | translate) : ('catalog.listens.plural' | translate)"
       >headphones</mat-icon>
     </span>
-    <span class="catalog-stat"
-          [matTooltip]="song().amountLikes === 1 ? ('catalog.likes.singular' | translate) : ('catalog.likes.plural' | translate)"
-    >{{ song().amountLikes }}
+    <span class="catalog-stat">{{ song().amountLikes }}
       <mat-icon
+        [matTooltip]="song().amountLikes === 1 ? ('catalog.likes.singular' | translate) : ('catalog.likes.plural' | translate)"
         [style.color]="isLiked() ? 'red' : null" style="cursor: pointer;"
         [style.cursor]="auth.isLoggedIn() ? 'pointer' : 'default'"
         [style.opacity]="auth.isLoggedIn() ? 1 : 0.5"

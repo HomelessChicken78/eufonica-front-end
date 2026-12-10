@@ -15,6 +15,7 @@
     </span>
     <span class="catalog-stat">{{ playlist().amountLikes }}
       <mat-icon
+        [matTooltip]="playlist().amountLikes === 1 ? ('catalog.likes.singular' | translate) : ('catalog.likes.plural' | translate)"
         [style.color]="isLiked() ? 'red' : null" style="cursor: pointer;"
         [style.cursor]="auth.isLoggedIn() ? 'pointer' : 'default'"
         [style.opacity]="auth.isLoggedIn() ? 1 : 0.5"
