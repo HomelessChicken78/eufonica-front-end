@@ -9,6 +9,7 @@ import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PlaylistEntryCard } from '../playlist-entry-card/playlist-entry-card';
 import { MatButton } from '@angular/material/button';
+import { Auth } from '../../../auth/auth';
 
 @Component({
   selector: 'eufonica-playlist-view',
@@ -27,6 +28,12 @@ export class PlaylistView {
   private readonly isLoadingMore = signal(false);
   protected readonly isLoadingMore$ = this.isLoadingMore.asReadonly();
 
+  protected readonly isOwner = computed(() => {
+    const user = this.auth.currentUser$();
+    const p = this.playlist();
+    return user !== null && p !== null && user.id === p.creatorId;
+  });
+
   private currentPage = 1;
 
   protected readonly hasMorePages = computed(() => {
@@ -36,6 +43,7 @@ export class PlaylistView {
 
   constructor(
     private route: ActivatedRoute,
+    private auth: Auth,
     private playlistService: PlaylistService,
     private uuidService: UuidService,
     private router: Router,
