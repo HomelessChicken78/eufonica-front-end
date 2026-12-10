@@ -1,30 +1,50 @@
-import { Injectable, signal } from '@angular/core';
+import { computed, Injectable, signal } from '@angular/core';
 import { signInWithRedirect, signOut, fetchAuthSession } from 'aws-amplify/auth';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { GeneralErrorResponse } from '../core/models/general-error-response';
+import { AppUser } from './models/app-user';
 
 @Injectable({
   providedIn: 'root',
 })
 export class Auth {
   private _isLoggedIn = signal(false);
-  public readonly isLoggedIn = this._isLoggedIn.asReadonly();
+  readonly isLoggedIn = this._isLoggedIn.asReadonly();
+
+  private readonly currentUser = signal<AppUser | null>(null);
+  readonly currentUser$ = this.currentUser.asReadonly();
+
+  private readonly groups = signal<string[] | null>(null);
+  readonly groups$ = this.groups.asReadonly();
+
+  readonly isArtist = computed(() => this.currentUser()?.affiliatedArtist != null);
+  readonly isAdmin = computed(() => this.groups()?.includes('admin') ?? false);
 
   constructor(
     private http: HttpClient,
     private router: Router,
   ) {}
 
+  private async loadGroups() {
+    const session = await fetchAuthSession();
+    const groups =
+      (session.tokens?.accessToken.payload['cognito:groups'] as string[] | undefined) ?? null;
+    this.groups.set(groups);
+
+    return session;
+  }
+
   markAsLoggedIn() {
     this._isLoggedIn.set(true);
   }
 
   async checkSession(): Promise<void> {
-    const session = await fetchAuthSession();
+    const session = await this.loadGroups();
     if (session.tokens !== undefined) {
-      this.http.get('/users/me').subscribe({
-        next: () => {
+      this.http.get<AppUser>('/users/me').subscribe({
+        next: (result) => {
+          this.currentUser.set(result);
           this.markAsLoggedIn();
         },
         error: (err: HttpErrorResponse) => {
@@ -48,6 +68,8 @@ export class Auth {
 
   async logout() {
     await signOut();
+    this.groups.set(null);
+    this.currentUser.set(null);
     this._isLoggedIn.set(false);
   }
 }
