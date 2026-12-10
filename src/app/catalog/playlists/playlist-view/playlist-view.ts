@@ -4,10 +4,13 @@ import { Playlist } from '../models/playlist';
 import { PlaylistEntry } from '../models/playlist-entry';
 import { PlaylistService } from '../playlist-service';
 import { UuidService } from '../../../shared/utils/uuid-service';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { MatIcon } from '@angular/material/icon';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'eufonica-playlist-view',
-  imports: [],
+  imports: [MatProgressSpinner, MatIcon, TranslatePipe],
   templateUrl: './playlist-view.html',
   styleUrl: './playlist-view.css',
 })
@@ -46,7 +49,7 @@ export class PlaylistView {
     }
 
     this.isLoadingMore.set(true);
-    this.playlistService.find(id, 'POSITION', 50, pageNumber).subscribe({
+    this.playlistService.find(id, 'POSITION', 1, pageNumber).subscribe({
       next: (result) => {
         this.currentPage = pageNumber;
         this.playlist.set(result);
@@ -57,7 +60,7 @@ export class PlaylistView {
       },
       error: () => {
         this.isLoadingMore.set(false);
-      }
+      },
     });
   }
 

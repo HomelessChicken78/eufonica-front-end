@@ -27,7 +27,8 @@
     "listen": "Listen",
     "entries": {
       "singular": "Brano",
-      "plural": "Brani"
+      "plural": "Brani",
+      "notAvailable": "Brano non più disponibile"
     },
     "likes": "Like",
     "like": "Like",
@@ -39,6 +40,7 @@
   "shared": {
     "sendButton": "Invia",
     "searchInputLabel": "Cerca...",
+    "loadMore": "Carica altri",
     "errorMessages": {
       "required": "Questo campo è obbligatorio.",
       "minLength": "Deve contenere almeno {{min}} caratteri.",
