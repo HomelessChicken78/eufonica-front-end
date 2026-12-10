@@ -54,6 +54,9 @@
         "success": "Playlist cancellata.",
         "errorNotOwner": "Non hai il permesso di cancellare questa playlist.",
         "errorNotFound": "Questa playlist non esiste più."
+      },
+      "reposition": {
+        "errorNotOwner": "Non hai il permesso di riordinare questa playlist."
       }
     },
     "listens": {

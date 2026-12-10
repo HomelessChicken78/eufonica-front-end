@@ -53,6 +53,9 @@
         "success": "Playlist deleted.",
         "errorNotOwner": "You are not allowed to delete this playlist.",
         "errorNotFound": "This playlist no longer exists."
+      },
+      "reposition": {
+        "errorNotOwner": "You are not allowed to reorder this playlist."
       }
     },
     "listens": {
