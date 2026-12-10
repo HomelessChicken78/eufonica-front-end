@@ -1,6 +1,18 @@
 @if (playlist$(); as playlist) {
   <div class="playlist-header">
-    <h1>{{ playlist.name }}</h1>
+    <div class="playlist-header-first-row">
+      <div class="playlist-header-title">
+        <h1>{{ playlist.name }}</h1>
+      </div>
+      <div class="playlist-header-controls">
+        <div class="playlist-delete-button">
+          <button matButton="outlined" class="btn-danger">
+            <mat-icon matButtonIcon>delete</mat-icon>
+            {{ 'shared.delete' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
     <div class="playlist-meta">
       <span>{{
           ('catalog.playlists.visibility.' + playlist.visibility.toLowerCase()) | translate
