@@ -57,6 +57,9 @@
       },
       "reposition": {
         "errorNotOwner": "Non hai il permesso di riordinare questa playlist."
+      },
+      "removeEntry": {
+        "errorNotOwner": "Non hai il permesso di rimuovere brani da questa playlist."
       }
     },
     "listens": {
@@ -66,7 +69,8 @@
     "entries": {
       "singular": "Brano",
       "plural": "Brani",
-      "notAvailable": "Brano non più disponibile"
+      "notAvailable": "Brano non più disponibile",
+      "remove": "Rimuovi dalla playlist"
     },
     "likes": {
       "singular": "Like",
