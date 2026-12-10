@@ -25,7 +25,7 @@
     </div>
   </div>
 
-  <div class="entry-list" cdkDropList [cdkDropListDisabled]="!isOwner()">
+  <div class="entry-list" cdkDropList [cdkDropListDisabled]="!isOwner()" (cdkDropListDropped)="onEntryDrop($event)">
     @for (entry of entries$(); track entry.id) {
       <div cdkDrag [cdkDragDisabled]="!isOwner()" class="entry-drag-item">
         @if (isOwner()) {

@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Playlist } from '../models/playlist';
 import { PlaylistEntry } from '../models/playlist-entry';
 import { PlaylistService } from '../playlist-service';
+import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
 import { UuidService } from '../../../shared/utils/uuid-service';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatIcon } from '@angular/material/icon';
@@ -19,7 +20,14 @@ import { AddSongsModal } from '../add-songs-modal/add-songs-modal';
 
 @Component({
   selector: 'eufonica-playlist-view',
-  imports: [MatProgressSpinner, MatIcon, TranslatePipe, PlaylistEntryCard, MatButton],
+  imports: [
+    MatProgressSpinner,
+    MatIcon,
+    TranslatePipe,
+    PlaylistEntryCard,
+    MatButton,
+    DragDropModule,
+  ],
   templateUrl: './playlist-view.html',
   styleUrl: './playlist-view.css',
 })
@@ -155,5 +163,30 @@ export class PlaylistView {
         this.fetchPage(1, false);
       },
     });
+  }
+
+  onEntryDrop(event: CdkDragDrop<PlaylistEntry[]>): void {
+    if (!this.playlistId() || event.previousIndex === event.currentIndex) return;
+
+    const originalEntries = [...this.entries()];
+    const draggedEntry = originalEntries[event.previousIndex];
+    const reordered = [...originalEntries];
+
+    moveItemInArray(reordered, event.previousIndex, event.currentIndex);
+
+    this.entries.set(reordered);
+
+    const newRankOrder = event.currentIndex + 1;
+
+    this.playlistService
+      .repositionEntry(this.playlistId()!, draggedEntry.id, newRankOrder)
+      .subscribe({
+        next: () => {
+          this.fetchPage(1, false);
+        },
+        error: () => {
+          this.entries.set(originalEntries);
+        },
+      });
   }
 }
