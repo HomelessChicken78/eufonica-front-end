@@ -37,8 +37,10 @@
       "plural": "Entries",
       "notAvailable": "Entry no longer available"
     },
-    "likes": "Likes",
-    "like": "Like",
+    "likes": {
+      "singular": "Like",
+      "plural": "Likes"
+    },
     "errorMessages": {
       "failedLike": "Failed to like due to unknown reason.",
       "failedUnlike": "Failed to remove like due to unknown reason."

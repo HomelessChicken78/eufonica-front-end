@@ -37,8 +37,10 @@
       "plural": "Brani",
       "notAvailable": "Brano non più disponibile"
     },
-    "likes": "Like",
-    "like": "Like",
+    "likes": {
+      "singular": "Like",
+      "plural": "Like"
+    },
     "errorMessages": {
       "failedLike": "Impossibile mettere 'Mi Piace' per un motivo sconosciuto.",
       "failedUnlike": "Impossibile rimuovere il 'Mi Piace' per un motivo sconosciuto."

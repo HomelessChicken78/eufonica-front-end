@@ -16,7 +16,7 @@
       >headphones</mat-icon>
     </span>
     <span class="catalog-stat"
-          [matTooltip]="song().amountLikes === 1 ? ('catalog.like' | translate) : ('catalog.likes' | translate)"
+          [matTooltip]="song().amountLikes === 1 ? ('catalog.likes.singular' | translate) : ('catalog.likes.plural' | translate)"
     >{{ song().amountLikes }}
       <mat-icon
         [style.color]="isLiked() ? 'red' : null" style="cursor: pointer;"
