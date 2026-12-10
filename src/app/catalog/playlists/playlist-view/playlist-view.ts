@@ -51,7 +51,7 @@ export class PlaylistView {
     }
 
     this.isLoadingMore.set(true);
-    this.playlistService.find(id, 'POSITION', 1, pageNumber).subscribe({
+    this.playlistService.find(id, 'POSITION', 50, pageNumber).subscribe({
       next: (result) => {
         this.currentPage = pageNumber;
         this.playlist.set(result);
