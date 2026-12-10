@@ -18,7 +18,9 @@
   },
   "catalog": {
     "all": "All",
-    "songs": "Songs",
+    "songs": {
+      "plural": "Songs"
+    },
     "albums": "Albums",
     "artist": "Artist",
     "artists": "Artists",

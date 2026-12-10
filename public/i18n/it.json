@@ -18,7 +18,9 @@
   },
   "catalog": {
     "all": "Tutti",
-    "songs": "Canzoni",
+    "songs": {
+      "plural": "Songs"
+    },
     "albums": "Album",
     "artist": "Artista",
     "artists": "Artisti",

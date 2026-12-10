@@ -18,7 +18,7 @@
   </div>
   <mat-tab-group style="margin-bottom: 2rem" [selectedIndex]="selectedTabIndex" (selectedTabChange)="onTabChange($event)">
     <mat-tab [label]="'catalog.all' | translate"></mat-tab>
-    <mat-tab [label]="'catalog.songs' | translate"></mat-tab>
+    <mat-tab [label]="'catalog.songs.plural' | translate"></mat-tab>
     <mat-tab [label]="'catalog.playlists.plural' | translate"></mat-tab>
     <mat-tab [label]="'catalog.artists' | translate"></mat-tab>
     <mat-tab [label]="'catalog.albums' | translate"></mat-tab>
@@ -26,7 +26,7 @@
 
   @switch (selectedTabIndex) {
     @case (0) {
-      <eufonica-catalog-section [title]="'catalog.songs' | translate">
+      <eufonica-catalog-section [title]="'catalog.songs.plural' | translate">
         <eufonica-song-list/>
       </eufonica-catalog-section>
 

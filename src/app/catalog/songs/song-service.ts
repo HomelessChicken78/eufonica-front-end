@@ -43,7 +43,7 @@ export class SongService {
         catchError((err) => {
           this.toast.error(this.translate.instant(
             'shared.errorMessages.unexpectedSearch',
-            { "resource": this.translate.instant('catalog.songs').toLowerCase() }
+            { "resource": this.translate.instant('catalog.songs.plural').toLowerCase() }
           ));
           return throwError(() => err)
         })
