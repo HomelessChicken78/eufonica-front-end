@@ -12,21 +12,7 @@
 
   <div class="entry-list">
     @for (entry of entries$(); track entry.id) {
-      <div class="entry-row" [class.is-deleted]="entry.songId === null">
-        <span class="entry-index">{{ entry.rankOrder }}</span>
-
-        @if (entry.title !== null) {
-          <div class="entry-main">
-            <div class="entry-title">{{ entry.title }}</div>
-            <div class="entry-artist">{{ entry.artistOwnerName }}</div>
-          </div>
-          <span class="entry-duration">{{ entry.songDurationSec }}s</span>
-        } @else {
-          <div class="entry-main">
-            <div class="entry-title entry-title-deleted">{{ 'catalog.entries.notAvailable' | translate }}</div>
-          </div>
-        }
-      </div>
+      <eufonica-playlist-entry-card [entry]="entry"></eufonica-playlist-entry-card>
     }
   </div>
 

@@ -19,7 +19,8 @@
   "catalog": {
     "all": "Tutti",
     "songs": {
-      "plural": "Songs"
+      "plural": "Songs",
+      "duration": "Durata"
     },
     "albums": {
       "plural": "Album"

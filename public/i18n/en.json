@@ -19,7 +19,8 @@
   "catalog": {
     "all": "All",
     "songs": {
-      "plural": "Songs"
+      "plural": "Songs",
+      "duration": "Duration"
     },
     "albums": {
       "plural": "Albums"

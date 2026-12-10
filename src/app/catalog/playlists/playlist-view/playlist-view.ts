@@ -7,10 +7,11 @@ import { UuidService } from '../../../shared/utils/uuid-service';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
+import { PlaylistEntryCard } from '../playlist-entry-card/playlist-entry-card';
 
 @Component({
   selector: 'eufonica-playlist-view',
-  imports: [MatProgressSpinner, MatIcon, TranslatePipe],
+  imports: [MatProgressSpinner, MatIcon, TranslatePipe, PlaylistEntryCard],
   templateUrl: './playlist-view.html',
   styleUrl: './playlist-view.css',
 })
