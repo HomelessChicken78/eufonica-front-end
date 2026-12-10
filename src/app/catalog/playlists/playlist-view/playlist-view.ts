@@ -189,4 +189,18 @@ export class PlaylistView {
         },
       });
   }
+
+  onRemoveEntryClick(entryId: string): void {
+    const id = this.playlistId();
+    if (!id) return;
+
+    this.playlistService.removeEntry(id, entryId).subscribe({
+      next: () => {
+        this.entries
+          .update(
+            (current) => current.filter((entry) => entry.id !== entryId)
+          );
+      },
+    });
+  }
 }

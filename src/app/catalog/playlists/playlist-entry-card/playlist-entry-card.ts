@@ -1,4 +1,4 @@
-import { Component, input, signal } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PlaylistEntry } from '../models/playlist-entry';
@@ -16,6 +16,9 @@ import { PlayerService } from '../../../playback/player-service';
 })
 export class PlaylistEntryCard {
   entry = input.required<PlaylistEntry>();
+  isOwner = input(false);
+
+  removeClicked = output<string>();
 
   protected readonly isLoadingSong = signal(false);
 
@@ -36,5 +39,9 @@ export class PlaylistEntryCard {
       },
       error: () => this.isLoadingSong.set(false),
     });
+  }
+
+  onRemoveClick(): void {
+    this.removeClicked.emit(this.entry().id);
   }
 }

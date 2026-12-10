@@ -33,7 +33,12 @@
             <mat-icon>drag_indicator</mat-icon>
           </div>
         }
-        <eufonica-playlist-entry-card class="entry-drag-content" [entry]="entry"></eufonica-playlist-entry-card>
+        <eufonica-playlist-entry-card
+          class="entry-drag-content"
+          [entry]="entry"
+          [isOwner]="isOwner()"
+          (removeClicked)="onRemoveEntryClick($event)"
+        ></eufonica-playlist-entry-card>
       </div>
     }
 
