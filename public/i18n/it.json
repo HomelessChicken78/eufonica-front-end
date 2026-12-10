@@ -60,6 +60,9 @@
       },
       "removeEntry": {
         "errorNotOwner": "Non hai il permesso di rimuovere brani da questa playlist."
+      },
+      "edit": {
+        "errorNotOwner": "Non hai il permesso di modificare questa playlist."
       }
     },
     "listens": {

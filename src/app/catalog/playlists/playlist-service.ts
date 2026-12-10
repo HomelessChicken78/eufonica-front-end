@@ -14,6 +14,7 @@ import { Router } from '@angular/router';
 import { PlaylistEntrySortOrder } from './models/playlist-entry-sort-order';
 import { PlaylistEntryShort } from './models/playlist-entry-short';
 import { PlaylistEntryRepositionResponse } from './models/playlist-entry-reposition-response';
+import { PlaylistVisibility } from './models/playlist-visibility';
 
 @Injectable({
   providedIn: 'root',
@@ -123,6 +124,30 @@ export class PlaylistService {
       catchError((err: HttpErrorResponse) => {
         if (err.status === 403)
           this.toast.error(this.translate.instant('catalog.playlists.removeEntry.errorNotOwner'));
+        else if (err.status < 500)
+          this.toast.error(this.translate.instant('shared.errorMessages.unexpected'));
+        return throwError(() => err);
+      }),
+    );
+  }
+
+  rename(playlistId: string, newName: string): Observable<void> {
+    return this.http.patch<void>(`/playlists/${playlistId}/name`, { newName }).pipe(
+      catchError((err: HttpErrorResponse) => {
+        if (err.status === 403)
+          this.toast.error(this.translate.instant('catalog.playlists.edit.errorNotOwner'));
+        else if (err.status < 500)
+          this.toast.error(this.translate.instant('shared.errorMessages.unexpected'));
+        return throwError(() => err);
+      }),
+    );
+  }
+
+  setVisibility(playlistId: string, newVisibility: PlaylistVisibility): Observable<void> {
+    return this.http.patch<void>(`/playlists/${playlistId}/visibility`, { newVisibility }).pipe(
+      catchError((err: HttpErrorResponse) => {
+        if (err.status === 403)
+          this.toast.error(this.translate.instant('catalog.playlists.edit.errorNotOwner'));
         else if (err.status < 500)
           this.toast.error(this.translate.instant('shared.errorMessages.unexpected'));
         return throwError(() => err);

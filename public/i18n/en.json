@@ -59,6 +59,9 @@
       },
       "removeEntry": {
         "errorNotOwner": "You are not allowed to remove songs from this playlist."
+      },
+      "edit": {
+        "errorNotOwner": "You are not allowed to edit this playlist."
       }
     },
     "listens": {
