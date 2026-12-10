@@ -5,7 +5,7 @@
       <span>{{
           ('catalog.playlists.visibility.' + playlist.visibility.toLowerCase()) | translate
         }}</span>
-      <span>{{ entries$().length }} / {{ playlist.playlistEntries.totalElements }} brani</span>
+      <span>{{ entries$().length }} / {{ playlist.playlistEntries.totalElements }} {{ 'catalog.entries.plural' | translate }}</span>
       <span>{{ playlist.amountLikes }} like</span>
     </div>
   </div>
