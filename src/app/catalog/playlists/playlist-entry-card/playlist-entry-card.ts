@@ -35,7 +35,7 @@ export class PlaylistEntryCard {
     this.songService.findSong(songId).subscribe({
       next: (song) => {
         this.isLoadingSong.set(false);
-        this.playerService.playOrStop(this.songService.toShort(song), this.entry().id);
+        this.playerService.playOrStop(this.songService.toShort(song), this.entry());
       },
       error: () => this.isLoadingSong.set(false),
     });

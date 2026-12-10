@@ -1,28 +1,30 @@
 import { computed, effect, Injectable, signal } from '@angular/core';
 import { SongShort } from '../catalog/songs/models/song-short';
+import { PlaylistEntry } from '../catalog/playlists/models/playlist-entry';
 import { LikeService } from '../catalog/likes/like-service';
 import { SongAudioService } from '../catalog/songs/song-audio-service';
 import { ListenService } from '../catalog/songs/listen-service';
 import { ArtistService } from '../catalog/artists/artist-service';
+import { QueueItem } from './models/queue-item';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PlayerService {
-  private readonly queue = signal<SongShort[]>([]);
+  private readonly queue = signal<QueueItem[]>([]);
   readonly queue$ = this.queue.asReadonly();
 
   private readonly currentIndex = signal<number | null>(null);
   readonly currentIndex$ = this.currentIndex.asReadonly();
 
-  // NUOVO: a quale playlist-entry appartiene la riproduzione corrente (null = nessuna, es. dal catalogo)
-  private readonly currentEntryId = signal<string | null>(null);
-  readonly currentEntryId$ = this.currentEntryId.asReadonly();
-
-  readonly currentSong = computed(() => {
+  private readonly currentItem = computed(() => {
     const i = this.currentIndex();
     return i !== null ? (this.queue()[i] ?? null) : null;
   });
+
+  readonly currentSong = computed(() => this.currentItem()?.song ?? null);
+
+  readonly currentEntryId$ = computed(() => this.currentItem()?.entry?.id ?? null);
 
   readonly isCurrentSongLiked = computed(() => {
     const song = this.currentSong();
@@ -88,8 +90,7 @@ export class PlayerService {
     const nextIndex = this.currentIndex()! + 1;
     if (nextIndex < this.queue().length) {
       this.currentIndex.set(nextIndex);
-      this.currentEntryId.set(null);
-      this.loadAndPlay(this.queue()[nextIndex]);
+      this.loadAndPlay(this.queue()[nextIndex].song);
     } else {
       this.isPlaying.set(false);
     }
@@ -101,8 +102,7 @@ export class PlayerService {
     const prevIndex = this.currentIndex()! - 1;
     if (prevIndex >= 0) {
       this.currentIndex.set(prevIndex);
-      this.currentEntryId.set(null);
-      this.loadAndPlay(this.queue()[prevIndex]);
+      this.loadAndPlay(this.queue()[prevIndex].song);
     } else {
       this.isPlaying.set(false);
     }
@@ -113,7 +113,7 @@ export class PlayerService {
   }
 
   isCurrentlyPlayingEntry(entryId: string): boolean {
-    return this.isPlaying() && this.currentEntryId() === entryId;
+    return this.isPlaying() && this.currentEntryId$() === entryId;
   }
 
   updateCurrentTime(seconds: number): void {
@@ -133,34 +133,33 @@ export class PlayerService {
     this.isPlaying.update((v) => !v);
   }
 
-  playOrStop(song: SongShort, entryId: string | null = null) {
+  playOrStop(song: SongShort, entry: PlaylistEntry | null = null) {
     const isSameSong = this.currentSong()?.id === song.id;
-    const isSameEntry = this.currentEntryId() === entryId;
+    const isSameEntry = this.currentEntryId$() === (entry?.id ?? null);
 
     if (isSameSong && isSameEntry) {
       this.togglePlayPause();
     } else {
-      this.play(song, entryId);
+      this.play(song, entry);
     }
   }
 
-  play(song: SongShort, entryId: string | null = null): void {
+  play(song: SongShort, entry: PlaylistEntry | null = null): void {
     const idx = this.currentIndex();
 
     const insertAt = idx !== null ? idx + 1 : 0;
-    const newQueue = [...this.queue().slice(0, insertAt), song, ...this.queue().slice(insertAt)];
+    const item: QueueItem = { song, entry };
+    const newQueue = [...this.queue().slice(0, insertAt), item, ...this.queue().slice(insertAt)];
 
     this.queue.set(newQueue);
     this.currentIndex.set(insertAt);
-    this.currentEntryId.set(entryId);
     this.loadAndPlay(song);
   }
 
   playFromQueue(index: number): void {
     if (index < 0 || index >= this.queue().length) return;
     this.currentIndex.set(index);
-    this.currentEntryId.set(null);
-    this.loadAndPlay(this.queue()[index]);
+    this.loadAndPlay(this.queue()[index].song);
   }
 
   seekTo(seconds: number): void {
