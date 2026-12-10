@@ -31,6 +31,7 @@
     },
     "playlists": {
       "plural": "Playlist",
+      "addSong": "Aggiungi un brano",
       "visibility": {
         "public": "PUBBLICA",
         "private": "PRIVATA",
