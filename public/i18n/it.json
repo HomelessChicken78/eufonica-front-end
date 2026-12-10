@@ -20,7 +20,11 @@
     "all": "Tutti",
     "songs": {
       "plural": "Songs",
-      "duration": "Durata"
+      "duration": "Durata",
+      "search": {
+        "searchPlaceholder": "Cerca una canzone...",
+        "nothingFound": "Nessuna canzone trovata."
+      }
     },
     "albums": {
       "plural": "Album"
@@ -34,7 +38,10 @@
       "addSongs": {
         "name": "Aggiungi un brano",
         "success": "Canzone/i aggiunta con successo!",
-        "errorNotOwner": "Non hai il permesso di aggiungere canzoni a questa playlist."
+        "errorNotOwner": "Non hai il permesso di aggiungere canzoni a questa playlist.",
+        "modalTitle": "Aggiungi canzone",
+        "noResults": "Nessuna canzonxe trovata.",
+        "confirmButton": "Aggiungi ({{count}})"
       },
       "visibility": {
         "public": "PUBBLICA",
@@ -83,6 +90,7 @@
         "onlyLetters": "Può contenere solo lettere."
       },
       "unexpected": "Si è verificato un errore imprevisto.",
+      "unexpectedSearch": "Si è verificato un errore imprevisto durante la ricerca di {{resource}}.",
       "resourceNotFound": "La risorsa non è stata trovata.",
       "unexpectedFetch": "Errore imprevisto durante il recupero della risorsa."
     }

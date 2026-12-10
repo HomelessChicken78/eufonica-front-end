@@ -1,0 +1,18 @@
+<button
+  type="button"
+  class="catalog-card song-select-row"
+  [class.song-select-row--selected]="isSelected()"
+  (click)="onToggle()"
+>
+  <div class="catalog-card-main">
+    <div class="song-select-row-icon">
+      <mat-icon>{{ isSelected() ? 'check_circle' : 'add_circle_outline' }}</mat-icon>
+    </div>
+    <div class="catalog-card-text">
+      <div class="catalog-card-title">{{ song().title }}</div>
+    </div>
+  </div>
+  <div class="catalog-card-data">
+    <span class="catalog-stat">{{ song().durationSec }}s</span>
+  </div>
+</button>

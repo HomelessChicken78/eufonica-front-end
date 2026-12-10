@@ -1,0 +1,50 @@
+<h2 mat-dialog-title>{{ 'catalog.playlists.addSongs.modalTitle' | translate }}</h2>
+
+<mat-dialog-content>
+  <mat-form-field appearance="outline" class="add-songs-search-field">
+    <input
+      matInput
+      maxlength="100"
+      [placeholder]="'catalog.songs.search.searchPlaceholder' | translate"
+      [ngModel]="searchValue"
+      (ngModelChange)="onSearchChange($event)"
+    >
+    <mat-icon matSuffix>search</mat-icon>
+    @if (searchValue) {
+      <button mat-icon-button matSuffix class="clear-button" (click)="clearSearch()">
+        <mat-icon>close</mat-icon>
+      </button>
+    }
+  </mat-form-field>
+
+  <div class="add-songs-results">
+    @if (isLoading) {
+      <div class="add-songs-status">
+        <mat-progress-spinner mode="indeterminate" diameter="32"></mat-progress-spinner>
+      </div>
+    } @else if (results.length === 0) {
+      <div class="add-songs-status">
+        <p>{{ 'catalog.songs.search.nothingFound' | translate }}</p>
+      </div>
+    } @else {
+      @for (song of results; track song.id) {
+        <eufonica-song-select-row
+          [song]="song"
+          [isSelected]="isSelected(song.id)"
+          (toggled)="onToggle($event)"
+        ></eufonica-song-select-row>
+      }
+    }
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">{{ 'shared.cancel' | translate }}</button>
+  <button
+    mat-raised-button
+    [disabled]="selectedIds$().size === 0"
+    (click)="onConfirm()"
+  >
+    {{ 'catalog.playlists.addSongs.confirmButton' | translate: { count: selectedIds$().size } }}
+  </button>
+</mat-dialog-actions>

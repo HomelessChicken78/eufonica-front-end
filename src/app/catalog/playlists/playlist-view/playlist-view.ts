@@ -15,6 +15,7 @@ import { ConfirmActionModal } from '../../../shared/components/confirm-delete-mo
 import { NgxMatToastService } from 'ngx-mat-toast';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NavigationHistoryService } from '../../../core/router-events/navigation-history-service';
+import { AddSongsModal } from '../add-songs-modal/add-songs-modal';
 
 @Component({
   selector: 'eufonica-playlist-view',
@@ -128,6 +129,30 @@ export class PlaylistView {
         } else if (err.status === 404) {
           this.toast.error(this.translate.instant('catalog.playlists.delete.errorNotFound'));
         }
+      },
+    });
+  }
+
+  onAddSongsClick(): void {
+    const dialogRef = this.dialog.open(AddSongsModal);
+
+    dialogRef.afterClosed().subscribe((songIds: string[] | undefined) => {
+      (document.activeElement as HTMLElement | null)?.blur();
+
+      if (songIds && songIds.length > 0) {
+        this.addSongs(songIds);
+      }
+    });
+  }
+
+  private addSongs(songIds: string[]): void {
+    const id = this.playlistId();
+    if (!id) return;
+
+    this.playlistService.addSongs(id, songIds).subscribe({
+      next: () => {
+        this.toast.success(this.translate.instant('catalog.playlists.addSongs.success'));
+        this.fetchPage(1, false);
       },
     });
   }

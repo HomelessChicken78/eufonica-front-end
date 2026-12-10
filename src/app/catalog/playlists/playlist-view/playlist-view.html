@@ -31,7 +31,7 @@
     }
 
     @if (isOwner()) {
-      <button class="catalog-card add-song-card">
+      <button class="catalog-card add-song-card" (click)="onAddSongsClick()">
         <div class="catalog-card-main">
           <div class="add-song-icon">
             <mat-icon>add</mat-icon>

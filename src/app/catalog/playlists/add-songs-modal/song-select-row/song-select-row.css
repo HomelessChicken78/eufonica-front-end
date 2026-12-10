@@ -1,0 +1,23 @@
+.song-select-row {
+  width: 100%;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.song-select-row-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mat-sys-outline);
+}
+
+.song-select-row--selected .song-select-row-icon {
+  color: var(--mat-sys-secondary);
+}
+
+.song-select-row--selected {
+  border-color: var(--mat-sys-secondary);
+  background-color: color-mix(in srgb, var(--mat-sys-secondary) 8%, transparent);
+}

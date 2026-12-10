@@ -20,7 +20,11 @@
     "all": "All",
     "songs": {
       "plural": "Songs",
-      "duration": "Duration"
+      "duration": "Duration",
+      "search": {
+        "searchPlaceholder": "Search for a song...",
+        "nothingFound": "No songs found."
+      }
     },
     "albums": {
       "plural": "Albums"
@@ -34,7 +38,9 @@
       "addSongs": {
         "name": "Add a song",
         "success": "Song(s) added successfully!",
-        "errorNotOwner": "You are not allowed to add songs to this playlist."
+        "errorNotOwner": "You are not allowed to add songs to this playlist.",
+        "modalTitle": "Add songs",
+        "confirmButton": "Add ({{count}})"
       },
       "visibility": {
         "public": "PUBLIC",
