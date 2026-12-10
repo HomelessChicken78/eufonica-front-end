@@ -71,6 +71,7 @@ mat-error.form-error mat-icon {
 
 .catalog-card {
   width: 100%;
+  box-sizing: border-box;
   padding: 0.75rem 1rem;
   border: 1px solid #ddd;
   border-radius: 8px;

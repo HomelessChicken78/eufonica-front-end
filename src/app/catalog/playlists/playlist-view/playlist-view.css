@@ -1,0 +1,33 @@
+.playlist-header {
+  padding: 1.5rem 2rem 1rem;
+}
+
+.playlist-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.playlist-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.playlist-meta span {
+  position: relative;
+}
+
+.entry-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0 2rem 6rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
