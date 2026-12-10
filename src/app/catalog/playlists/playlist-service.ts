@@ -7,13 +7,13 @@ import { PlaylistSearchFilters } from './models/playlist-search-filters';
 import { PlaylistSortOrder } from './models/playlist-sort-order';
 import { PlaylistShort } from './models/playlist-short';
 import { SKIP_ERROR_INTERCEPTOR } from '../../shared/http/http-context-tokens';
-import { translate, TranslateService } from '@ngx-translate/core';
+import { TranslateService } from '@ngx-translate/core';
 import { NgxMatToastService } from 'ngx-mat-toast';
 import { Playlist } from './models/playlist';
 import { Router } from '@angular/router';
 import { PlaylistEntrySortOrder } from './models/playlist-entry-sort-order';
 import { PlaylistEntryShort } from './models/playlist-entry-short';
-import { GeneralErrorResponse } from '../../core/models/general-error-response';
+import { PlaylistEntryRepositionResponse } from './models/playlist-entry-reposition-response';
 
 @Injectable({
   providedIn: 'root',
