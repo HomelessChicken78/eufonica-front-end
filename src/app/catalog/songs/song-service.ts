@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { catchError, throwError, Observable, tap } from 'rxjs';
 import { PageResponse } from '../../core/models/page-response';
 import { SongShort } from './models/song-short';
@@ -9,6 +9,7 @@ import { SongSortOrder } from './models/song-sort-order';
 import { SKIP_ERROR_INTERCEPTOR } from '../../shared/http/http-context-tokens';
 import { NgxMatToastService } from 'ngx-mat-toast';
 import { TranslateService } from '@ngx-translate/core';
+import { Song } from './models/song';
 
 @Injectable({
   providedIn: 'root',
@@ -20,7 +21,7 @@ export class SongService {
   constructor(
     private http: HttpClient,
     private translate: TranslateService,
-    private toast: NgxMatToastService
+    private toast: NgxMatToastService,
   ) {}
 
   search(
@@ -41,12 +42,13 @@ export class SongService {
       .pipe(
         tap((response) => this.songResults.set(response)),
         catchError((err) => {
-          this.toast.error(this.translate.instant(
-            'shared.errorMessages.unexpectedSearch',
-            { "resource": this.translate.instant('catalog.songs.plural').toLowerCase() }
-          ));
-          return throwError(() => err)
-        })
+          this.toast.error(
+            this.translate.instant('shared.errorMessages.unexpectedSearch', {
+              resource: this.translate.instant('catalog.songs.plural').toLowerCase(),
+            }),
+          );
+          return throwError(() => err);
+        }),
       );
   }
 
@@ -70,5 +72,33 @@ export class SongService {
     );
 
     this.songResults.set({ ...current, content: updatedContent });
+  }
+
+  findSong(songId: string): Observable<Song> {
+    return this.http.get<Song>(`/songs/${songId}`).pipe(
+      catchError((err: HttpErrorResponse) => {
+        if (err.status === 404) {
+          this.toast.error(this.translate.instant('shared.errorMessages.resourceNotFound'));
+        } else if (err.status >= 400 && err.status < 500) {
+          this.toast.error(
+            this.translate.instant('shared.errorMessages.unexpectedFetch', {
+              resource: this.translate.instant('catalog.songs.singular').toLowerCase(),
+            }),
+          );
+        }
+        return throwError(() => err);
+      }),
+    );
+  }
+
+  toShort(song: Song): SongShort {
+    return {
+      id: song.id,
+      title: song.title,
+      durationSec: song.durationSec,
+      amountListens: song.amountListens,
+      amountLikes: song.amountLikes,
+      artistOwnerId: song.artistOwnerId,
+    };
   }
 }

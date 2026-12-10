@@ -1,17 +1,22 @@
 <div class="catalog-card">
   @if (entry().title !== null) {
     <div class="catalog-card-main">
+      <button mat-mini-fab class="catalog-play-button" aria-label="Play" (click)="onPlayClick()">
+        @if (isLoadingSong()) {
+          <mat-progress-spinner mode="indeterminate" diameter="18"></mat-progress-spinner>
+        } @else {
+          <mat-icon>{{ playerService.isCurrentlyPlaying(entry().songId!) ? "pause" : "play_arrow" }}</mat-icon>
+        }
+      </button>
       <div class="catalog-card-text">
         <div class="catalog-card-title">{{ entry().title }}</div>
         <div class="catalog-card-subtitle">{{ entry().artistOwnerName }}</div>
       </div>
     </div>
     <div class="catalog-card-data">
-    <span class="catalog-stat">{{ entry().songDurationSec }}
-      <mat-icon
-        [matTooltip]="'catalog.songs.duration' | translate"
-      >timer</mat-icon>
-    </span>
+      <span class="catalog-stat">{{ entry().songDurationSec }}
+        <mat-icon [matTooltip]="'catalog.songs.duration' | translate">timer</mat-icon>
+      </span>
     </div>
   } @else {
     <div class="catalog-card-main">

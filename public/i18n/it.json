@@ -67,8 +67,8 @@
         "onlyAlphanumeric": "Può contenere solo lettere, numeri e trattini bassi (_).",
         "onlyLetters": "Può contenere solo lettere."
       },
-      "unexpected": "Errore sconosciuto.",
-      "unexpectedSearch": "Errore sconosciuto durante la ricerca di {{resource}}."
+      "resourceNotFound": "La risorsa non è stata trovata.",
+      "unexpectedFetch": "Errore imprevisto durante il recupero della risorsa."
     }
   },
   "nav": {

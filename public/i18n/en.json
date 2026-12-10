@@ -68,7 +68,9 @@
         "onlyLetters": "Can only contain letters."
       },
       "unexpected": "An unexpected error occurred.",
-      "unexpectedSearch": "An unexpected error occurred while searching for {{resource}}."
+      "unexpectedSearch": "An unexpected error occurred while searching for {{resource}}.",
+      "resourceNotFound": "The resource could not be found.",
+      "unexpectedFetch": "Unexpected error while fetching the resource."
     }
   },
   "nav": {
