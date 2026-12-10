@@ -17,11 +17,17 @@
   </div>
 
   @if (hasMorePages()) {
-    <button (click)="loadMore()" [disabled]="isLoadingMore$()">
+    <button
+      mat-stroked-button
+      class="load-more-button"
+      (click)="loadMore()"
+      [disabled]="isLoadingMore$()"
+    >
       @if (isLoadingMore$()) {
         <mat-progress-spinner mode="indeterminate" diameter="18"></mat-progress-spinner>
       } @else {
-        <mat-icon>expand_more</mat-icon>{{ 'shared.loadMore' | translate }}
+        <mat-icon>expand_more</mat-icon>
+        {{ 'shared.loadMore' | translate }}
       }
     </button>
   }

@@ -8,10 +8,11 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import { PlaylistEntryCard } from '../playlist-entry-card/playlist-entry-card';
+import { MatButton } from '@angular/material/button';
 
 @Component({
   selector: 'eufonica-playlist-view',
-  imports: [MatProgressSpinner, MatIcon, TranslatePipe, PlaylistEntryCard],
+  imports: [MatProgressSpinner, MatIcon, TranslatePipe, PlaylistEntryCard, MatButton],
   templateUrl: './playlist-view.html',
   styleUrl: './playlist-view.css',
 })
