@@ -1,7 +1,11 @@
+.song-view-header {
+  padding: 1.5rem 2rem 0;
+}
+
 .song-view {
   display: flex;
   justify-content: center;
-  padding: 3rem 1rem;
+  padding: 1.5rem 1rem 3rem;
 }
 
 .song-card {
