@@ -19,10 +19,11 @@ import {
   EditPlaylistData,
   EditPlaylistResult,
 } from '../edit-playlist-modal/edit-playlist-modal';
+import { BackButton } from '../../../shared/components/back-button/back-button';
 
 @Component({
   selector: 'eufonica-my-playlists',
-  imports: [PlaylistCard, MatProgressSpinner, MatButton, MatIcon, TranslatePipe],
+  imports: [PlaylistCard, MatProgressSpinner, MatButton, MatIcon, TranslatePipe, BackButton],
   templateUrl: './my-playlists.html',
   styleUrl: './my-playlists.css',
 })
