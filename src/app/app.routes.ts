@@ -13,5 +13,6 @@ export const routes: Routes = [
   { path: 'playlists/:id', component: PlaylistView },
   { path: 'playlist/me', component: MyPlaylists },
   { path: 'not-found', component: NotFound },
+  { path: 'auth/callback', component: CatalogHome },
   { path: '**', component: NotFound },
 ];
