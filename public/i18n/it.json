@@ -63,6 +63,10 @@
       },
       "edit": {
         "modalTitle": "Modifica playlist",
+        "nameLabel": "Nome",
+        "visibilityLabel": "Visibilità",
+        "nameInvalidCharacters": "Non può iniziare o finire con spazi, né contenere \\, {, }, ^, `, [, ], <, >, o |.",
+        "success": "Playlist aggiornata.",
         "errorNotOwner": "Non hai il permesso di modificare questa playlist."
       }
     },

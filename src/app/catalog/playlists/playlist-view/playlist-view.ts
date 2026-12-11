@@ -4,6 +4,7 @@ import { Playlist } from '../models/playlist';
 import { PlaylistEntry } from '../models/playlist-entry';
 import { PlaylistService } from '../playlist-service';
 import { CdkDragDrop, DragDropModule, moveItemInArray } from '@angular/cdk/drag-drop';
+import { forkJoin, Observable } from 'rxjs';
 import { UuidService } from '../../../shared/utils/uuid-service';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatIcon } from '@angular/material/icon';
@@ -17,6 +18,7 @@ import { NgxMatToastService } from 'ngx-mat-toast';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NavigationHistoryService } from '../../../core/router-events/navigation-history-service';
 import { AddSongsModal } from '../add-songs-modal/add-songs-modal';
+import { EditPlaylistModal, EditPlaylistResult } from '../edit-playlist-modal/edit-playlist-modal';
 
 @Component({
   selector: 'eufonica-playlist-view',
@@ -207,5 +209,51 @@ export class PlaylistView {
   onBackButtonClick() {
     const navigateTo = this.navigationHistory.previousUrl$() === '/playlists/me' ? '/playlists/me' : '/';
     this.router.navigate([navigateTo]);
+  }
+
+  onEditClick(): void {
+    const playlist = this.playlist();
+    if (!playlist) return;
+
+    const dialogRef = this.dialog.open(EditPlaylistModal, {
+      data: {
+        currentName: playlist.name,
+        currentVisibility: playlist.visibility,
+      },
+    });
+
+    dialogRef.afterClosed().subscribe((result: EditPlaylistResult | undefined) => {
+      (document.activeElement as HTMLElement | null)?.blur();
+
+      if (!result) return;
+
+      const nameChanged = result.name !== playlist.name;
+      const visibilityChanged = result.visibility !== playlist.visibility;
+
+      if (!nameChanged && !visibilityChanged) return;
+
+      this.applyPlaylistEdit(result, nameChanged, visibilityChanged);
+    });
+  }
+
+  private applyPlaylistEdit(
+    result: EditPlaylistResult,
+    nameChanged: boolean,
+    visibilityChanged: boolean,
+  ): void {
+    const id = this.playlistId();
+    if (!id) return;
+
+    const requests: Observable<void>[] = [];
+    if (nameChanged) requests.push(this.playlistService.rename(id, result.name));
+    if (visibilityChanged)
+      requests.push(this.playlistService.setVisibility(id, result.visibility));
+
+    forkJoin(requests).subscribe({
+      next: () => {
+        this.toast.success(this.translate.instant('catalog.playlists.edit.success'));
+        this.fetchPage(1, false);
+      },
+    });
   }
 }

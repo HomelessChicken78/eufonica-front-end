@@ -62,6 +62,10 @@
       },
       "edit": {
         "modalTitle": "Edit playlist",
+        "nameLabel": "Name",
+        "visibilityLabel": "Visibility",
+        "nameInvalidCharacters": "Cannot start or end with whitespace, or contain \\, {, }, ^, `, [, ], <, >, or |.",
+        "success": "Playlist updated.",
         "errorNotOwner": "You are not allowed to edit this playlist."
       }
     },

@@ -14,7 +14,7 @@
       <div class="playlist-header-title">
         <h1>{{ playlist.name }}</h1>
         @if (isOwner()) {
-          <button class="playlist-edit-button" [attr.aria-label]="'catalog.playlists.edit.modalTitle' | translate">
+          <button class="playlist-edit-button" (click)="onEditClick()" [attr.aria-label]="'catalog.playlists.edit.modalTitle' | translate">
             <mat-icon>edit</mat-icon>
           </button>
         }
