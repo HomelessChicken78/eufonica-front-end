@@ -122,6 +122,12 @@
     "myArtistRequests": "My requests",
     "account": "Account"
   },
+  "account": {
+    "firstName": "First name",
+    "middleName": "Middle name",
+    "lastName": "Last name",
+    "memberSince": "Member since"
+  },
   "moderation": {
     "name": "Moderation",
     "artistRequests": {

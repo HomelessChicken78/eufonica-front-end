@@ -1,0 +1,42 @@
+<eufonica-home-button />
+@if (auth.currentUser$(); as user) {
+  <div class="account">
+    <mat-card class="account-card">
+      <div class="account-header">
+        <div class="account-avatar">
+          <mat-icon>person</mat-icon>
+        </div>
+        <div>
+          <h1 class="display-name">{{ user.displayName }}</h1>
+          @if (user.affiliatedArtist) {
+            <div class="artist-badge">
+              <mat-icon>mic</mat-icon>
+              {{ user.affiliatedArtist.name }}
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="account-details">
+        <div class="detail-row">
+          <span class="detail-label">{{ 'account.firstName' | translate }}</span>
+          <span class="detail-value">{{ user.firstName }}</span>
+        </div>
+        @if (user.middleName) {
+          <div class="detail-row">
+            <span class="detail-label">{{ 'account.middleName' | translate }}</span>
+            <span class="detail-value">{{ user.middleName }}</span>
+          </div>
+        }
+        <div class="detail-row">
+          <span class="detail-label">{{ 'account.lastName' | translate }}</span>
+          <span class="detail-value">{{ user.lastName }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">{{ 'account.memberSince' | translate }}</span>
+          <span class="detail-value">{{ parseIsoDate(user.registrationTimestamp) | date: 'longDate' }}</span>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+}

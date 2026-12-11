@@ -123,6 +123,12 @@
     "myArtistRequests": "Le mie richieste",
     "account": "Account"
   },
+  "account": {
+    "firstName": "Nome",
+    "middleName": "Secondo nome",
+    "lastName": "Cognome",
+    "memberSince": "Membro dal"
+  },
   "moderation": {
     "name": "Amministrazione",
     "artistRequests": {
