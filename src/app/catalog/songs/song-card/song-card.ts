@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { SongShort } from '../models/song-short';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MatIcon } from '@angular/material/icon';
@@ -18,6 +18,8 @@ export class SongCard {
   song = input.required<SongShort>();
   isLiked = input.required<boolean>();
 
+  likeToggled = output<{ songId: string; delta: number }>();
+
   constructor(
     public likeService: LikeService,
     protected playerService: PlayerService,
@@ -25,6 +27,10 @@ export class SongCard {
   ) {}
 
   onLikeClick(): void {
-    this.likeService.toggleSongLike(this.song().id).subscribe();
+    const songId = this.song().id;
+    const delta = this.isLiked() ? -1 : +1;
+    this.likeService.toggleSongLike(songId).subscribe({
+      next: () => this.likeToggled.emit({ songId, delta }),
+    });
   }
 }
