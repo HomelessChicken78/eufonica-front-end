@@ -1,6 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { Song } from '../models/song';
 import { Auth } from '../../../auth/auth';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'eufonica-song-view',
@@ -21,5 +22,12 @@ export class SongView {
     return artist !== null && s !== null && artist.id === s.artistOwnerId;
   });
 
-  constructor(private auth: Auth) {}
+  constructor(
+    private auth: Auth,
+    private route: ActivatedRoute,
+  ) {}
+
+  ngOnInit() {
+    this.songId.set(this.route.snapshot.paramMap.get('id'));
+  }
 }
