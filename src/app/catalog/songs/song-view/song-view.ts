@@ -16,6 +16,9 @@ export class SongView {
   private readonly song = signal<Song | null>(null);
   protected readonly song$ = this.song.asReadonly();
 
+  private readonly isLoading = signal(false);
+  protected readonly isLoading$ = this.isLoading.asReadonly();
+
   protected readonly isOwner = computed(() => {
     const artist = this.auth.affiliatedArtist();
     const s = this.song();
