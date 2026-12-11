@@ -1,0 +1,35 @@
+<h2 mat-dialog-title>{{ 'catalog.playlists.edit.modalTitle' | translate }}</h2>
+
+<mat-dialog-content>
+  <mat-form-field appearance="outline" class="edit-playlist-name-field">
+    <mat-label>{{ 'catalog.playlists.edit.nameLabel' | translate }}</mat-label>
+    <input matInput [formControl]="nameControl" maxlength="50" />
+    @if (nameControl.hasError('required')) {
+      <mat-error>{{ 'shared.errorMessages.required' | translate }}</mat-error>
+    } @else if (nameControl.hasError('minlength')) {
+      <mat-error>{{ 'shared.errorMessages.minLength' | translate: { min: 3 } }}</mat-error>
+    } @else if (nameControl.hasError('maxlength')) {
+      <mat-error>{{ 'shared.errorMessages.maxLength' | translate: { max: 50 } }}</mat-error>
+    } @else if (nameControl.hasError('pattern')) {
+      <mat-error>{{ 'catalog.playlists.edit.nameInvalidCharacters' | translate }}</mat-error>
+    }
+  </mat-form-field>
+
+  <div class="edit-playlist-visibility">
+    <div class="edit-playlist-visibility-label">{{ 'catalog.playlists.edit.visibilityLabel' | translate }}</div>
+    <mat-radio-group [formControl]="visibilityControl" class="edit-playlist-visibility-group">
+      @for (visibility of visibilities; track visibility) {
+        <mat-radio-button [value]="visibility">
+          {{ ('catalog.playlists.visibility.' + visibility.toLowerCase()) | translate }}
+        </mat-radio-button>
+      }
+    </mat-radio-group>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">{{ 'shared.cancel' | translate }}</button>
+  <button mat-raised-button [disabled]="nameControl.invalid" (click)="onConfirm()">
+    {{ 'shared.confirm' | translate }}
+  </button>
+</mat-dialog-actions>

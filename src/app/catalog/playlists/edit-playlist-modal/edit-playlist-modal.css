@@ -1,0 +1,20 @@
+.edit-playlist-name-field {
+  width: 100%;
+}
+
+.edit-playlist-visibility {
+  margin-top: 0.5rem;
+}
+
+.edit-playlist-visibility-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.edit-playlist-visibility-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
