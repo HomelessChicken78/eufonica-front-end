@@ -91,6 +91,7 @@
   },
   "shared": {
     "sendButton": "Invia",
+    "back": "Indietro",
     "cancel": "Annulla",
     "confirm": "Conferma",
     "delete": "Cancella",

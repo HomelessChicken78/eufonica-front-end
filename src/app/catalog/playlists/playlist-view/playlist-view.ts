@@ -207,8 +207,7 @@ export class PlaylistView {
   }
 
   onBackButtonClick() {
-    const navigateTo = this.navigationHistory.previousUrl$() === '/playlists/me' ? '/playlists/me' : '/';
-    this.router.navigate([navigateTo]);
+    this.router.navigateByUrl(this.navigationHistory.previousUrl$() ?? '/');
   }
 
   onEditClick(): void {

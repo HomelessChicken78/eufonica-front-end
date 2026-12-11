@@ -3,11 +3,7 @@
     <div class="back-to-previous-route-button">
       <button (click)="onBackButtonClick()">
         <mat-icon>arrow_back</mat-icon>
-        {{
-          (navigationHistory.previousUrl$() === '/playlists/me'
-            ? 'nav.myPlaylists'
-            : 'nav.home') | translate
-        }}
+        {{ 'shared.back' | translate }}
       </button>
     </div>
     <div class="playlist-header-first-row">

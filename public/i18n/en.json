@@ -90,6 +90,7 @@
   },
   "shared": {
     "sendButton": "Send",
+    "back": "Back",
     "cancel": "Cancel",
     "confirm": "Confirm",
     "delete": "Delete",
