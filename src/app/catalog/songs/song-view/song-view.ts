@@ -1,7 +1,9 @@
 import { Component, computed, signal } from '@angular/core';
 import { Song } from '../models/song';
 import { Auth } from '../../../auth/auth';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { UuidService } from '../../../shared/utils/uuid-service';
+import { SongService } from '../song-service';
 
 @Component({
   selector: 'eufonica-song-view',
@@ -26,11 +28,36 @@ export class SongView {
   });
 
   constructor(
+    private uuidService: UuidService,
     private auth: Auth,
+    private songService: SongService,
+    private router: Router,
     private route: ActivatedRoute,
   ) {}
 
+  private fetchSong() {
+    const id = this.songId();
+    if (!id) return;
+
+    if (!this.uuidService.isValid(id)) {
+      this.router.navigate(['/not-found']);
+      return;
+    }
+
+    this.isLoading.set(true);
+    this.songService.findSong(id).subscribe({
+      next: (result) => {
+        this.song.set(result);
+        this.isLoading.set(false);
+      },
+      error: () => {
+        this.isLoading.set(false);
+      },
+    });
+  }
+
   ngOnInit() {
     this.songId.set(this.route.snapshot.paramMap.get('id'));
+    this.fetchSong();
   }
 }
