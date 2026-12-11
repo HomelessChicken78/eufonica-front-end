@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { Signup } from './auth/signup/signup';
 import { CatalogHome } from './catalog/catalog-home/catalog-home';
 import { PlaylistView } from './catalog/playlists/playlist-view/playlist-view';
-import { MyPlaylists } from './playlists/my-playlists/my-playlists';
+import { MyPlaylists } from './catalog/playlists/my-playlists/my-playlists';
 
 export const routes: Routes = [
   { path: '', component: CatalogHome },
