@@ -13,7 +13,7 @@
   @if (auth.isLoggedIn()) {
     <div class="nav-section">
       <div class="nav-section-title">{{ 'nav.myLibrary' | translate }}</div>
-      <a class="nav-link" routerLink="/" (click)="onLinkClick()">
+      <a class="nav-link" routerLink="/playlist/me" (click)="onLinkClick()">
         <mat-icon>queue_music</mat-icon>
         {{ 'nav.myPlaylists' | translate }}
       </a>
