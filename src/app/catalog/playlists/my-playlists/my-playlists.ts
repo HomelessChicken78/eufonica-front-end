@@ -3,6 +3,7 @@ import { PlaylistService } from '../playlist-service';
 import { PlaylistShort } from '../models/playlist-short';
 import { PlaylistCard } from '../playlist-card/playlist-card';
 import { LikeService } from '../../likes/like-service';
+import { MatDialog } from '@angular/material/dialog';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
@@ -57,5 +58,13 @@ export class MyPlaylists {
   loadMore(): void {
     if (!this.hasMorePages()) return;
     this.fetchPage(this.currentPage + 1, true);
+  }
+
+  onLikeToggled(event: { playlistId: string; delta: number }): void {
+    this.ownedPlaylists.update((current) =>
+      current.map((p) =>
+        p.id === event.playlistId ? { ...p, amountLikes: p.amountLikes + event.delta } : p,
+      ),
+    );
   }
 }

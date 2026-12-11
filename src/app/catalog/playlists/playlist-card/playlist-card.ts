@@ -20,6 +20,7 @@ export class PlaylistCard {
 
   editClicked = output<string>();
   removeClicked = output<string>();
+  likeToggled = output<{ playlistId: string; delta: number }>();
 
   constructor(
     public likeService: LikeService,
@@ -29,7 +30,11 @@ export class PlaylistCard {
 
   onLikeClick(e: MouseEvent): void {
     e.stopPropagation();
-    this.likeService.togglePlaylistLike(this.playlist().id).subscribe();
+    const playlistId = this.playlist().id;
+    const delta = this.isLiked() ? -1 : +1;
+    this.likeService.togglePlaylistLike(playlistId).subscribe({
+      next: () => this.likeToggled.emit({ playlistId, delta }),
+    });
   }
 
   onCardClick(): void {
