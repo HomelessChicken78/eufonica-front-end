@@ -83,7 +83,7 @@ export class Signup {
         .subscribe({
           next: () => {
             this.auth.markAsLoggedIn();
-            this.router.navigate(['/home']);
+            this.router.navigate(['/']);
           },
           error: (err: HttpErrorResponse) => {
             const body = err.error as GeneralErrorResponse | null;
