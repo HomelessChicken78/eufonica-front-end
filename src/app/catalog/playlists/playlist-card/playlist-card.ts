@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { PlaylistShort } from '../models/playlist-short';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -16,6 +16,10 @@ import { Router } from '@angular/router';
 export class PlaylistCard {
   playlist = input.required<PlaylistShort>();
   isLiked = input.required<boolean>();
+  isOwner = input(false);
+
+  editClicked = output<string>();
+  removeClicked = output<string>();
 
   constructor(
     public likeService: LikeService,
@@ -30,5 +34,15 @@ export class PlaylistCard {
 
   onCardClick(): void {
     this.router.navigate(['/playlists', this.playlist().id]);
+  }
+
+  onEditClick(e: MouseEvent): void {
+    e.stopPropagation();
+    this.editClicked.emit(this.playlist().id);
+  }
+
+  onRemoveClick(e: MouseEvent): void {
+    e.stopPropagation();
+    this.removeClicked.emit(this.playlist().id);
   }
 }

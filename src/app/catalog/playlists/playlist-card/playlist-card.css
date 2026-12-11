@@ -18,3 +18,21 @@
   outline: 2px solid var(--mat-sys-secondary);
   outline-offset: 2px;
 }
+
+.playlist-card-edit-button,
+.playlist-card-remove-button {
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.playlist-card-edit-button {
+  color: #999;
+}
+
+.playlist-card-edit-button:hover {
+  color: var(--mat-sys-secondary, #009d9d);
+}
+
+.playlist-card-remove-button {
+  color: var(--mat-sys-error);
+}

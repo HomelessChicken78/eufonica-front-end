@@ -22,5 +22,17 @@
         (click)="onLikeClick($event)"
       >favorite</mat-icon>
     </span>
+    @if (isOwner()) {
+      <mat-icon
+        class="playlist-card-edit-button"
+        [matTooltip]="'catalog.playlists.edit.modalTitle' | translate"
+        (click)="onEditClick($event)"
+      >edit</mat-icon>
+      <mat-icon
+        class="playlist-card-remove-button"
+        [matTooltip]="'shared.delete' | translate"
+        (click)="onRemoveClick($event)"
+      >delete</mat-icon>
+    }
   </div>
 </div>
