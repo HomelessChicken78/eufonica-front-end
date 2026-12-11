@@ -1,1 +1,56 @@
-<p>song-view works!</p>
+@if (song$(); as song) {
+  <eufonica-back-button></eufonica-back-button>
+
+  <div class="song-view">
+    <mat-card class="song-card">
+      <div class="song-header">
+        <div class="song-cover">
+          <mat-icon>music_note</mat-icon>
+        </div>
+        <div class="song-header-text">
+          <h1>{{ song.title }}</h1>
+          @if (artist$(); as artist) {
+            <div class="artist-badge">
+              <mat-icon>mic</mat-icon>
+              {{ artist.name }}
+            </div>
+          }
+          <eufonica-play-song-button [song]="songShort()!" />
+        </div>
+      </div>
+
+      <div class="song-details">
+        <div class="detail-row">
+          <span class="detail-label">{{ 'catalog.songs.duration' | translate }}</span>
+          <span class="detail-value">{{ formatDuration(song.durationSec) }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">{{ 'catalog.songs.publishedDate' | translate }}</span>
+          <span class="detail-value">{{ parseIsoDate(song.publishedDate) | date: 'longDate' }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">{{ 'catalog.listens.plural' | translate }}</span>
+          <span class="detail-value">
+            {{ song.amountListens }}
+            <mat-icon
+              [matTooltip]="song.amountListens === 1 ? ('catalog.listens.singular' | translate) : ('catalog.listens.plural' | translate)"
+            >headphones</mat-icon>
+          </span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">{{ 'catalog.likes.plural' | translate }}</span>
+          <span class="detail-value">
+            {{ song.amountLikes }}
+            <mat-icon
+              [matTooltip]="song.amountLikes === 1 ? ('catalog.likes.singular' | translate) : ('catalog.likes.plural' | translate)"
+              [style.color]="likeService.isSongLiked(song.id) ? 'red' : null"
+              [style.cursor]="auth.isLoggedIn() ? 'pointer' : 'default'"
+              [style.opacity]="auth.isLoggedIn() ? 1 : 0.5"
+              (click)="onLikeClick()"
+            >favorite</mat-icon>
+          </span>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+}

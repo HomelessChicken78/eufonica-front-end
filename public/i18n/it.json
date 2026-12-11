@@ -21,6 +21,7 @@
     "songs": {
       "plural": "Songs",
       "duration": "Durata",
+      "publishedDate": "Pubblicata il",
       "search": {
         "searchPlaceholder": "Cerca una canzone...",
         "nothingFound": "Nessuna canzone trovata."

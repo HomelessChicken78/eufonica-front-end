@@ -4,10 +4,22 @@ import { Auth } from '../../../auth/auth';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UuidService } from '../../../shared/utils/uuid-service';
 import { SongService } from '../song-service';
+import { LikeService } from '../../likes/like-service';
+import { ArtistService } from '../../artists/artist-service';
+import { ArtistFull } from '../../artists/models/artist-full';
+import { MatIcon } from '@angular/material/icon';
+import { MatCardModule } from '@angular/material/card';
+import { MatTooltip } from '@angular/material/tooltip';
+import { TranslatePipe } from '@ngx-translate/core';
+import { DatePipe } from '@angular/common';
+import { PlaySongButton } from '../play-song-button/play-song-button';
+import { BackButton } from '../../../shared/components/back-button/back-button';
+import { parseIsoDate } from '../../../shared/utils/date.util';
+import { formatDuration } from '../../../shared/utils/duration.util';
 
 @Component({
   selector: 'eufonica-song-view',
-  imports: [],
+  imports: [MatIcon, MatCardModule, MatTooltip, TranslatePipe, DatePipe, PlaySongButton, BackButton],
   templateUrl: './song-view.html',
   styleUrl: './song-view.css',
 })
@@ -18,8 +30,16 @@ export class SongView {
   private readonly song = signal<Song | null>(null);
   protected readonly song$ = this.song.asReadonly();
 
+  private readonly artist = signal<ArtistFull | null>(null);
+  protected readonly artist$ = this.artist.asReadonly();
+
   private readonly isLoading = signal(false);
   protected readonly isLoading$ = this.isLoading.asReadonly();
+
+  protected readonly songShort = computed(() => {
+    const s = this.song();
+    return s !== null ? this.songService.toShort(s) : null;
+  });
 
   protected readonly isOwner = computed(() => {
     const artist = this.auth.affiliatedArtist();
@@ -27,10 +47,15 @@ export class SongView {
     return artist !== null && s !== null && artist.id === s.artistOwnerId;
   });
 
+  protected readonly parseIsoDate = parseIsoDate;
+  protected readonly formatDuration = formatDuration;
+
   constructor(
     private uuidService: UuidService,
-    private auth: Auth,
+    protected auth: Auth,
     private songService: SongService,
+    protected likeService: LikeService,
+    private artistService: ArtistService,
     private router: Router,
     private route: ActivatedRoute,
   ) {}
@@ -49,6 +74,8 @@ export class SongView {
       next: (result) => {
         this.song.set(result);
         this.isLoading.set(false);
+        this.likeService.checkLikedSongs([result.id]).subscribe();
+        this.fetchArtist(result.artistOwnerId);
       },
       error: () => {
         this.isLoading.set(false);
@@ -56,8 +83,30 @@ export class SongView {
     });
   }
 
+  private fetchArtist(artistId: string) {
+    this.artistService.getArtistById(artistId).subscribe({
+      next: (result) => {
+        this.artist.set(result);
+      },
+    });
+  }
+
   ngOnInit() {
     this.songId.set(this.route.snapshot.paramMap.get('id'));
     this.fetchSong();
+  }
+
+  onLikeClick(): void {
+    const s = this.song();
+    if (!s) return;
+
+    const delta = this.likeService.isSongLiked(s.id) ? -1 : +1;
+    this.likeService.toggleSongLike(s.id).subscribe({
+      next: () => {
+        this.song.update((current) =>
+          current ? { ...current, amountLikes: current.amountLikes + delta } : current,
+        );
+      },
+    });
   }
 }
