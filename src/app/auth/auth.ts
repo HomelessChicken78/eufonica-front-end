@@ -39,21 +39,25 @@ export class Auth {
     this._isLoggedIn.set(true);
   }
 
+  refreshCurrentUser(): void {
+    this.http.get<AppUser>('/users/me').subscribe({
+      next: (result) => {
+        this.currentUser.set(result);
+        this.markAsLoggedIn();
+      },
+      error: (err: HttpErrorResponse) => {
+        const body = err.error as GeneralErrorResponse | null;
+        if (body?.reason === 'IDENTITY_NOT_RECOGNIZED') {
+          this.router.navigate(['/signup']);
+        }
+      },
+    });
+  }
+
   async checkSession(): Promise<void> {
     const session = await this.loadGroups();
     if (session.tokens !== undefined) {
-      this.http.get<AppUser>('/users/me').subscribe({
-        next: (result) => {
-          this.currentUser.set(result);
-          this.markAsLoggedIn();
-        },
-        error: (err: HttpErrorResponse) => {
-          const body = err.error as GeneralErrorResponse | null;
-          if (body?.reason === 'IDENTITY_NOT_RECOGNIZED') {
-            this.router.navigate(['/signup']);
-          }
-        },
-      });
+      this.refreshCurrentUser();
     }
   }
 
