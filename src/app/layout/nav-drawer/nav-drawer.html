@@ -62,10 +62,12 @@
     </div>
   }
 
-  <div class="nav-section nav-section-bottom">
-    <a class="nav-link" routerLink="/" (click)="onLinkClick()">
-      <mat-icon>person</mat-icon>
-      {{ 'nav.account' | translate }}
-    </a>
-  </div>
+  @if (auth.isLoggedIn()) {
+    <div class="nav-section nav-section-bottom">
+      <a class="nav-link" routerLink="/account" (click)="onLinkClick()">
+        <mat-icon>person</mat-icon>
+        {{ 'nav.account' | translate }}
+      </a>
+    </div>
+  }
 </nav>
