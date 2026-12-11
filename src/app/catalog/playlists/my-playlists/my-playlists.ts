@@ -7,7 +7,18 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { NgxMatToastService } from 'ngx-mat-toast';
+import { forkJoin, Observable } from 'rxjs';
+import {
+  ConfirmActionModal,
+  ConfirmActionData,
+} from '../../../shared/components/confirm-delete-modal/confirm-action-modal';
+import {
+  EditPlaylistModal,
+  EditPlaylistData,
+  EditPlaylistResult,
+} from '../edit-playlist-modal/edit-playlist-modal';
 
 @Component({
   selector: 'eufonica-my-playlists',
@@ -32,6 +43,9 @@ export class MyPlaylists {
   constructor(
     private playlistService: PlaylistService,
     public likeService: LikeService,
+    private dialog: MatDialog,
+    private translate: TranslateService,
+    private toast: NgxMatToastService,
   ) {}
 
   private fetchPage(pageNumber: number, append: boolean): void {
@@ -66,5 +80,75 @@ export class MyPlaylists {
         p.id === event.playlistId ? { ...p, amountLikes: p.amountLikes + event.delta } : p,
       ),
     );
+  }
+
+  onRemoveClick(playlistId: string): void {
+    const dialogRef = this.dialog.open<ConfirmActionModal, ConfirmActionData, boolean>(
+      ConfirmActionModal,
+      {
+        data: {
+          title: this.translate.instant('catalog.playlists.delete.title'),
+          message: this.translate.instant('catalog.playlists.delete.message'),
+        },
+      },
+    );
+
+    dialogRef.afterClosed().subscribe((confirmed) => {
+      (document.activeElement as HTMLElement | null)?.blur();
+
+      if (!confirmed) return;
+
+      this.playlistService.delete(playlistId).subscribe({
+        next: () => {
+          this.toast.success(this.translate.instant('catalog.playlists.delete.success'));
+          this.ownedPlaylists.update((current) =>
+            current.filter((playlist) => playlist.id !== playlistId),
+          );
+        },
+      });
+    });
+  }
+
+  onEditClick(playlistId: string): void {
+    const playlist = this.ownedPlaylists().find((p) => p.id === playlistId);
+    if (!playlist) return;
+
+    const dialogRef = this.dialog.open<EditPlaylistModal, EditPlaylistData, EditPlaylistResult>(
+      EditPlaylistModal,
+      {
+        data: {
+          currentName: playlist.name,
+          currentVisibility: playlist.visibility,
+        },
+      },
+    );
+
+    dialogRef.afterClosed().subscribe((result) => {
+      (document.activeElement as HTMLElement | null)?.blur();
+
+      if (!result) return;
+
+      const nameChanged = result.name !== playlist.name;
+      const visibilityChanged = result.visibility !== playlist.visibility;
+      if (!nameChanged && !visibilityChanged) return;
+
+      const requests: Observable<void>[] = [];
+      if (nameChanged) requests.push(this.playlistService.rename(playlistId, result.name));
+      if (visibilityChanged)
+        requests.push(this.playlistService.setVisibility(playlistId, result.visibility));
+
+      forkJoin(requests).subscribe({
+        next: () => {
+          this.toast.success(this.translate.instant('catalog.playlists.edit.success'));
+          this.ownedPlaylists.update((current) =>
+            current.map((p) =>
+              p.id === playlistId
+                ? { ...p, name: result.name, visibility: result.visibility }
+                : p,
+            ),
+          );
+        },
+      });
+    });
   }
 }

@@ -1,1 +1,30 @@
-<p>my-playlists works!</p>
+<div class="catalog-list">
+  @for (playlist of ownedPlaylists$(); track playlist.id) {
+    <eufonica-playlist-card
+      [playlist]="playlist"
+      [isLiked]="likeService.isPlaylistLiked(playlist.id)"
+      [isOwner]="true"
+      (editClicked)="onEditClick($event)"
+      (removeClicked)="onRemoveClick($event)"
+      (likeToggled)="onLikeToggled($event)"
+    ></eufonica-playlist-card>
+  }
+</div>
+
+@if (hasMorePages()) {
+  <button
+    mat-stroked-button
+    class="load-more-button"
+    (click)="loadMore()"
+    [disabled]="isLoading$()"
+  >
+    @if (isLoading$()) {
+      <mat-progress-spinner mode="indeterminate" diameter="18"></mat-progress-spinner>
+    } @else {
+      <ng-container>
+        <mat-icon>expand_more</mat-icon>
+        {{ 'shared.loadMore' | translate }}
+      </ng-container>
+    }
+  </button>
+}
