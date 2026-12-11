@@ -82,7 +82,7 @@ export class Signup {
         )
         .subscribe({
           next: () => {
-            this.auth.markAsLoggedIn();
+            this.auth.refreshCurrentUser();
             this.router.navigate(['/']);
           },
           error: (err: HttpErrorResponse) => {
