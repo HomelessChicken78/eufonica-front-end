@@ -128,5 +128,8 @@
     "artistRequests": {
       "plural": "Richieste artisti"
     }
+  },
+  "notFound": {
+    "message": "Non trovato"
   }
 }

@@ -3,11 +3,13 @@ import { Signup } from './auth/signup/signup';
 import { CatalogHome } from './catalog/catalog-home/catalog-home';
 import { PlaylistView } from './catalog/playlists/playlist-view/playlist-view';
 import { MyPlaylists } from './catalog/playlists/my-playlists/my-playlists';
+import { NotFound } from './not-found/not-found';
 
 export const routes: Routes = [
   { path: '', component: CatalogHome },
   { path: 'signup', component: Signup },
   { path: 'playlists/:id', component: PlaylistView },
   { path: 'playlist/me', component: MyPlaylists},
-  { path: '**', redirectTo: '' },
+  { path: 'not-found', component: NotFound },
+  { path: '**', component: NotFound },
 ];

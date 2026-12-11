@@ -1,0 +1,20 @@
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 60vh;
+}
+
+.not-found h1 {
+  font-size: 6rem;
+  line-height: 1;
+  margin: 0;
+}
+
+.not-found p {
+  font-size: 1.25rem;
+  margin: 1.5rem 0 0;
+  color: #5f6368;
+}
