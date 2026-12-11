@@ -9,10 +9,36 @@ import { PlaylistShort } from '../models/playlist-short';
   styleUrl: './my-playlists.css',
 })
 export class MyPlaylists {
-  private readonly ownedPlaylistsLoaded = signal<PlaylistShort[] | null>(null);
-  protected readonly ownedPlaylistsLoaded$ = this.ownedPlaylistsLoaded.asReadonly();
+  private readonly ownedPlaylists = signal<PlaylistShort[]>([]);
+  protected readonly ownedPlaylists$ = this.ownedPlaylists.asReadonly();
 
-  constructor(private playlistService: PlaylistService) {
+  private readonly isLoading = signal<boolean>(false);
+  protected readonly isLoading$ = this.isLoading.asReadonly();
 
+  currentPage = 1;
+
+  constructor(private playlistService: PlaylistService) {}
+
+  private fetchPage(pageNumber: number, append: boolean): void {
+    this.isLoading.set(true);
+    this.playlistService.search({ creator: 'me' }).subscribe({
+      next: (result) => {
+        this.currentPage = pageNumber;
+        this.ownedPlaylists.update((prev) =>
+          append ? [...prev, ...result.content] : result.content,
+        );
+      },
+      error: () => {
+        this.isLoading.set(false);
+      },
+    });
+  }
+
+  ngOnInit() {
+    this.fetchPage(1, false);
+  }
+
+  loadMore(): void {
+    this.fetchPage(this.currentPage + 1, true);
   }
 }
