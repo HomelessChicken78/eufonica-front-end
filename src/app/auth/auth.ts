@@ -4,6 +4,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { GeneralErrorResponse } from '../core/models/general-error-response';
 import { AppUser } from './models/app-user';
+import { ArtistShort } from '../catalog/artists/models/artist-short';
 
 @Injectable({
   providedIn: 'root',
@@ -19,6 +20,9 @@ export class Auth {
   readonly groups$ = this.groups.asReadonly();
 
   readonly isArtist = computed(() => this.currentUser()?.affiliatedArtist != null);
+  readonly affiliatedArtist = computed<ArtistShort | null>(
+    () => this.currentUser()?.affiliatedArtist ?? null,
+  );
   readonly isAdmin = computed(() => this.groups()?.includes('admin') ?? false);
 
   constructor(
