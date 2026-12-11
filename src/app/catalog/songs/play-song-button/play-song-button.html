@@ -1,4 +1,4 @@
 <button mat-mini-fab class="catalog-play-button" aria-label="Play"
-        (click)="playerService.playOrStop(song())">
+        (click)="$event.stopPropagation(); playerService.playOrStop(song())">
   <mat-icon>{{ playerService.isCurrentlyPlaying(song().id) ? "pause" : "play_arrow" }}</mat-icon>
 </button>

@@ -7,6 +7,7 @@ import { LikeService } from '../../likes/like-service';
 import { Auth } from '../../../auth/auth';
 import { PlayerService } from '../../../playback/player-service';
 import { PlaySongButton } from '../play-song-button/play-song-button';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'eufonica-song-card',
@@ -24,13 +25,19 @@ export class SongCard {
     public likeService: LikeService,
     protected playerService: PlayerService,
     public auth: Auth,
+    private router: Router
   ) {}
 
-  onLikeClick(): void {
+  onLikeClick(e: Event): void {
+    e.stopPropagation()
     const songId = this.song().id;
     const delta = this.isLiked() ? -1 : +1;
     this.likeService.toggleSongLike(songId).subscribe({
       next: () => this.likeToggled.emit({ songId, delta }),
     });
+  }
+
+  onCardClick(): void {
+    this.router.navigate(['/songs', this.song().id]);
   }
 }
