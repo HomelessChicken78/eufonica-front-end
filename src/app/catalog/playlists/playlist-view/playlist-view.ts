@@ -20,6 +20,9 @@ import { NavigationHistoryService } from '../../../core/router-events/navigation
 import { AddSongsModal } from '../add-songs-modal/add-songs-modal';
 import { EditPlaylistModal, EditPlaylistResult } from '../edit-playlist-modal/edit-playlist-modal';
 import { BackButton } from '../../../shared/components/back-button/back-button';
+import { PlayerService } from '../../../playback/player-service';
+import { QueueItem } from '../../../playback/models/queue-item';
+import { SongService } from '../../songs/song-service';
 
 @Component({
   selector: 'eufonica-playlist-view',
@@ -69,6 +72,8 @@ export class PlaylistView {
     private dialog: MatDialog,
     private uuidService: UuidService,
     private toast: NgxMatToastService,
+    private playerService: PlayerService,
+    private songService: SongService,
   ) {}
 
   private fetchPage(pageNumber: number, append: boolean): void {
@@ -204,6 +209,21 @@ export class PlaylistView {
           .update(
             (current) => current.filter((entry) => entry.id !== entryId)
           );
+      },
+    });
+  }
+
+  onPlayAllClick(): void {
+    const playableEntries = this.entries().filter((entry) => entry.title !== null);
+    if (playableEntries.length === 0) return;
+
+    forkJoin(playableEntries.map((entry) => this.songService.findSong(entry.songId))).subscribe({
+      next: (songs) => {
+        const items: QueueItem[] = songs.map((song, i) => ({
+          song: this.songService.toShort(song),
+          entry: playableEntries[i],
+        }));
+        this.playerService.playAll(items);
       },
     });
   }

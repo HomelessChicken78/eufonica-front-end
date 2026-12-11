@@ -156,6 +156,22 @@ export class PlayerService {
     this.loadAndPlay(song);
   }
 
+  playAll(items: QueueItem[]): void {
+    if (items.length === 0) return;
+
+    const index = this.currentIndex();
+    const insertAt = index !== null ? index + 1 : 0;
+    const newQueue = [
+      ...this.queue().slice(0, insertAt),
+      ...items,
+      ...this.queue().slice(insertAt),
+    ];
+
+    this.queue.set(newQueue);
+    this.currentIndex.set(insertAt);
+    this.loadAndPlay(items[0].song);
+  }
+
   playFromQueue(index: number): void {
     if (index < 0 || index >= this.queue().length) return;
     this.currentIndex.set(index);

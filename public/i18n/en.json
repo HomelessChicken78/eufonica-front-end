@@ -35,6 +35,7 @@
     },
     "playlists": {
       "plural": "Playlists",
+      "playAll": "Play all",
       "addSongs": {
         "name": "Add a song",
         "success": "Song(s) added successfully!",

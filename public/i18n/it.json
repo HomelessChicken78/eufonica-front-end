@@ -35,6 +35,7 @@
     },
     "playlists": {
       "plural": "Playlist",
+      "playAll": "Riproduci tutto",
       "addSongs": {
         "name": "Aggiungi un brano",
         "success": "Canzone/i aggiunta con successo!",
