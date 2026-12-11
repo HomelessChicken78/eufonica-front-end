@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NavigationHistoryService } from '../../../core/router-events/navigation-history-service';
@@ -11,12 +10,9 @@ import { NavigationHistoryService } from '../../../core/router-events/navigation
   styleUrl: './back-button.css',
 })
 export class BackButton {
-  constructor(
-    private router: Router,
-    private navigationHistory: NavigationHistoryService,
-  ) {}
+  constructor(private navigationHistory: NavigationHistoryService) {}
 
   onClick(): void {
-    this.router.navigateByUrl(this.navigationHistory.previousUrl$() ?? '/');
+    this.navigationHistory.goBack();
   }
 }

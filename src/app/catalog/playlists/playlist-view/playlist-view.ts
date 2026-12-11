@@ -133,7 +133,7 @@ export class PlaylistView {
     this.playlistService.delete(id).subscribe({
       next: () => {
         this.toast.success(this.translate.instant('catalog.playlists.delete.success'));
-        this.router.navigate([this.navigationHistory.previousUrl$() ?? '/']);
+        this.navigationHistory.goBack();
       },
       error: (err: HttpErrorResponse) => {
         if (err.status === 403) {
