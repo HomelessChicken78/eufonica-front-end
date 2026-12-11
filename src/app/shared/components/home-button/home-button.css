@@ -1,0 +1,29 @@
+.home-button {
+  margin-bottom: 1rem;
+}
+
+.home-button button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #999;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.home-button button:hover {
+  color: var(--mat-sys-secondary, #009d9d);
+}
+
+.home-button mat-icon {
+  font-size: 18px;
+  height: 18px;
+  width: 18px;
+  line-height: 18px;
+}
