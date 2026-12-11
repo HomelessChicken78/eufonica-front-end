@@ -19,6 +19,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { NavigationHistoryService } from '../../../core/router-events/navigation-history-service';
 import { AddSongsModal } from '../add-songs-modal/add-songs-modal';
 import { EditPlaylistModal, EditPlaylistResult } from '../edit-playlist-modal/edit-playlist-modal';
+import { BackButton } from '../../../shared/components/back-button/back-button';
 
 @Component({
   selector: 'eufonica-playlist-view',
@@ -29,6 +30,7 @@ import { EditPlaylistModal, EditPlaylistResult } from '../edit-playlist-modal/ed
     PlaylistEntryCard,
     MatButton,
     DragDropModule,
+    BackButton,
   ],
   templateUrl: './playlist-view.html',
   styleUrl: './playlist-view.css',
@@ -60,7 +62,7 @@ export class PlaylistView {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    protected navigationHistory: NavigationHistoryService,
+    private navigationHistory: NavigationHistoryService,
     private translate: TranslateService,
     private auth: Auth,
     private playlistService: PlaylistService,
@@ -204,10 +206,6 @@ export class PlaylistView {
           );
       },
     });
-  }
-
-  onBackButtonClick() {
-    this.router.navigateByUrl(this.navigationHistory.previousUrl$() ?? '/');
   }
 
   onEditClick(): void {

@@ -1,11 +1,6 @@
 @if (playlist$(); as playlist) {
   <div class="playlist-header">
-    <div class="back-to-previous-route-button">
-      <button (click)="onBackButtonClick()">
-        <mat-icon>arrow_back</mat-icon>
-        {{ 'shared.back' | translate }}
-      </button>
-    </div>
+    <eufonica-back-button></eufonica-back-button>
     <div class="playlist-header-first-row">
       <div class="playlist-header-title">
         <h1>{{ playlist.name }}</h1>
