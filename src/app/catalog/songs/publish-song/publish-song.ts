@@ -8,7 +8,7 @@ import {
 } from '@angular/forms';
 import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
-import { MatButton } from '@angular/material/button';
+import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { TranslatePipe } from '@ngx-translate/core';
 import { Router } from '@angular/router';
@@ -16,6 +16,8 @@ import { SongService } from '../song-service';
 import { Auth } from '../../../auth/auth';
 import { BackButton } from '../../../shared/components/back-button/back-button';
 import { PublishSongRequest } from '../models/publish-song-request';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { MatIcon } from '@angular/material/icon';
 
 const NAME_PATTERN = /^$|^(?!.*[\\{}^`[\]<>|])\S(?:.*\S)?$/;
 
@@ -32,6 +34,9 @@ const NAME_PATTERN = /^$|^(?!.*[\\{}^`[\]<>|])\S(?:.*\S)?$/;
     MatCardModule,
     TranslatePipe,
     BackButton,
+    MatProgressSpinner,
+    MatIcon,
+    MatIconButton,
   ],
   templateUrl: './publish-song.html',
   styleUrl: './publish-song.css',
@@ -69,6 +74,10 @@ export class PublishSong {
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.audioFile.set(input.files?.[0] ?? null);
+  }
+
+  clearFile(): void {
+    this.audioFile.set(null);
   }
 
   onSubmit(): void {
