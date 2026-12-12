@@ -1,5 +1,14 @@
 .song-view-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   padding: 1.5rem 2rem 0;
+}
+
+.song-view-remove-button {
+  cursor: pointer;
+  color: var(--mat-sys-error);
+  transition: color 150ms ease;
 }
 
 .song-view {

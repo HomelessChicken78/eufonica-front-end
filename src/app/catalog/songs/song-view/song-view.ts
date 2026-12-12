@@ -10,12 +10,18 @@ import { ArtistFull } from '../../artists/models/artist-full';
 import { MatIcon } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatTooltip } from '@angular/material/tooltip';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { DatePipe } from '@angular/common';
 import { PlaySongButton } from '../play-song-button/play-song-button';
 import { BackButton } from '../../../shared/components/back-button/back-button';
 import { parseIsoDate } from '../../../shared/utils/date.util';
 import { formatDuration } from '../../../shared/utils/duration.util';
+import { MatDialog } from '@angular/material/dialog';
+import { NgxMatToastService } from 'ngx-mat-toast';
+import {
+  ConfirmActionModal,
+  ConfirmActionData,
+} from '../../../shared/components/confirm-delete-modal/confirm-action-modal';
 
 @Component({
   selector: 'eufonica-song-view',
@@ -58,6 +64,9 @@ export class SongView {
     private artistService: ArtistService,
     private router: Router,
     private route: ActivatedRoute,
+    private dialog: MatDialog,
+    private translate: TranslateService,
+    private toast: NgxMatToastService,
   ) {}
 
   private fetchSong() {
@@ -107,6 +116,34 @@ export class SongView {
           current ? { ...current, amountLikes: current.amountLikes + delta } : current,
         );
       },
+    });
+  }
+
+  onRemoveClick(): void {
+    const s = this.song();
+    if (!s) return;
+
+    const dialogRef = this.dialog.open<ConfirmActionModal, ConfirmActionData, boolean>(
+      ConfirmActionModal,
+      {
+        data: {
+          title: this.translate.instant('catalog.songs.delete.title'),
+          message: this.translate.instant('catalog.songs.delete.message'),
+        },
+      },
+    );
+
+    dialogRef.afterClosed().subscribe((confirmed) => {
+      (document.activeElement as HTMLElement | null)?.blur();
+
+      if (!confirmed) return;
+
+      this.songService.delete(s.id).subscribe({
+        next: () => {
+          this.toast.success(this.translate.instant('catalog.songs.delete.success'));
+          this.router.navigate(['/']);
+        },
+      });
     });
   }
 }

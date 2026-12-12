@@ -1,6 +1,13 @@
 @if (song$(); as song) {
   <div class="song-view-header">
     <eufonica-back-button></eufonica-back-button>
+    @if (auth.isAdmin() || isOwner()) {
+      <mat-icon
+        class="song-view-remove-button"
+        [matTooltip]="'shared.delete' | translate"
+        (click)="onRemoveClick()"
+      >delete</mat-icon>
+    }
   </div>
 
   <div class="song-view">
