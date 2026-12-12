@@ -20,6 +20,7 @@ import { NavigationHistoryService } from '../../../core/router-events/navigation
 import { AddSongsModal } from '../add-songs-modal/add-songs-modal';
 import { EditPlaylistModal, EditPlaylistResult } from '../edit-playlist-modal/edit-playlist-modal';
 import { BackButton } from '../../../shared/components/back-button/back-button';
+import { AddCard } from '../../../shared/components/add-card/add-card';
 import { PlayerService } from '../../../playback/player-service';
 import { QueueItem } from '../../../playback/models/queue-item';
 import { SongService } from '../../songs/song-service';
@@ -34,6 +35,7 @@ import { SongService } from '../../songs/song-service';
     MatButton,
     DragDropModule,
     BackButton,
+    AddCard,
   ],
   templateUrl: './playlist-view.html',
   styleUrl: './playlist-view.css',

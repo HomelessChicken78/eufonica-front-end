@@ -55,16 +55,10 @@
     }
 
     @if (isOwner()) {
-      <button class="catalog-card add-song-card" (click)="onAddSongsClick()">
-        <div class="catalog-card-main">
-          <div class="add-song-icon">
-            <mat-icon>add</mat-icon>
-          </div>
-          <div class="catalog-card-text">
-            <div class="catalog-card-title">{{ 'catalog.playlists.addSongs.name' | translate }}</div>
-          </div>
-        </div>
-      </button>
+      <eufonica-add-card
+        [text]="'catalog.playlists.addSongs.name' | translate"
+        (cardClicked)="onAddSongsClick()"
+      ></eufonica-add-card>
     }
   </div>
 
