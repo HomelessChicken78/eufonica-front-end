@@ -1,3 +1,8 @@
+eufonica-back-button {
+  display: block;
+  padding: 1.5rem 2rem 0;
+}
+
 .publish-song {
   display: flex;
   justify-content: center;
