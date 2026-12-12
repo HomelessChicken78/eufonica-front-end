@@ -33,6 +33,8 @@
         "audioLabel": "Audio file",
         "chooseFile": "Choose file",
         "success": "Song published.",
+        "creditedArtistsLabel": "Credited artists",
+        "searchArtistsLabel": "Search for an artist...",
         "errorMessages": {
           "missingAudioFile": "You must select an audio file.",
           "mimeNotAllowed": "The audio file format is not supported.",
@@ -49,7 +51,10 @@
     },
     "artists": {
       "singular": "Artist",
-      "plural": "Artists"
+      "plural": "Artists",
+      "search": {
+        "nothingFound": "No artists found."
+      }
     },
     "playlists": {
       "plural": "Playlists",

@@ -1,11 +1,5 @@
 import { Component, signal } from '@angular/core';
-import {
-  FormControl,
-  FormGroup,
-  FormsModule,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatFormField, MatLabel, MatError } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { MatButton, MatIconButton } from '@angular/material/button';
@@ -19,6 +13,9 @@ import { PublishSongRequest } from '../models/publish-song-request';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatIcon } from '@angular/material/icon';
 import { notFutureDateValidator } from '../../../shared/validators/date-validators';
+import { ArtistShort } from '../../artists/models/artist-short';
+import { ArtistService } from '../../artists/artist-service';
+import { debounceTime, distinctUntilChanged, switchMap, of, startWith } from 'rxjs';
 
 const NAME_PATTERN = /^$|^(?!.*[\\{}^`[\]<>|])\S(?:.*\S)?$/;
 
@@ -26,7 +23,6 @@ const NAME_PATTERN = /^$|^(?!.*[\\{}^`[\]<>|])\S(?:.*\S)?$/;
   selector: 'eufonica-publish-song',
   imports: [
     ReactiveFormsModule,
-    FormsModule,
     MatFormField,
     MatLabel,
     MatError,
@@ -52,6 +48,7 @@ export class PublishSong {
       nonNullable: true,
       validators: [Validators.required, notFutureDateValidator()],
     }),
+    artistSearchControl: new FormControl('', { nonNullable: true }),
   });
 
   private readonly audioFile = signal<File | null>(null);
@@ -64,13 +61,47 @@ export class PublishSong {
     this.publishSongForm.controls.titleControl.valid &&
     this.publishSongForm.controls.publishedDateControl.valid &&
     this.audioFile() !== null &&
+    this.publishSongForm.controls.artistSearchControl.valid &&
     !this.isSubmitting();
+
+  private readonly artistResults = signal<ArtistShort[]>([]);
+  protected readonly artistResults$ = this.artistResults.asReadonly();
+  private readonly isSearchingArtists = signal(false);
+  protected readonly isSearchingArtists$ = this.isSearchingArtists.asReadonly();
+
+  private readonly selectedCreditedArtists = signal<ArtistShort[]>([]);
+  protected readonly selectedCreditedArtists$ = this.selectedCreditedArtists.asReadonly();
 
   constructor(
     private songService: SongService,
+    private artistService: ArtistService,
     protected auth: Auth,
     private router: Router,
-  ) {}
+  ) {
+    this.publishSongForm.controls.artistSearchControl.valueChanges
+      .pipe(
+        startWith(''),
+        debounceTime(300),
+        distinctUntilChanged(),
+        switchMap((term) => {
+          if (!term)
+            return of(null);
+
+          this.isSearchingArtists.set(true);
+          return this.artistService.search({ name: term });
+        }),
+      )
+      .subscribe({
+        next: (result) => {
+          if (result) this.artistResults.set(result.content);
+          else this.artistResults.set([]);
+          this.isSearchingArtists.set(false);
+        },
+        error: () => {
+          this.isSearchingArtists.set(false);
+        },
+      });
+  }
 
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
@@ -88,7 +119,10 @@ export class PublishSong {
     if (!audio) return;
 
     const ownArtistId = this.auth.affiliatedArtist()?.id;
-    const creditedArtists: string[] = ownArtistId ? [ownArtistId] : [];
+    const creditedArtists = [
+      ...(ownArtistId ? [ownArtistId] : []),
+      ...this.selectedCreditedArtists().map((a) => a.id),
+    ];
 
     const request: PublishSongRequest = {
       title: this.publishSongForm.controls.titleControl.value.trim(),
@@ -105,6 +139,24 @@ export class PublishSong {
       error: () => {
         this.isSubmitting.set(false);
       },
+    });
+  }
+
+  isArtistCredited(artistId: string): boolean {
+    const ownArtistId = this.auth.affiliatedArtist()?.id;
+    return (
+      artistId === ownArtistId || this.selectedCreditedArtists().some((a) => a.id === artistId)
+    );
+  }
+
+  onToggleArtist(artist: ArtistShort): void {
+    if (artist.id === this.auth.affiliatedArtist()?.id) return;
+
+    this.selectedCreditedArtists.update((current) => {
+      if (current.some((a) => a.id === artist.id)) {
+        return current.filter((a) => a.id !== artist.id);
+      }
+      return [...current, artist];
     });
   }
 }

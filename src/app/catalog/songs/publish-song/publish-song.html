@@ -44,6 +44,44 @@
           }
         </div>
       </div>
+
+      <div class="publish-song-artists">
+        <div class="publish-song-artists-label">{{ 'catalog.songs.publish.creditedArtistsLabel' | translate }}</div>
+
+        <mat-form-field appearance="outline" class="publish-song-field">
+          <mat-label>{{ 'catalog.songs.publish.searchArtistsLabel' | translate }}</mat-label>
+          <input
+            matInput
+            maxlength="100"
+            formControlName="artistSearchControl"
+          />
+        </mat-form-field>
+
+        @if (isSearchingArtists$()) {
+          <div class="publish-song-artists-status">
+            <mat-progress-spinner mode="indeterminate" diameter="24"></mat-progress-spinner>
+          </div>
+        } @else if (publishSongForm.controls.artistSearchControl.value && artistResults$().length === 0) {
+          <p class="publish-song-artists-status">{{ 'catalog.artists.search.nothingFound' | translate }}</p>
+        } @else if (artistResults$().length > 0) {
+          @for (artist of artistResults$(); track artist.id) {
+            <button
+              type="button"
+              class="catalog-card publish-song-artist-row"
+              [class.publish-song-artist-row--selected]="isArtistCredited(artist.id)"
+              [disabled]="artist.id === auth.affiliatedArtist()?.id"
+              (click)="onToggleArtist(artist)"
+            >
+              <div class="catalog-card-main">
+                <mat-icon>{{ isArtistCredited(artist.id) ? 'check_circle' : 'add_circle_outline' }}</mat-icon>
+                <div class="catalog-card-text">
+                  <div class="catalog-card-title">{{ artist.name }}</div>
+                </div>
+              </div>
+            </button>
+          }
+        }
+      </div>
     </form>
 
     <button
