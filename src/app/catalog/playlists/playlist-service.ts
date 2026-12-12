@@ -15,6 +15,8 @@ import { PlaylistEntrySortOrder } from './models/playlist-entry-sort-order';
 import { PlaylistEntryShort } from './models/playlist-entry-short';
 import { PlaylistEntryRepositionResponse } from './models/playlist-entry-reposition-response';
 import { PlaylistVisibility } from './models/playlist-visibility';
+import { PlaylistCreateRequest } from './models/playlist-create-request';
+import { PlaylistCreatedResponse } from './models/playlist-created-response';
 
 @Injectable({
   providedIn: 'root',
@@ -75,6 +77,16 @@ export class PlaylistService {
           this.router.navigate(['/not-found']);
           return EMPTY;
         }
+        return throwError(() => err);
+      }),
+    );
+  }
+
+  create(request: PlaylistCreateRequest): Observable<PlaylistCreatedResponse> {
+    return this.http.post<PlaylistCreatedResponse>('/playlists', request).pipe(
+      catchError((err: HttpErrorResponse) => {
+        if (err.status < 500)
+          this.toast.error(this.translate.instant('shared.errorMessages.unexpected'));
         return throwError(() => err);
       }),
     );
