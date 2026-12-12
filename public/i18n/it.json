@@ -28,6 +28,10 @@
       },
       "publish": {
         "name": "Pubblica canzone",
+        "titleLabel": "Titolo",
+        "publishedDateLabel": "Data di pubblicazione",
+        "audioLabel": "File audio",
+        "chooseFile": "Scegli file",
         "success": "Canzone pubblicata.",
         "errorMessages": {
           "missingAudioFile": "Devi selezionare un file audio.",
