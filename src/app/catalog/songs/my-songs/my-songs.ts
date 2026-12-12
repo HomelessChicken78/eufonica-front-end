@@ -10,11 +10,17 @@ import { MatIcon } from '@angular/material/icon';
 import { MatFormField, MatSuffix } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
 import { FormsModule } from '@angular/forms';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { catchError, EMPTY, Subject, debounceTime, distinctUntilChanged, startWith, switchMap } from 'rxjs';
 import { BackButton } from '../../../shared/components/back-button/back-button';
 import { Router } from '@angular/router';
 import { AddCard } from '../../../shared/components/add-card/add-card';
+import { MatDialog } from '@angular/material/dialog';
+import { NgxMatToastService } from 'ngx-mat-toast';
+import {
+  ConfirmActionModal,
+  ConfirmActionData,
+} from '../../../shared/components/confirm-delete-modal/confirm-action-modal';
 
 @Component({
   selector: 'eufonica-my-songs',
@@ -61,6 +67,9 @@ export class MySongs {
     public likeService: LikeService,
     private auth: Auth,
     private router: Router,
+    private dialog: MatDialog,
+    private translate: TranslateService,
+    private toast: NgxMatToastService,
   ) {
     if (!auth.isArtist) this.router.navigate(['/']);
     if (!auth.affiliatedArtist) this.router.navigate(['/']);
@@ -117,5 +126,30 @@ export class MySongs {
 
   onPublishClick() {
     this.router.navigate(['/songs/publish']);
+  }
+
+  onRemoveClick(songId: string): void {
+    const dialogRef = this.dialog.open<ConfirmActionModal, ConfirmActionData, boolean>(
+      ConfirmActionModal,
+      {
+        data: {
+          title: this.translate.instant('catalog.songs.delete.title'),
+          message: this.translate.instant('catalog.songs.delete.message'),
+        },
+      },
+    );
+
+    dialogRef.afterClosed().subscribe((confirmed) => {
+      (document.activeElement as HTMLElement | null)?.blur();
+
+      if (!confirmed) return;
+
+      this.songService.delete(songId).subscribe({
+        next: () => {
+          this.toast.success(this.translate.instant('catalog.songs.delete.success'));
+          this.ownedSongs.update((current) => current.filter((song) => song.id !== songId));
+        },
+      });
+    });
   }
 }

@@ -23,7 +23,12 @@
     <p class="my-songs-empty">{{ 'catalog.songs.search.nothingFound' | translate }}</p>
   } @else {
     @for (song of ownedSongs$(); track song.id) {
-      <eufonica-song-card [song]="song" [isLiked]="likeService.isSongLiked(song.id)"></eufonica-song-card>
+      <eufonica-song-card
+        [song]="song"
+        [isLiked]="likeService.isSongLiked(song.id)"
+        [isOwner]="true"
+        (removeClicked)="onRemoveClick($event)"
+      ></eufonica-song-card>
     }
   }
   <eufonica-add-card [text]="'catalog.songs.publish.name' | translate" (cardClicked)="onPublishClick()"></eufonica-add-card>
