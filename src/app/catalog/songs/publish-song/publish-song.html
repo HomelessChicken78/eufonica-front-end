@@ -12,6 +12,8 @@
           <mat-error>{{ 'shared.errorMessages.required' | translate }}</mat-error>
         } @else if (publishSongForm.controls.titleControl.hasError('maxlength')) {
           <mat-error>{{ 'shared.errorMessages.maxLength' | translate: { max: 50 } }}</mat-error>
+        }  @else if (publishSongForm.controls.titleControl.hasError('pattern')) {
+          <mat-error>{{ 'catalog.playlists.edit.nameInvalidCharacters' | translate }}</mat-error>
         }
       </mat-form-field>
 

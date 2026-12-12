@@ -17,6 +17,8 @@ import { Auth } from '../../../auth/auth';
 import { BackButton } from '../../../shared/components/back-button/back-button';
 import { PublishSongRequest } from '../models/publish-song-request';
 
+const NAME_PATTERN = /^$|^(?!.*[\\{}^`[\]<>|])\S(?:.*\S)?$/;
+
 @Component({
   selector: 'eufonica-publish-song',
   imports: [
@@ -38,7 +40,7 @@ export class PublishSong {
   publishSongForm = new FormGroup({
     titleControl: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.maxLength(50)],
+      validators: [Validators.required, Validators.maxLength(50), Validators.pattern(NAME_PATTERN)],
     }),
     publishedDateControl: new FormControl('', {
       nonNullable: true,
