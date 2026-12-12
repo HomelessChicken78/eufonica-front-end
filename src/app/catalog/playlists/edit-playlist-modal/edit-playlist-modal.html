@@ -1,4 +1,6 @@
-<h2 mat-dialog-title>{{ 'catalog.playlists.edit.modalTitle' | translate }}</h2>
+<h2 mat-dialog-title>
+  {{ (isCreateMode ? 'catalog.playlists.create.name' : 'catalog.playlists.edit.modalTitle') | translate }}
+</h2>
 
 <mat-dialog-content>
   <mat-form-field appearance="outline" class="edit-playlist-name-field">

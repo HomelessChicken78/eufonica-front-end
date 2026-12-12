@@ -37,6 +37,10 @@
     "playlists": {
       "plural": "Playlist",
       "playAll": "Riproduci tutto",
+      "create": {
+        "name": "Crea una playlist",
+        "success": "Playlist creata."
+      },
       "addSongs": {
         "name": "Aggiungi un brano",
         "success": "Canzone/i aggiunta con successo!",

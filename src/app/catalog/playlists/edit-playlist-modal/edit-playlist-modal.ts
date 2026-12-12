@@ -11,6 +11,7 @@ import { PlaylistVisibility } from '../models/playlist-visibility';
 export interface EditPlaylistData {
   currentName: string;
   currentVisibility: PlaylistVisibility;
+  mode?: 'edit' | 'create';
 }
 
 export interface EditPlaylistResult {
@@ -39,6 +40,8 @@ const NAME_PATTERN = /^$|^(?!.*[\\{}^`[\]<>|])\S(?:.*\S)?$/;
 export class EditPlaylistModal {
   protected readonly data = inject<EditPlaylistData>(MAT_DIALOG_DATA);
   private readonly dialogRef = inject(MatDialogRef<EditPlaylistModal>);
+
+  protected readonly isCreateMode = this.data.mode === 'create';
 
   protected readonly visibilities: PlaylistVisibility[] = ['PUBLIC', 'UNLISTED', 'PRIVATE'];
 

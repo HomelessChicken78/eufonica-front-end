@@ -37,6 +37,10 @@
     "playlists": {
       "plural": "Playlists",
       "playAll": "Play all",
+      "create": {
+        "name": "Create a playlist",
+        "success": "Playlist created."
+      },
       "addSongs": {
         "name": "Add a song",
         "success": "Song(s) added successfully!",
