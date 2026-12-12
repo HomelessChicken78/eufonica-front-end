@@ -7,7 +7,7 @@
     <form [formGroup]="publishSongForm">
       <mat-form-field appearance="outline" class="publish-song-field">
         <mat-label>{{ 'catalog.songs.publish.titleLabel' | translate }}</mat-label>
-        <input matInput formControlName="titleControl" />
+        <input matInput formControlName="titleControl" maxlength="50" />
         @if (publishSongForm.controls.titleControl.hasError('required')) {
           <mat-error>{{ 'shared.errorMessages.required' | translate }}</mat-error>
         } @else if (publishSongForm.controls.titleControl.hasError('maxlength')) {
