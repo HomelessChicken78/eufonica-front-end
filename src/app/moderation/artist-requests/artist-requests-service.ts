@@ -12,6 +12,8 @@ import { ArtistRequest } from './models/artist-request';
 import { ArtistRequestResult } from './models/artist-request-result';
 import { EvaluateArtistRequest } from './models/evaluate-artist-request';
 import { GeneralErrorResponse } from '../../core/models/general-error-response';
+import { SendNewArtistRequest } from './models/send-new-artist-request';
+import { SendExistingArtistRequest } from './models/send-existing-artist-request';
 
 @Injectable({
   providedIn: 'root',
@@ -141,5 +143,73 @@ export class ArtistRequestsService {
         return throwError(() => err)
       })
     )
+  }
+
+  sendNewArtistRequest(request: SendNewArtistRequest): Observable<ArtistRequest> {
+    return this.http.post<ArtistRequest>(`/artists/requests/new-artist`, request).pipe(
+      catchError((err: HttpErrorResponse) => {
+        const body: GeneralErrorResponse | null = err.error;
+
+        switch (body?.reason) {
+          case 'ALREADY_AN_ARTIST':
+            this.toast.error(
+              this.translate.instant('moderation.artistRequests.send.errorAlreadyAnArtist'),
+            );
+            break;
+
+          case 'ARTIST_REQUEST_ALREADY_PENDING':
+            this.toast.error(
+              this.translate.instant('moderation.artistRequests.send.errorAlreadyPending'),
+            );
+            break;
+
+          default:
+            if (err.status < 500)
+              this.toast.error(this.translate.instant('shared.errorMessages.unexpected'));
+        }
+
+        return throwError(() => err);
+      }),
+    );
+  }
+
+  sendExistingArtistRequest(request: SendExistingArtistRequest): Observable<ArtistRequest> {
+    return this.http.post<ArtistRequest>(`/artists/requests/existing-artist`, request).pipe(
+      catchError((err: HttpErrorResponse) => {
+        const body: GeneralErrorResponse | null = err.error;
+
+        switch (body?.reason) {
+          case 'RESOURCE_NOT_FOUND':
+            this.toast.error(
+              this.translate.instant('moderation.artistRequests.send.errorArtistNotFound'),
+            );
+            break;
+
+          case 'ALREADY_AN_ARTIST':
+            this.toast.error(
+              this.translate.instant('moderation.artistRequests.send.errorAlreadyAnArtist'),
+            );
+            break;
+
+          case 'ARTIST_REQUEST_ALREADY_PENDING':
+            this.toast.error(
+              this.translate.instant('moderation.artistRequests.send.errorAlreadyPending'),
+            );
+            break;
+
+          case 'ARTIST_REGISTERED_AFTER_REQUEST':
+            this.toast.error(
+              this.translate.instant('moderation.artistRequests.send.errorRegisteredAfterRequest'),
+            );
+            break;
+
+          default:
+            if (err.status < 500)
+              this.toast.error(this.translate.instant('shared.errorMessages.unexpected'));
+        }
+
+        return throwError(() => err);
+      }),
+    );
   }
 }

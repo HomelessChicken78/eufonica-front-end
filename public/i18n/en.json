@@ -179,6 +179,12 @@
         "errorUnexpected": "Unexpected error while evaluating the artist request.",
         "errorAlreadyEvaluated": "The artist request has already been evaluated.",
         "errorSelfEvaluation": "You cannot evaluate your own artist requests."
+      },
+      "send": {
+        "errorAlreadyAnArtist": "You are already an artist.",
+        "errorAlreadyPending": "You already have a pending artist request.",
+        "errorArtistNotFound": "Artist not found.",
+        "errorRegisteredAfterRequest": "This artist was registered in the meantime by another request."
       }
     }
   },
