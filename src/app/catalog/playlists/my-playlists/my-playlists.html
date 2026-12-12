@@ -11,6 +11,11 @@
       (likeToggled)="onLikeToggled($event)"
     ></eufonica-playlist-card>
   }
+
+  <eufonica-add-card
+    [text]="'catalog.playlists.create.name' | translate"
+    (cardClicked)="onCreateClick()"
+  ></eufonica-add-card>
 </div>
 
 @if (hasMorePages()) {

@@ -20,10 +20,19 @@ import {
   EditPlaylistResult,
 } from '../edit-playlist-modal/edit-playlist-modal';
 import { BackButton } from '../../../shared/components/back-button/back-button';
+import { AddCard } from '../../../shared/components/add-card/add-card';
 
 @Component({
   selector: 'eufonica-my-playlists',
-  imports: [PlaylistCard, MatProgressSpinner, MatButton, MatIcon, TranslatePipe, BackButton],
+  imports: [
+    PlaylistCard,
+    MatProgressSpinner,
+    MatButton,
+    MatIcon,
+    TranslatePipe,
+    BackButton,
+    AddCard,
+  ],
   templateUrl: './my-playlists.html',
   styleUrl: './my-playlists.css',
 })
@@ -107,6 +116,34 @@ export class MyPlaylists {
           );
         },
       });
+    });
+  }
+
+  onCreateClick(): void {
+    const dialogRef = this.dialog.open<EditPlaylistModal, EditPlaylistData, EditPlaylistResult>(
+      EditPlaylistModal,
+      {
+        data: {
+          currentName: '',
+          currentVisibility: 'PUBLIC',
+          mode: 'create',
+        },
+      },
+    );
+
+    dialogRef.afterClosed().subscribe((result) => {
+      (document.activeElement as HTMLElement | null)?.blur();
+
+      if (!result) return;
+
+      this.playlistService
+        .create({ name: result.name, visibility: result.visibility })
+        .subscribe({
+          next: () => {
+            this.toast.success(this.translate.instant('catalog.playlists.create.success'));
+            this.fetchPage(1, false);
+          },
+        });
     });
   }
 
