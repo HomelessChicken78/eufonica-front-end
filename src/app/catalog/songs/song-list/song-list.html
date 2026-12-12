@@ -1,5 +1,10 @@
 <div class="catalog-list">
   @for (song of songs(); track song.id) {
-    <eufonica-song-card [song]="song" [isLiked]="likeService.isSongLiked(song.id)"></eufonica-song-card>
+    <eufonica-song-card
+      [song]="song"
+      [isLiked]="likeService.isSongLiked(song.id)"
+      [isOwner]="isOwner(song.artistOwnerId)"
+      (removeClicked)="onRemoveClick($event)"
+    ></eufonica-song-card>
   }
 </div>

@@ -46,6 +46,9 @@
         }
       },
       "delete": {
+        "title": "Cancellare la canzone?",
+        "message": "Questa azione è permanente e irreversibile.",
+        "success": "Canzone cancellata.",
         "errorNotOwner": "Non hai il permesso di cancellare questa canzone.",
         "errorNotFound": "Questa canzone non esiste più."
       }

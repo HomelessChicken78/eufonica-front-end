@@ -46,6 +46,9 @@
         }
       },
       "delete": {
+        "title": "Delete the song?",
+        "message": "This action is permanent and irreversible.",
+        "success": "Song deleted.",
         "errorNotOwner": "You are not allowed to delete this song.",
         "errorNotFound": "This song no longer exists."
       }
