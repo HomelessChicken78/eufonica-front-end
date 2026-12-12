@@ -1,0 +1,59 @@
+.publish-song {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.publish-song-card {
+  width: 100%;
+  max-width: 640px;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.publish-song-card h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.publish-song-field {
+  width: 100%;
+}
+
+.publish-song-audio-label,
+.publish-song-artists-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.publish-song-audio-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.publish-song-audio-name {
+  font-size: 0.9rem;
+  color: #444;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.publish-song-artists-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.publish-song-submit {
+  margin-top: 0.5rem;
+  align-self: flex-end;
+}

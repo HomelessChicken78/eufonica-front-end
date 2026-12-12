@@ -28,17 +28,19 @@
       <div class="publish-song-audio">
         <mat-label class="publish-song-audio-label">{{ 'catalog.songs.publish.audioLabel' | translate }}</mat-label>
 
-        <input #audioInput hidden type="file" accept="audio/*" (change)="onFileSelected($event)" />
-        <button mat-stroked-button type="button" (click)="audioInput.click()">
-          <mat-icon>upload</mat-icon>
-          {{ 'catalog.songs.publish.chooseFile' | translate }}
-        </button>
-        <button type="button" (click)="clearFile()">
-          <mat-icon>close</mat-icon>
-        </button>
-        @if (audioFile$(); as file) {
-          <span class="publish-song-audio-name">{{ file.name }}</span>
-        }
+        <div class="publish-song-audio-row">
+          <button mat-stroked-button type="button" (click)="audioInput.click()">
+            <mat-icon>upload</mat-icon>
+            {{ 'catalog.songs.publish.chooseFile' | translate }}
+          </button>
+          <input #audioInput type="file" accept="audio/*" hidden (change)="onFileSelected($event)" />
+          @if (audioFile$(); as file) {
+            <span class="publish-song-audio-name">{{ file.name }}</span>
+            <button mat-icon-button type="button" (click)="clearFile()">
+              <mat-icon>close</mat-icon>
+            </button>
+          }
+        </div>
       </div>
     </form>
 
