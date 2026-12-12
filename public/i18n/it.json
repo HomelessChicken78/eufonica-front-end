@@ -132,7 +132,8 @@
       "unexpected": "Si è verificato un errore imprevisto.",
       "unexpectedSearch": "Si è verificato un errore imprevisto durante la ricerca di {{resource}}.",
       "resourceNotFound": "La risorsa non è stata trovata.",
-      "unexpectedFetch": "Errore imprevisto durante il recupero della risorsa."
+      "unexpectedFetch": "Errore imprevisto durante il recupero della risorsa.",
+      "futureDate": "La data non può essere nel futuro."
     }
   },
   "nav": {

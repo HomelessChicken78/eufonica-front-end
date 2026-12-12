@@ -18,6 +18,7 @@ import { BackButton } from '../../../shared/components/back-button/back-button';
 import { PublishSongRequest } from '../models/publish-song-request';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatIcon } from '@angular/material/icon';
+import { notFutureDateValidator } from '../../../shared/validators/date-validators';
 
 const NAME_PATTERN = /^$|^(?!.*[\\{}^`[\]<>|])\S(?:.*\S)?$/;
 
@@ -49,7 +50,7 @@ export class PublishSong {
     }),
     publishedDateControl: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required],
+      validators: [Validators.required, notFutureDateValidator()],
     }),
   });
 

@@ -131,7 +131,8 @@
       "unexpected": "An unexpected error occurred.",
       "unexpectedSearch": "An unexpected error occurred while searching for {{resource}}.",
       "resourceNotFound": "The resource could not be found.",
-      "unexpectedFetch": "Unexpected error while fetching the resource."
+      "unexpectedFetch": "Unexpected error while fetching the resource.",
+      "futureDate": "Date cannot be in the future."
     }
   },
   "nav": {
