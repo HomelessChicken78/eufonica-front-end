@@ -9,6 +9,9 @@ import { SKIP_ERROR_INTERCEPTOR } from '../../shared/http/http-context-tokens';
 import { NgxMatToastService } from 'ngx-mat-toast';
 import { TranslateService } from '@ngx-translate/core';
 import { ArtistRequest } from './models/artist-request';
+import { ArtistRequestResult } from './models/artist-request-result';
+import { EvaluateArtistRequest } from './models/evaluate-artist-request';
+import { GeneralErrorResponse } from '../../core/models/general-error-response';
 
 @Injectable({
   providedIn: 'root',
@@ -40,7 +43,7 @@ export class ArtistRequestsService {
           switch (err.status) {
             case 403:
               this.toast.error(
-                this.translate.instant('moderation.artistRequests.search.errorNotOwner'),
+                this.translate.instant('moderation.artistRequests.search.errorNotAdmin'),
               );
               break;
             default:
@@ -94,5 +97,49 @@ export class ArtistRequestsService {
         return throwError(() => err);
       }),
     );
+  }
+
+  evaluate(requestId: string, isAccepted: boolean): Observable<ArtistRequestResult> {
+    const request: EvaluateArtistRequest = { accepted: isAccepted };
+    return this.http.patch<ArtistRequestResult>(`/artists/requests/evaluate`, request).pipe(
+      catchError((err: HttpErrorResponse) => {
+        switch (err.status) {
+          case 403:
+            this.toast.error(
+              this.translate.instant('moderation.artistRequests.search.errorNotAdmin'),
+            );
+            break;
+          case 404:
+            this.toast.error(
+              this.translate.instant('shared.errorMessages.unexpectedFetch', {
+                resource: this.translate.instant('catalog.artistRequests.singular').toLowerCase(),
+              }),
+            );
+            break;
+          case 409:
+            const body: GeneralErrorResponse = err.error;
+
+            if (body.reason === 'REQUEST_ALREADY_EVALUATED')
+              this.toast.error(
+                this.translate.instant('moderation.artistRequests.evaluate.errorAlreadyEvaluated'),
+              );
+            else if (body.reason === 'SELF_EVALUATION_NOT_ALLOWED')
+              this.toast.error(
+                this.translate.instant('moderation.artistRequests.evaluate.errorSelfEvaluation'),
+              );
+            else this.toast.error(
+              this.translate.instant('moderation.artistRequests.evaluate.errorUnexpected'),
+            );
+
+            break;
+          default:
+            this.toast.error(
+              this.translate.instant('moderation.artistRequests.evaluate.errorUnexpected'),
+            );
+            break;
+        }
+        return throwError(() => err)
+      })
+    )
   }
 }

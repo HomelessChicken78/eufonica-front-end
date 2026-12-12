@@ -170,7 +170,15 @@
       "singular": "Artist request",
       "plural": "Artist requests",
       "search": {
-        "errorNotOwner": "You are not allowed to search artist requests."
+        "errorNotAdmin": "You are not allowed to search artist requests."
+      },
+      "evaluate": {
+        "singular": "Evaluate request",
+        "plural": "Evaluate requests",
+        "errorNotAdmin": "You are not allowed to evaluate artist requests.",
+        "errorUnexpected": "Unexpected error while evaluating the artist request.",
+        "errorAlreadyEvaluated": "The artist request has already been evaluated.",
+        "errorSelfEvaluation": "You cannot evaluate your own artist requests."
       }
     }
   },

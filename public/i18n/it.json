@@ -171,7 +171,15 @@
       "singular": "Richiesta artista",
       "plural": "Richieste artisti",
       "search": {
-        "errorNotOwner": "Non hai il permesso di cercare le richieste artisti."
+        "errorNotAdmin": "Non hai il permesso di cercare le richieste artisti."
+      },
+      "evaluate": {
+        "singular": "Valuta richiesta",
+        "plural": "Valuta richieste",
+        "errorNotAdmin": "Non hai il permesso per valutare richieste.",
+        "errorUnexpected": "Errore inaspettato durante la valutazione della richiesta.",
+        "errorAlreadyEvaluated": "La richiesta artista è già stata valutata.",
+        "errorSelfEvaluation": "Non puoi valutare le tue stesse richieste artista."
       }
     }
   },
