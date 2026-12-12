@@ -1,0 +1,68 @@
+eufonica-back-button {
+  display: block;
+  padding: 1.5rem 2rem 0;
+}
+
+.my-songs-search-container{
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0;
+}
+
+.my-songs-search-container mat-form-field {
+  width: 90%;
+  max-width: 1700px;
+  font-size: 18px;
+}
+
+.clear-button {
+  background-color: gray;
+  margin-right: 8px;
+  border-radius: 8px;
+  width: 48px;
+}
+
+.catalog-list {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 2rem 6rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.my-songs-empty {
+  color: var(--mat-sys-outline);
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.load-more-button {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: fit-content;
+  margin: 1.5rem auto 0;
+  border-radius: 20px;
+  --mdc-outlined-button-outline-color: #B2E5DC;
+  --mdc-outlined-button-label-text-color: var(--mat-sys-secondary);
+}
+
+.load-more-button .mdc-button__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.load-more-button mat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  height: 20px;
+  width: 20px;
+  line-height: 20px;
+  vertical-align: top;
+  margin: 0;
+}

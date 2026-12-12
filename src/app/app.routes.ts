@@ -6,11 +6,13 @@ import { MyPlaylists } from './catalog/playlists/my-playlists/my-playlists';
 import { NotFound } from './not-found/not-found';
 import { Account } from './auth/account/account';
 import { SongView } from './catalog/songs/song-view/song-view';
+import { MySongs } from './catalog/songs/my-songs/my-songs';
 
 export const routes: Routes = [
   { path: '', component: CatalogHome },
   { path: 'signup', component: Signup },
   { path: 'account', component: Account },
+  { path: 'songs/me', component: MySongs },
   { path: 'songs/:id', component: SongView },
   { path: 'playlists/:id', component: PlaylistView },
   { path: 'playlist/me', component: MyPlaylists },

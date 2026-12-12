@@ -41,7 +41,7 @@
   @if (auth.isArtist()) {
     <div class="nav-section">
       <div class="nav-section-title">{{ 'catalog.artists.singular' | translate }}</div>
-      <a class="nav-link" routerLink="/" (click)="onLinkClick()">
+      <a class="nav-link" routerLink="/songs/me" (click)="onLinkClick()">
         <mat-icon>library_music</mat-icon>
         {{ 'nav.mySongs' | translate }}
       </a>

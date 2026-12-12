@@ -1,0 +1,47 @@
+<eufonica-back-button></eufonica-back-button>
+
+<div class="my-songs-search-container">
+  <mat-form-field appearance="outline" class="my-songs-search-field">
+    <input
+      matInput
+      maxlength="100"
+      [placeholder]="'catalog.songs.search.searchPlaceholder' | translate"
+      [ngModel]="searchValue"
+      (ngModelChange)="onSearchChange($event)"
+    >
+    <mat-icon matSuffix>search</mat-icon>
+    @if (searchValue) {
+      <button mat-icon-button matSuffix class="clear-button" (click)="clearSearch()">
+        <mat-icon>close</mat-icon>
+      </button>
+    }
+  </mat-form-field>
+</div>
+
+<div class="catalog-list">
+  @if (!isLoading$() && ownedSongs$().length === 0) {
+    <p class="my-songs-empty">{{ 'catalog.songs.search.nothingFound' | translate }}</p>
+  } @else {
+    @for (song of ownedSongs$(); track song.id) {
+      <eufonica-song-card [song]="song" [isLiked]="likeService.isSongLiked(song.id)"></eufonica-song-card>
+    }
+  }
+</div>
+
+@if (hasMorePages()) {
+  <button
+    mat-stroked-button
+    class="load-more-button"
+    (click)="loadMore()"
+    [disabled]="isLoading$()"
+  >
+    @if (isLoading$()) {
+      <mat-progress-spinner mode="indeterminate" diameter="18"></mat-progress-spinner>
+    } @else {
+      <ng-container>
+        <mat-icon>expand_more</mat-icon>
+        {{ 'shared.loadMore' | translate }}
+      </ng-container>
+    }
+  </button>
+}
