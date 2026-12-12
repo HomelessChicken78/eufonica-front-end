@@ -39,6 +39,7 @@
       mat-raised-button
       class="publish-song-submit"
       (click)="onSubmit()"
+      [disabled]="!canSubmit()"
     >
       {{ 'catalog.songs.publish.name' | translate }}
     </button>

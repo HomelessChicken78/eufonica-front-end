@@ -51,10 +51,14 @@ export class PublishSong {
   private readonly audioFile = signal<File | null>(null);
   protected readonly audioFile$ = this.audioFile.asReadonly();
 
+  private readonly isSubmitting = signal(false);
+  protected readonly isSubmitting$ = this.isSubmitting.asReadonly();
+
   protected readonly canSubmit = (): boolean =>
     this.publishSongForm.controls.titleControl.valid &&
     this.publishSongForm.controls.publishedDateControl.valid &&
-    this.audioFile() !== null;
+    this.audioFile() !== null &&
+    !this.isSubmitting();
 
   constructor(
     private songService: SongService,
@@ -82,9 +86,14 @@ export class PublishSong {
       creditedArtists,
     };
 
+    this.isSubmitting.set(true);
     this.songService.publishSong(request, audio).subscribe({
       next: (song) => {
+        this.isSubmitting.set(false);
         this.router.navigate(['/songs', song.id]);
+      },
+      error: () => {
+        this.isSubmitting.set(false);
       },
     });
   }
