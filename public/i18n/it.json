@@ -37,6 +37,7 @@
     "playlists": {
       "plural": "Playlist",
       "playAll": "Riproduci tutto",
+      "empty": "Non hai ancora nessuna playlist.",
       "create": {
         "name": "Crea una playlist",
         "success": "Playlist creata."

@@ -12,6 +12,12 @@ eufonica-back-button {
   box-sizing: border-box;
 }
 
+.my-playlists-empty {
+  color: var(--mat-sys-outline);
+  text-align: center;
+  padding: 2rem 0;
+}
+
 .load-more-button {
   display: flex !important;
   align-items: center;

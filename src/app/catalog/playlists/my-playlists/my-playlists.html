@@ -1,6 +1,10 @@
 <eufonica-back-button></eufonica-back-button>
 
 <div class="catalog-list">
+  @if (!isLoading$() && ownedPlaylists$().length === 0) {
+    <p class="my-playlists-empty">{{ 'catalog.playlists.empty' | translate }}</p>
+  }
+
   @for (playlist of ownedPlaylists$(); track playlist.id) {
     <eufonica-playlist-card
       [playlist]="playlist"
