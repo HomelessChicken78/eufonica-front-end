@@ -167,7 +167,10 @@
   "moderation": {
     "name": "Moderation",
     "artistRequests": {
-      "plural": "Artist requests"
+      "plural": "Artist requests",
+      "search": {
+        "errorNotOwner": "You are not allowed to search artist requests."
+      }
     }
   },
   "notFound": {

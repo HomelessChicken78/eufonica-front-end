@@ -168,7 +168,10 @@
   "moderation": {
     "name": "Amministrazione",
     "artistRequests": {
-      "plural": "Richieste artisti"
+      "plural": "Richieste artisti",
+      "search": {
+        "errorNotOwner": "Non hai il permesso di cercare le richieste artisti."
+      }
     }
   },
   "notFound": {
