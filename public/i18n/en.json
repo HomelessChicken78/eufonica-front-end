@@ -44,6 +44,10 @@
           "invalidFoundationDate": "The published date is before one of the credited artists' foundation date.",
           "audioFileTooLarge": "The audio file exceeds the maximum allowed size."
         }
+      },
+      "delete": {
+        "errorNotOwner": "You are not allowed to delete this song.",
+        "errorNotFound": "This song no longer exists."
       }
     },
     "albums": {

@@ -76,6 +76,16 @@ export class SongService {
     this.songResults.set({ ...current, content: updatedContent });
   }
 
+  removeFromResults(songId: string) {
+    const current = this.songResults();
+    if (!current) return;
+
+    this.songResults.set({
+      ...current,
+      content: current.content.filter((song) => song.id !== songId),
+    });
+  }
+
   findSong(songId: string): Observable<Song> {
     return this.http.get<Song>(`/songs/${songId}`).pipe(
       catchError((err: HttpErrorResponse) => {
@@ -152,6 +162,20 @@ export class SongService {
               this.toast.error(this.translate.instant('shared.errorMessages.unexpected'));
         }
 
+        return throwError(() => err);
+      }),
+    );
+  }
+
+  delete(songId: string): Observable<void> {
+    return this.http.delete<void>(`/songs/${songId}`).pipe(
+      catchError((err: HttpErrorResponse) => {
+        if (err.status === 403)
+          this.toast.error(this.translate.instant('catalog.songs.delete.errorNotOwner'));
+        else if (err.status === 404)
+          this.toast.error(this.translate.instant('catalog.songs.delete.errorNotFound'));
+        else if (err.status < 500)
+          this.toast.error(this.translate.instant('shared.errorMessages.unexpected'));
         return throwError(() => err);
       }),
     );

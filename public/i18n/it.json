@@ -44,6 +44,10 @@
           "invalidFoundationDate": "La data di pubblicazione è precedente alla fondazione di uno degli artisti indicati.",
           "audioFileTooLarge": "Il file audio supera la dimensione massima consentita."
         }
+      },
+      "delete": {
+        "errorNotOwner": "Non hai il permesso di cancellare questa canzone.",
+        "errorNotFound": "Questa canzone non esiste più."
       }
     },
     "albums": {
