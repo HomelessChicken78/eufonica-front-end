@@ -114,4 +114,8 @@ export class MySongs {
     if (!this.hasMorePages()) return;
     this.fetchPage(this.currentPage + 1, true, this.searchValue);
   }
+
+  onPublishClick() {
+    this.router.navigate(['/songs/publish']);
+  }
 }
