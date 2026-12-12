@@ -25,6 +25,19 @@
       "search": {
         "searchPlaceholder": "Search for a song...",
         "nothingFound": "No songs found."
+      },
+      "publish": {
+        "name": "Publish song",
+        "success": "Song published.",
+        "errorMessages": {
+          "missingAudioFile": "You must select an audio file.",
+          "mimeNotAllowed": "The audio file format is not supported.",
+          "notAnArtist": "You must be an artist to publish a song.",
+          "creditedArtistNotFound": "One of the credited artists does not exist.",
+          "nameAlreadyExists": "You already have a song with this title.",
+          "invalidFoundationDate": "The published date is before one of the credited artists' foundation date.",
+          "audioFileTooLarge": "The audio file exceeds the maximum allowed size."
+        }
       }
     },
     "albums": {

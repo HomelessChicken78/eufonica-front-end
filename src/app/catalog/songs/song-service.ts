@@ -10,6 +10,8 @@ import { SKIP_ERROR_INTERCEPTOR } from '../../shared/http/http-context-tokens';
 import { NgxMatToastService } from 'ngx-mat-toast';
 import { TranslateService } from '@ngx-translate/core';
 import { Song } from './models/song';
+import { PublishSongRequest } from './models/publish-song-request';
+import { GeneralErrorResponse } from '../../core/models/general-error-response';
 
 @Injectable({
   providedIn: 'root',
@@ -86,6 +88,69 @@ export class SongService {
             }),
           );
         }
+        return throwError(() => err);
+      }),
+    );
+  }
+
+  publishSong(request: PublishSongRequest, audio: File): Observable<Song> {
+    const formData = new FormData();
+    formData.append('creationRequest', JSON.stringify(request));
+    formData.append('audioFile', audio);
+
+    return this.http.post<Song>(`/songs`, formData).pipe(
+      catchError((err: HttpErrorResponse) => {
+        const body: GeneralErrorResponse | null = err.error;
+
+        switch (body?.reason) {
+          case 'MISSING_AUDIO_FILE':
+            this.toast.error(
+              this.translate.instant('catalog.songs.publish.errorMessages.missingAudioFile'),
+            );
+            break;
+
+          case 'MISSING_MIME_TYPE':
+          case 'MIME_NOT_ALLOWED':
+            this.toast.error(
+              this.translate.instant('catalog.songs.publish.errorMessages.mimeNotAllowed'),
+            );
+            break;
+
+          case 'NOT_AN_ARTIST':
+            this.toast.error(
+              this.translate.instant('catalog.songs.publish.errorMessages.notAnArtist'),
+            );
+            break;
+
+          case 'RESOURCE_NOT_FOUND':
+            this.toast.error(
+              this.translate.instant('catalog.songs.publish.errorMessages.creditedArtistNotFound'),
+            );
+            break;
+
+          case 'SONG_NAME_ALREADY_EXISTS_FOR_ARTIST':
+            this.toast.error(
+              this.translate.instant('catalog.songs.publish.errorMessages.nameAlreadyExists'),
+            );
+            break;
+
+          case 'INVALID_CREDITED_ARTIST_FOUNDATION_DATE':
+            this.toast.error(
+              this.translate.instant('catalog.songs.publish.errorMessages.invalidFoundationDate'),
+            );
+            break;
+
+          case 'AUDIO_FILE_TOO_LARGE':
+            this.toast.error(
+              this.translate.instant('catalog.songs.publish.errorMessages.audioFileTooLarge'),
+            );
+            break;
+
+          default:
+            if (err.status < 500)
+              this.toast.error(this.translate.instant('shared.errorMessages.unexpected'));
+        }
+
         return throwError(() => err);
       }),
     );

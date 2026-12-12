@@ -25,6 +25,19 @@
       "search": {
         "searchPlaceholder": "Cerca una canzone...",
         "nothingFound": "Nessuna canzone trovata."
+      },
+      "publish": {
+        "name": "Pubblica canzone",
+        "success": "Canzone pubblicata.",
+        "errorMessages": {
+          "missingAudioFile": "Devi selezionare un file audio.",
+          "mimeNotAllowed": "Il formato del file audio non è supportato.",
+          "notAnArtist": "Devi essere un artista per pubblicare una canzone.",
+          "creditedArtistNotFound": "Uno degli artisti indicati non esiste.",
+          "nameAlreadyExists": "Hai già pubblicato una canzone con questo titolo.",
+          "invalidFoundationDate": "La data di pubblicazione è precedente alla fondazione di uno degli artisti indicati.",
+          "audioFileTooLarge": "Il file audio supera la dimensione massima consentita."
+        }
       }
     },
     "albums": {
