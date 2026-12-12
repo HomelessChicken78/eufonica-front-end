@@ -26,6 +26,7 @@
       <eufonica-song-card [song]="song" [isLiked]="likeService.isSongLiked(song.id)"></eufonica-song-card>
     }
   }
+  <eufonica-add-card [text]="'catalog.songs.publish.name' | translate"></eufonica-add-card>
 </div>
 
 @if (hasMorePages()) {

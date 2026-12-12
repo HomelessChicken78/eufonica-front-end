@@ -14,6 +14,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { catchError, EMPTY, Subject, debounceTime, distinctUntilChanged, startWith, switchMap } from 'rxjs';
 import { BackButton } from '../../../shared/components/back-button/back-button';
 import { Router } from '@angular/router';
+import { AddCard } from '../../../shared/components/add-card/add-card';
 
 @Component({
   selector: 'eufonica-my-songs',
@@ -29,6 +30,7 @@ import { Router } from '@angular/router';
     TranslatePipe,
     BackButton,
     MatIconButton,
+    AddCard,
   ],
   templateUrl: './my-songs.html',
   styleUrl: './my-songs.css',
@@ -95,7 +97,7 @@ export class MySongs {
           this.isLoading.set(false);
           return EMPTY;
         }),
-      )
+      );
   }
 
   onSearchChange(value: string): void {
