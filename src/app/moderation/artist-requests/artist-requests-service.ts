@@ -8,6 +8,7 @@ import { HttpClient, HttpContext, HttpErrorResponse } from '@angular/common/http
 import { SKIP_ERROR_INTERCEPTOR } from '../../shared/http/http-context-tokens';
 import { NgxMatToastService } from 'ngx-mat-toast';
 import { TranslateService } from '@ngx-translate/core';
+import { ArtistRequest } from './models/artist-request';
 
 @Injectable({
   providedIn: 'root',
@@ -76,5 +77,22 @@ export class ArtistRequestsService {
           return throwError(() => err);
         }),
       );
+  }
+
+  find(requestId: string): Observable<ArtistRequest> {
+    return this.http.get<ArtistRequest>(`/artists/requests/${requestId}`).pipe(
+      catchError((err: HttpErrorResponse) => {
+        if (err.status === 404) {
+          this.toast.error(this.translate.instant('shared.errorMessages.resourceNotFound'));
+        } else if (err.status >= 400 && err.status < 500) {
+          this.toast.error(
+            this.translate.instant('shared.errorMessages.unexpectedFetch', {
+              resource: this.translate.instant('catalog.artistRequests.singular').toLowerCase(),
+            }),
+          );
+        }
+        return throwError(() => err);
+      }),
+    );
   }
 }

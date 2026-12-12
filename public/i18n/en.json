@@ -167,6 +167,7 @@
   "moderation": {
     "name": "Moderation",
     "artistRequests": {
+      "singular": "Artist request",
       "plural": "Artist requests",
       "search": {
         "errorNotOwner": "You are not allowed to search artist requests."
