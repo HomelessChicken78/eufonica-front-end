@@ -39,8 +39,8 @@ export class ArtistRequestsService {
           switch (err.status) {
             case 403:
               this.toast.error(
-                this.translate.instant('moderation.artistRequests.search.errorNotOwner')
-              )
+                this.translate.instant('moderation.artistRequests.search.errorNotOwner'),
+              );
               break;
             default:
               this.toast.error(
@@ -50,6 +50,29 @@ export class ArtistRequestsService {
               );
               break;
           }
+          return throwError(() => err);
+        }),
+      );
+  }
+
+  searchOwn(
+    filters: CommonArtistRequestFilters,
+    pageNumber = 1,
+    pageSize = 50,
+  ): Observable<PageResponse<ArtistRequestShort>> {
+    const params = toHttpParams(filters).set('pageSize', pageSize).set('pageNumber', pageNumber);
+    return this.http
+      .get<PageResponse<ArtistRequestShort>>('/artists/requests/me', {
+        params,
+        context: new HttpContext().set(SKIP_ERROR_INTERCEPTOR, true),
+      })
+      .pipe(
+        catchError((err: HttpErrorResponse) => {
+          this.toast.error(
+            this.translate.instant('shared.errorMessages.unexpectedSearch', {
+              resource: this.translate.instant('catalog.albums.plural').toLowerCase(),
+            }),
+          );
           return throwError(() => err);
         }),
       );
