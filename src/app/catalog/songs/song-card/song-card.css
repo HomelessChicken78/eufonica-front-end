@@ -18,3 +18,9 @@
   outline: 2px solid var(--mat-sys-secondary);
   outline-offset: 2px;
 }
+
+.song-card-remove-button {
+  cursor: pointer;
+  color: var(--mat-sys-error);
+  transition: color 150ms ease;
+}

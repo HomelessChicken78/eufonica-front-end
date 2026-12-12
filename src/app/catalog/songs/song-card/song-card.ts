@@ -18,8 +18,10 @@ import { Router } from '@angular/router';
 export class SongCard {
   song = input.required<SongShort>();
   isLiked = input.required<boolean>();
+  isOwner = input(false);
 
   likeToggled = output<{ songId: string; delta: number }>();
+  removeClicked = output<string>();
 
   constructor(
     public likeService: LikeService,
@@ -39,5 +41,10 @@ export class SongCard {
 
   onCardClick(): void {
     this.router.navigate(['/songs', this.song().id]);
+  }
+
+  onRemoveClick(e: MouseEvent): void {
+    e.stopPropagation();
+    this.removeClicked.emit(this.song().id);
   }
 }
