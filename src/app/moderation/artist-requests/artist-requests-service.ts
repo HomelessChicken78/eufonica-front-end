@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { CommonArtistRequestFilters } from './models/common-artist-request-filters';
-import { catchError, Observable, throwError } from 'rxjs';
+import { catchError, Observable, tap, throwError } from 'rxjs';
 import { ArtistRequestShort } from './models/artist-request-short';
 import { toHttpParams } from '../../shared/utils/http-params.util';
 import { PageResponse } from '../../core/models/page-response';
@@ -19,6 +19,12 @@ import { SendExistingArtistRequest } from './models/send-existing-artist-request
   providedIn: 'root',
 })
 export class ArtistRequestsService {
+  private readonly artistRequestResults = signal<PageResponse<ArtistRequestShort> | null>(null);
+  readonly artistRequestResults$ = this.artistRequestResults.asReadonly();
+
+  private readonly ownArtistRequestResults = signal<PageResponse<ArtistRequestShort> | null>(null);
+  readonly ownArtistRequestResults$ = this.ownArtistRequestResults.asReadonly();
+
   constructor(
     private http: HttpClient,
     private toast: NgxMatToastService,
@@ -41,6 +47,7 @@ export class ArtistRequestsService {
         context: new HttpContext().set(SKIP_ERROR_INTERCEPTOR, true),
       })
       .pipe(
+        tap((result) => this.artistRequestResults.set(result)),
         catchError((err: HttpErrorResponse) => {
           switch (err.status) {
             case 403:
@@ -73,6 +80,7 @@ export class ArtistRequestsService {
         context: new HttpContext().set(SKIP_ERROR_INTERCEPTOR, true),
       })
       .pipe(
+        tap((result) => this.ownArtistRequestResults.set(result)),
         catchError((err: HttpErrorResponse) => {
           this.toast.error(
             this.translate.instant('shared.errorMessages.unexpectedSearch', {
