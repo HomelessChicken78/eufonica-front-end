@@ -95,7 +95,8 @@ export class SongService {
 
   publishSong(request: PublishSongRequest, audio: File): Observable<Song> {
     const formData = new FormData();
-    formData.append('creationRequest', JSON.stringify(request));
+    const creationRequestBlob = new Blob([JSON.stringify(request)], { type: 'application/json' });
+    formData.append('creationRequest', creationRequestBlob);
     formData.append('audioFile', audio);
 
     return this.http.post<Song>(`/songs`, formData).pipe(

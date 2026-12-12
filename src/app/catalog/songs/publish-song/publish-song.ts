@@ -72,8 +72,7 @@ export class PublishSong {
     if (!audio) return;
 
     const ownArtistId = this.auth.affiliatedArtist()?.id;
-    const creditedArtists = new Set<string>();
-    if (ownArtistId) creditedArtists.add(ownArtistId);
+    const creditedArtists: string[] = ownArtistId ? [ownArtistId] : [];
 
     const request: PublishSongRequest = {
       title: this.publishSongForm.controls.titleControl.value.trim(),
