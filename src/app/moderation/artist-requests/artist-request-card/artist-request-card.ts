@@ -21,6 +21,8 @@ export class ArtistRequestCard {
   isOwner = input(false);
   artistRequest = input.required<ArtistRequestShort>();
 
+  evaluated = output<{ requestId: string; status: RequestStatus }>();
+
   private readonly artist = signal<Artist | null>(null);
   protected readonly artist$ = this.artist.asReadonly();
 
@@ -59,13 +61,17 @@ export class ArtistRequestCard {
     e.stopPropagation();
     const requestId = this.artistRequest().id;
 
-    this.requestService.evaluate(requestId, true).subscribe();
+    this.requestService.evaluate(requestId, true).subscribe({
+      next: () => this.evaluated.emit({ requestId, status: 'ACCEPTED' }),
+    });
   }
 
   onRejectClick(e: MouseEvent): void {
     e.stopPropagation();
     const requestId = this.artistRequest().id;
 
-    this.requestService.evaluate(requestId, false).subscribe();
+    this.requestService.evaluate(requestId, false).subscribe({
+      next: () => this.evaluated.emit({ requestId, status: 'REJECTED' }),
+    });
   }
 }

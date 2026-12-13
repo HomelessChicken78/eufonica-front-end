@@ -10,6 +10,7 @@
       [isAdmin]="true"
       [isOwner]="auth.currentUser$()?.id === artistRequest.requestingUserId"
       [artistRequest]="artistRequest"
+      (evaluated)="onEvaluated($event)"
     ></eufonica-artist-request-card>
   }
 </div>
