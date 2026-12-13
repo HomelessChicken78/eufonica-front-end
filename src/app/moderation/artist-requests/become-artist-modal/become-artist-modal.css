@@ -1,0 +1,70 @@
+.become-artist-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  flex-wrap: wrap;
+  column-gap: 60px;
+  row-gap: 5px;
+
+  width: 100%;
+  min-height: auto;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.become-artist-title {
+  width: 100%;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 30px;
+}
+
+.new-artist-card, .existing-artist-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.new-artist-button, .existing-artist-button {
+  width: 480px;
+  height: 720px;
+  border-radius: 20px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.new-artist-button {
+  background-color: #3f51b5;
+  color: white;
+}
+
+.existing-artist-button {
+  background-color: #00897b;
+  color: white;
+}
+
+.new-artist-button:hover, .existing-artist-button:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.new-artist-button mat-icon, .existing-artist-button mat-icon {
+  font-size: 160px;
+  width: 160px;
+  height: 160px;
+  line-height: 160px;
+}
+
+.new-artist-title, .existing-artist-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
