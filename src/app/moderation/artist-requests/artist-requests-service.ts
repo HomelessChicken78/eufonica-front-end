@@ -61,7 +61,7 @@ export class ArtistRequestsService {
             default:
               this.toast.error(
                 this.translate.instant('shared.errorMessages.unexpectedSearch', {
-                  resource: this.translate.instant('catalog.albums.plural').toLowerCase(),
+                  resource: this.translate.instant('moderation.artistRequests.plural').toLowerCase(),
                 }),
               );
               break;
@@ -87,7 +87,7 @@ export class ArtistRequestsService {
         catchError((err: HttpErrorResponse) => {
           this.toast.error(
             this.translate.instant('shared.errorMessages.unexpectedSearch', {
-              resource: this.translate.instant('catalog.albums.plural').toLowerCase(),
+              resource: this.translate.instant('moderation.artistRequests.plural').toLowerCase(),
             }),
           );
           return throwError(() => err);
