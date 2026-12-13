@@ -1,0 +1,51 @@
+.existing-artist {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.existing-artist-card {
+  width: 100%;
+  max-width: 640px;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.existing-artist-card h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.existing-artist-field {
+  width: 100%;
+}
+
+.existing-artist-status {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.existing-artist-row {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: none;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+}
+
+.existing-artist-row--selected {
+  background-color: rgba(25, 118, 210, 0.08);
+}
+
+.existing-artist-submit {
+  margin-top: 0.5rem;
+  align-self: flex-end;
+}

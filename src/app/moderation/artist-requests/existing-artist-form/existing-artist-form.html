@@ -1,1 +1,55 @@
-<p>existing-artist-form works!</p>
+<eufonica-back-button></eufonica-back-button>
+
+<div class="existing-artist">
+  <mat-card class="existing-artist-card">
+    <h1>{{ 'moderation.artistRequests.send.existingName' | translate }}</h1>
+
+    <form [formGroup]="sendRequestForm">
+      <mat-form-field appearance="outline" class="existing-artist-field">
+        <mat-label>{{ 'moderation.artistRequests.send.searchArtistLabel' | translate }}</mat-label>
+        <input
+          matInput
+          maxlength="50"
+          formControlName="artistSearchControl"
+        />
+      </mat-form-field>
+
+      @if (isSearchingArtists$()) {
+        <div class="existing-artist-status">
+          <mat-progress-spinner mode="indeterminate" diameter="24"></mat-progress-spinner>
+        </div>
+      } @else if (sendRequestForm.controls.artistSearchControl.value && artistResults$().length === 0) {
+        <p class="existing-artist-status">{{ 'catalog.artists.search.nothingFound' | translate }}</p>
+      } @else if (artistResults$().length > 0) {
+        @for (artist of artistResults$(); track artist.id) {
+          <button
+            type="button"
+            class="catalog-card existing-artist-row"
+            [class.existing-artist-row--selected]="isArtistSelected(artist.id)"
+            (click)="onToggleArtist(artist)"
+          >
+            <div class="catalog-card-main">
+              <mat-icon>{{ isArtistSelected(artist.id) ? 'check_circle' : 'radio_button_unchecked' }}</mat-icon>
+              <div class="catalog-card-text">
+                <div class="catalog-card-title">{{ artist.name }}</div>
+              </div>
+            </div>
+          </button>
+        }
+      }
+    </form>
+
+    <button
+      mat-raised-button
+      class="existing-artist-submit"
+      (click)="onSubmit()"
+      [disabled]="!canSubmit()"
+    >
+      @if (isSubmitting$()) {
+        <mat-progress-spinner mode="indeterminate" diameter="18"></mat-progress-spinner>
+      } @else {
+        {{ 'moderation.artistRequests.send.name' | translate }}
+      }
+    </button>
+  </mat-card>
+</div>

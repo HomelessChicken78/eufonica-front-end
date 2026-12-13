@@ -199,8 +199,10 @@
       },
       "send": {
         "name": "Invia nuova richiesta artista",
+        "existingName": "Associati a un artista esistente",
         "nameLabel": "Nome",
         "foundationDateLabel": "Data di fondazione",
+        "searchArtistLabel": "Cerca un artista...",
         "new": "Diventa un nuovo artista",
         "existing": "Associati a {{existingArtist}}",
         "selectType": "Quale tipo di artista vuoi diventare?",
