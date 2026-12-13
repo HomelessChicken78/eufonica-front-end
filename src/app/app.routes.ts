@@ -9,6 +9,7 @@ import { SongView } from './catalog/songs/song-view/song-view';
 import { MySongs } from './catalog/songs/my-songs/my-songs';
 import { PublishSong } from './catalog/songs/publish-song/publish-song';
 import { MyArtistRequests } from './moderation/artist-requests/my-artist-requests/my-artist-requests';
+import { ArtistRequestsList } from './moderation/artist-requests/artist-requests-list/artist-requests-list';
 
 export const routes: Routes = [
   { path: '', component: CatalogHome },
@@ -21,6 +22,7 @@ export const routes: Routes = [
   { path: 'playlist/me', component: MyPlaylists },
   { path: 'not-found', component: NotFound },
   { path: 'artists/requests/me', component: MyArtistRequests },
+  { path: 'artists/requests', component: ArtistRequestsList },
   { path: 'auth/callback', component: CatalogHome },
   { path: '**', component: NotFound },
 ];

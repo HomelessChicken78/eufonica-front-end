@@ -55,7 +55,7 @@
   @if (auth.isAdmin()) {
     <div class="nav-section">
       <div class="nav-section-title">{{ 'moderation.name' | translate }}</div>
-      <a class="nav-link" routerLink="/" (click)="onLinkClick()">
+      <a class="nav-link" routerLink="/artists/requests" (click)="onLinkClick()">
         <mat-icon>fact_check</mat-icon>
         {{ 'moderation.artistRequests.plural' | translate }}
       </a>
