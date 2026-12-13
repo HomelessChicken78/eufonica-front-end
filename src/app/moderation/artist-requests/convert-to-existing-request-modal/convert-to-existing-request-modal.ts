@@ -16,4 +16,12 @@ export interface ConvertToExistingRequestModalData {
 export class ConvertToExistingRequestModal {
   private readonly dialogRef = inject(MatDialogRef<ConvertToExistingRequestModal, boolean>);
   protected readonly data = inject<ConvertToExistingRequestModalData>(MAT_DIALOG_DATA);
+
+  onYesClick(): void {
+    this.dialogRef.close(true);
+  }
+
+  onNoClick(): void {
+    this.dialogRef.close(false);
+  }
 }

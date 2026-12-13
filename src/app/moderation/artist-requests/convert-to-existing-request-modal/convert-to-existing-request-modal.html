@@ -6,10 +6,10 @@
     {{ 'moderation.artistRequests.evaluate.conversion.message' | translate: { artistName: data.artistName } }}
   </div>
   <div class="convert-to-existing-actions">
-    <button mat-raised-button class="convert-to-existing-no-button">
+    <button mat-raised-button class="convert-to-existing-no-button" (click)="onNoClick()">
       {{ 'shared.no' | translate }}
     </button>
-    <button mat-raised-button class="convert-to-existing-yes-button">
+    <button mat-raised-button class="convert-to-existing-yes-button" (click)="onYesClick()">
       {{ 'shared.yes' | translate }}
     </button>
   </div>
