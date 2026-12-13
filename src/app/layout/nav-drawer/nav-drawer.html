@@ -27,7 +27,7 @@
   @if (auth.isLoggedIn() && !auth.isArtist()) {
     <div class="nav-section">
       <div class="nav-section-title">{{ 'catalog.artists.singular' | translate }}</div>
-      <a class="nav-link" routerLink="/" (click)="onLinkClick()">
+      <a class="nav-link" (click)="onBecomeArtistClick()">
         <mat-icon>mic</mat-icon>
         {{ 'nav.becomeArtist' | translate }}
       </a>
