@@ -25,7 +25,7 @@ export class ArtistRequestCard {
   isOwner = input(false);
   artistRequest = input.required<ArtistRequestShort>();
 
-  evaluated = output<{ requestId: string; status: RequestStatus }>();
+  evaluated = output<{ requestId: string; status: RequestStatus; replacement?: ArtistRequestShort }>();
 
   private readonly artist = signal<Artist | null>(null);
   protected readonly artist$ = this.artist.asReadonly();
@@ -74,7 +74,7 @@ export class ArtistRequestCard {
     this.requestService.evaluate(requestId, true).subscribe({
       next: (result) => {
         if (result.convertedToExistingArtist) {
-          this.handleConvertedToExistingArtist(result.createdRequest);
+          this.handleConvertedToExistingArtist(requestId, result.createdRequest);
         } else {
           this.isEvaluating.set(false);
           this.evaluated.emit({ requestId, status: 'ACCEPTED' });
@@ -84,7 +84,7 @@ export class ArtistRequestCard {
     });
   }
 
-  private handleConvertedToExistingArtist(convertedRequest: ArtistRequest): void {
+  private handleConvertedToExistingArtist(originalRequestId: string, convertedRequest: ArtistRequest): void {
     const artistId = convertedRequest.requestedArtistId;
     if (!artistId) {
       this.isEvaluating.set(false);
@@ -106,9 +106,17 @@ export class ArtistRequestCard {
           this.requestService.evaluate(convertedRequest.id, confirmed).subscribe({
             next: () => {
               this.isEvaluating.set(false);
+              const status: RequestStatus = confirmed ? 'ACCEPTED' : 'REJECTED';
               this.evaluated.emit({
-                requestId: convertedRequest.id,
-                status: confirmed ? 'ACCEPTED' : 'REJECTED',
+                requestId: originalRequestId,
+                status,
+                replacement: {
+                  id: convertedRequest.id,
+                  status,
+                  requestingUserId: convertedRequest.requestingUserId,
+                  requestedName: convertedRequest.requestedName,
+                  requestedArtistId: convertedRequest.requestedArtistId,
+                },
               });
             },
             error: () => this.isEvaluating.set(false),

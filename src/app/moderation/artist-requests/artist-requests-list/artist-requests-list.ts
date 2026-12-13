@@ -66,11 +66,11 @@ export class ArtistRequestsList {
     this.fetchPage(this.currentPage() + 1, true);
   }
 
-  onEvaluated(event: { requestId: string; status: RequestStatus }): void {
+  onEvaluated(event: { requestId: string; status: RequestStatus; replacement?: ArtistRequestShort }): void {
     this.requests.update((current) => {
       return current.map((request) => {
         if (request.id === event.requestId)
-          return { ...request, status: event.status };
+          return event.replacement ?? { ...request, status: event.status };
 
         return request;
       });
