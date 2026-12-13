@@ -18,7 +18,7 @@
   </mat-form-field>
 </div>
 
-<div class="catalog-list">
+<div class="card-list-own">
   @if (!isLoading$() && ownedSongs$().length === 0) {
     <p class="my-songs-empty">{{ 'catalog.songs.search.nothingFound' | translate }}</p>
   } @else {

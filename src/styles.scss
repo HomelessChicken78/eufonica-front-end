@@ -54,6 +54,15 @@ mat-error.form-error mat-icon {
   height: 24px !important;
 }
 
+.card-list-own {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 2rem 6rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
 .catalog-card-main {
   display: flex;
   flex-direction: row;

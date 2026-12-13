@@ -22,15 +22,6 @@ eufonica-back-button {
   width: 48px;
 }
 
-.catalog-list {
-  display: flex;
-  flex-direction: column;
-  padding: 1rem 2rem 6rem;
-  max-width: 1400px;
-  margin: 0 auto;
-  box-sizing: border-box;
-}
-
 .my-songs-empty {
   color: var(--mat-sys-outline);
   text-align: center;
