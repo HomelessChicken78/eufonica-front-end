@@ -7,6 +7,8 @@
 
   @for (artistRequest of requests$(); track artistRequest.id) {
     <eufonica-artist-request-card
+      [isAdmin]="true"
+      [isOwner]="auth.currentUser$()?.id === artistRequest.requestingUserId"
       [artistRequest]="artistRequest"
     ></eufonica-artist-request-card>
   }

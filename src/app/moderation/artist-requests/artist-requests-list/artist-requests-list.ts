@@ -8,11 +8,11 @@ import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { TranslatePipe } from '@ngx-translate/core';
+import { Auth } from '../../../auth/auth';
 
 @Component({
   selector: 'eufonica-artist-requests-list',
   imports: [
-    AddCard,
     ArtistRequestCard,
     BackButton,
     MatButton,
@@ -35,7 +35,10 @@ export class ArtistRequestsList {
 
   private readonly currentPage = signal<number>(1);
 
-  constructor(private requestService: ArtistRequestsService) {}
+  constructor(
+    protected auth: Auth,
+    private requestService: ArtistRequestsService
+  ) {}
 
   ngOnInit() {
     this.fetchPage(1, false);

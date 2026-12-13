@@ -23,7 +23,10 @@
     </div>
   </div>
   <div class="catalog-card-data">
-    <span class="catalog-stat">
-    </span>
+    @if (isAdmin()) {
+      <span class="catalog-stat">
+        {{ user$() ? user$()!.displayName : "Unknown" }}
+      </span>
+    }
   </div>
 </div>
