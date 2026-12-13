@@ -15,7 +15,7 @@
           {{ artist$()?.name }}
         }
       </div>
-      <div class="catalog-card-subtitle">
+      <div style="font-weight: bold" class="catalog-card-subtitle status-{{ artistRequest().status.toLowerCase() }}">
         {{
           "moderation.artistRequests.status." + artistRequest().status.toLowerCase() | translate
         }}
