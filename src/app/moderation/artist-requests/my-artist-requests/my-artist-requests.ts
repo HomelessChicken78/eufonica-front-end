@@ -33,16 +33,24 @@ export class MyArtistRequests {
   private readonly totalPages = signal<number>(1);
   protected readonly hasMorePages = computed(() => this.currentPage() < this.totalPages());
 
-  protected readonly hasPendingRequest = computed(() =>
-    this.ownedRequests().some((req) => req.status === 'PENDING'),
-  );
-  protected readonly hasAcceptedRequest = computed(() =>
-    this.ownedRequests().some((req) => req.status === 'ACCEPTED'),
-  );
+  protected readonly hasPendingRequest = signal(false);
+  protected readonly hasAcceptedRequest = signal(false);
 
   private readonly currentPage = signal<number>(1);
 
   constructor(private requestService: ArtistRequestsService) {}
+
+  ngOnInit() {
+    this.fetchPage(1, false);
+
+    this.requestService.hasStatus('PENDING').subscribe({
+      next: (result) => this.hasPendingRequest.set(result),
+    });
+
+    this.requestService.hasStatus('ACCEPTED').subscribe({
+      next: (result) => this.hasAcceptedRequest.set(result),
+    });
+  }
 
   private fetchPage(pageNumber: number, append: boolean): void {
     this.isLoading.set(true);
@@ -59,10 +67,6 @@ export class MyArtistRequests {
         this.isLoading.set(false);
       },
     });
-  }
-
-  ngOnInit() {
-    this.fetchPage(1, false);
   }
 
   loadMore(): void {
