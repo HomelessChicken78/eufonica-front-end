@@ -11,9 +11,11 @@
     ></eufonica-artist-request-card>
   }
 
-  <eufonica-add-card
-    [text]="'moderation.artistRequests.send.name' | translate"
-  ></eufonica-add-card>
+  @if (!hasAcceptedRequest() && !hasPendingRequest()) {
+    <eufonica-add-card
+      [text]="'moderation.artistRequests.send.name' | translate"
+    ></eufonica-add-card>
+  }
 </div>
 
 @if (hasMorePages()) {

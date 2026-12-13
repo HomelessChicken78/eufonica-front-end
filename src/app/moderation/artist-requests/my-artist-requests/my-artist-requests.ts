@@ -33,6 +33,13 @@ export class MyArtistRequests {
   private readonly totalPages = signal<number>(1);
   protected readonly hasMorePages = computed(() => this.currentPage() < this.totalPages());
 
+  protected readonly hasPendingRequest = computed(() =>
+    this.ownedRequests().some((req) => req.status === 'PENDING'),
+  );
+  protected readonly hasAcceptedRequest = computed(() =>
+    this.ownedRequests().some((req) => req.status === 'ACCEPTED'),
+  );
+
   private readonly currentPage = signal<number>(1);
 
   constructor(private requestService: ArtistRequestsService) {}
