@@ -193,6 +193,10 @@
         "errorAlreadyPending": "You already have a pending artist request.",
         "errorArtistNotFound": "Artist not found.",
         "errorRegisteredAfterRequest": "This artist was registered in the meantime by another request."
+      },
+      "type": {
+        "new": "New artist",
+        "existing": "Existing artist"
       }
     }
   },

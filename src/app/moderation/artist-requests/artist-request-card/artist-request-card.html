@@ -1,5 +1,12 @@
 <div class="catalog-card">
   <div class="catalog-card-main">
+    <div class="artist-request-type-icon">
+      @if (artistRequest().requestedName) {
+        <mat-icon [matTooltip]="'moderation.artistRequests.type.new' | translate">person_add</mat-icon>
+      } @else {
+        <mat-icon [matTooltip]="'moderation.artistRequests.type.existing' | translate">how_to_reg</mat-icon>
+      }
+    </div>
     <div class="catalog-card-text">
       <div class="catalog-card-title">
         @if (artistRequest().requestedName) {

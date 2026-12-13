@@ -3,10 +3,12 @@ import { ArtistRequestShort } from '../models/artist-request-short';
 import { ArtistService } from '../../../catalog/artists/artist-service';
 import { Artist } from '../../../catalog/artists/models/artist';
 import { TranslatePipe } from '@ngx-translate/core';
+import { MatIcon } from '@angular/material/icon';
+import { MatTooltip } from '@angular/material/tooltip';
 
 @Component({
   selector: 'eufonica-artist-request-card',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, MatIcon, MatTooltip],
   templateUrl: './artist-request-card.html',
   styleUrl: './artist-request-card.css',
 })
