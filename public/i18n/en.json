@@ -137,6 +137,8 @@
     "back": "Back",
     "cancel": "Cancel",
     "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No",
     "delete": "Delete",
     "searchInputLabel": "Search...",
     "loadMore": "Load more",
@@ -194,7 +196,11 @@
         "errorAlreadyEvaluated": "The artist request has already been evaluated.",
         "errorSelfEvaluation": "You cannot evaluate your own artist requests.",
         "accept": "Accept",
-        "reject": "Reject"
+        "reject": "Reject",
+        "conversion": {
+          "title": "An artist named {{artistName}} already exists",
+          "message": "Do you want to affiliate the user with the existing artist {{artistName}} instead of creating a new one?"
+        }
       },
       "send": {
         "name": "Send a new artist request",

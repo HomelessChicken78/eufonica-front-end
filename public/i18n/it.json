@@ -138,6 +138,8 @@
     "back": "Indietro",
     "cancel": "Annulla",
     "confirm": "Conferma",
+    "yes": "Sì",
+    "no": "No",
     "delete": "Cancella",
     "searchInputLabel": "Cerca...",
     "loadMore": "Carica altri",
@@ -195,7 +197,11 @@
         "errorAlreadyEvaluated": "La richiesta artista è già stata valutata.",
         "errorSelfEvaluation": "Non puoi valutare le tue stesse richieste artista.",
         "accept": "Accetta",
-        "reject": "Rifiuta"
+        "reject": "Rifiuta",
+        "conversion": {
+          "title": "Esiste già un artista chiamato {{artistName}}",
+          "message": "Vuoi associare l'utente all'artista esistente {{artistName}} invece di crearne uno nuovo?"
+        }
       },
       "send": {
         "name": "Invia nuova richiesta artista",

@@ -1,0 +1,16 @@
+<div class="convert-to-existing-container">
+  <div class="convert-to-existing-title">
+    {{ 'moderation.artistRequests.evaluate.conversion.title' | translate: { artistName: data.artistName } }}
+  </div>
+  <div class="convert-to-existing-message">
+    {{ 'moderation.artistRequests.evaluate.conversion.message' | translate: { artistName: data.artistName } }}
+  </div>
+  <div class="convert-to-existing-actions">
+    <button mat-raised-button class="convert-to-existing-no-button">
+      {{ 'shared.no' | translate }}
+    </button>
+    <button mat-raised-button class="convert-to-existing-yes-button">
+      {{ 'shared.yes' | translate }}
+    </button>
+  </div>
+</div>
