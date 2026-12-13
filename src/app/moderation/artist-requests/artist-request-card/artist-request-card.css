@@ -27,3 +27,15 @@
 .status-rejected {
   color: var(--mat-sys-error);
 }
+
+.artist-request-accept-button {
+  cursor: pointer;
+  color: #2e7d32;
+  transition: color 150ms ease;
+}
+
+.artist-request-reject-button {
+  cursor: pointer;
+  color: var(--mat-sys-error);
+  transition: color 150ms ease;
+}

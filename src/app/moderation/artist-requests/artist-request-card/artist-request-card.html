@@ -28,5 +28,16 @@
         {{ user$() ? user$()!.displayName : "Unknown" }}
       </span>
     }
+
+    @if (isAdmin() && !isOwner() && artistRequest().status === 'PENDING') {
+      <mat-icon
+        class="artist-request-accept-button"
+        [matTooltip]="'moderation.artistRequests.evaluate.accept' | translate"
+      >check_circle</mat-icon>
+      <mat-icon
+        class="artist-request-reject-button"
+        [matTooltip]="'moderation.artistRequests.evaluate.reject' | translate"
+      >cancel</mat-icon>
+    }
   </div>
 </div>
