@@ -8,6 +8,7 @@ import { MatTooltip } from '@angular/material/tooltip';
 import { AppUserService } from '../../../auth/app-users/app-user-service';
 import { AppUser } from '../../../auth/models/app-user';
 import { RequestStatus } from '../models/request-status';
+import { ArtistRequestsService } from '../artist-requests-service';
 
 @Component({
   selector: 'eufonica-artist-request-card',
@@ -26,10 +27,10 @@ export class ArtistRequestCard {
   private readonly user = signal<AppUser | null>(null);
   protected readonly user$ = this.user.asReadonly();
 
-
   constructor(
     private artistService: ArtistService,
-    private userService: AppUserService
+    private userService: AppUserService,
+    private requestService: ArtistRequestsService,
   ) {
     effect(() => {
       const artistId = this.artistRequest().requestedArtistId;
@@ -45,13 +46,26 @@ export class ArtistRequestCard {
       const userId = this.artistRequest().requestingUserId;
 
       if (this.isAdmin()) {
-        this.userService.find(userId)
-          .subscribe({
-            next: ((result) => {
-              this.user.set(result);
-            })
-          })
+        this.userService.find(userId).subscribe({
+          next: (result) => {
+            this.user.set(result);
+          },
+        });
       }
     });
+  }
+
+  onAcceptClick(e: MouseEvent): void {
+    e.stopPropagation();
+    const requestId = this.artistRequest().id;
+
+    this.requestService.evaluate(requestId, true).subscribe();
+  }
+
+  onRejectClick(e: MouseEvent): void {
+    e.stopPropagation();
+    const requestId = this.artistRequest().id;
+
+    this.requestService.evaluate(requestId, false).subscribe();
   }
 }
