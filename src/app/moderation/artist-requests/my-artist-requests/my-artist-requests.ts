@@ -3,11 +3,11 @@ import { BackButton } from '../../../shared/components/back-button/back-button';
 import { ArtistRequestShort } from '../models/artist-request-short';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AddCard } from '../../../shared/components/add-card/add-card';
-import { PlaylistCard } from '../../../catalog/playlists/playlist-card/playlist-card';
 import { ArtistRequestCard } from '../artist-request-card/artist-request-card';
 import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { ArtistRequestsService } from '../artist-requests-service';
 
 @Component({
   selector: 'eufonica-my-artist-requests',
@@ -15,7 +15,6 @@ import { MatProgressSpinner } from '@angular/material/progress-spinner';
     BackButton,
     TranslatePipe,
     AddCard,
-    PlaylistCard,
     ArtistRequestCard,
     MatButton,
     MatIcon,
@@ -32,7 +31,35 @@ export class MyArtistRequests {
   protected readonly isLoading$ = this.isLoading.asReadonly();
 
   private readonly totalPages = signal<number>(1);
-  protected readonly hasMorePages = computed(() => this.currentPage < this.totalPages());
+  protected readonly hasMorePages = computed(() => this.currentPage() < this.totalPages());
 
-  currentPage = 1;
+  private readonly currentPage = signal<number>(1);
+
+  constructor(private requestService: ArtistRequestsService) {}
+
+  private fetchPage(pageNumber: number, append: boolean): void {
+    this.isLoading.set(true);
+    this.requestService.searchOwn({}, pageNumber, undefined).subscribe({
+      next: (result) => {
+        this.currentPage.set(result.currentPage);
+        this.totalPages.set(result.totalPages);
+        this.isLoading.set(false);
+        this.ownedRequests.update((prev) =>
+          append ? [...prev, ...result.content] : result.content,
+        );
+      },
+      error: () => {
+        this.isLoading.set(false);
+      },
+    });
+  }
+
+  ngOnInit() {
+    this.fetchPage(1, false);
+  }
+
+  loadMore(): void {
+    if (!this.hasMorePages()) return;
+    this.fetchPage(this.currentPage() + 1, true);
+  }
 }

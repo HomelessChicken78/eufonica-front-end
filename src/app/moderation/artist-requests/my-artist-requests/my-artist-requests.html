@@ -18,6 +18,7 @@
   <button
     mat-stroked-button
     class="load-more-button"
+    (click)="loadMore()"
     [disabled]="isLoading$()"
   >
     @if (isLoading$()) {
