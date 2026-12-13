@@ -2,7 +2,6 @@ import { Component, computed, signal } from '@angular/core';
 import { ArtistRequestShort } from '../models/artist-request-short';
 import { ArtistRequestsService } from '../artist-requests-service';
 import { RequestStatus } from '../models/request-status';
-import { AddCard } from '../../../shared/components/add-card/add-card';
 import { ArtistRequestCard } from '../artist-request-card/artist-request-card';
 import { BackButton } from '../../../shared/components/back-button/back-button';
 import { MatButton } from '@angular/material/button';
