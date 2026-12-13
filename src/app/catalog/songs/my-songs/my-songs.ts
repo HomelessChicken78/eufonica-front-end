@@ -51,9 +51,9 @@ export class MySongs {
   protected readonly isLoading$ = this.isLoading.asReadonly();
 
   private readonly totalPages = signal<number>(1);
-  protected readonly hasMorePages = computed(() => this.currentPage < this.totalPages());
+  protected readonly hasMorePages = computed(() => this.currentPage() < this.totalPages());
 
-  currentPage = 1;
+  private readonly currentPage = signal<number>(1);
 
   private readonly searchInput$ = new Subject<string>();
   readonly searchTermChanged = this.searchInput$.pipe(
@@ -94,7 +94,7 @@ export class MySongs {
       )
       .pipe(
         switchMap((result) => {
-          this.currentPage = result.currentPage;
+          this.currentPage.set(result.currentPage);
           this.totalPages.set(result.totalPages);
           this.isLoading.set(false);
           this.ownedSongs.update((prev) =>
@@ -121,7 +121,7 @@ export class MySongs {
 
   loadMore(): void {
     if (!this.hasMorePages()) return;
-    this.fetchPage(this.currentPage + 1, true, this.searchValue);
+    this.fetchPage(this.currentPage() + 1, true, this.searchValue);
   }
 
   onPublishClick() {

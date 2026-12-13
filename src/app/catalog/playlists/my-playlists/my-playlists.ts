@@ -45,10 +45,10 @@ export class MyPlaylists {
 
   private readonly totalPages = signal<number>(1);
   protected readonly hasMorePages = computed(
-    () => this.currentPage < this.totalPages(),
+    () => this.currentPage() < this.totalPages(),
   );
 
-  currentPage = 1;
+  private readonly currentPage = signal<number>(1);
 
   constructor(
     private playlistService: PlaylistService,
@@ -62,7 +62,7 @@ export class MyPlaylists {
     this.isLoading.set(true);
     this.playlistService.search({ creator: 'me' }, undefined, undefined, pageNumber).subscribe({
       next: (result) => {
-        this.currentPage = result.currentPage;
+        this.currentPage.set(result.currentPage);
         this.totalPages.set(result.totalPages);
         this.isLoading.set(false);
         this.ownedPlaylists.update((prev) =>
@@ -81,7 +81,7 @@ export class MyPlaylists {
 
   loadMore(): void {
     if (!this.hasMorePages()) return;
-    this.fetchPage(this.currentPage + 1, true);
+    this.fetchPage(this.currentPage() + 1, true);
   }
 
   onLikeToggled(event: { playlistId: string; delta: number }): void {
