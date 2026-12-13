@@ -6,7 +6,7 @@ import { UuidService } from '../../../shared/utils/uuid-service';
 import { SongService } from '../song-service';
 import { LikeService } from '../../likes/like-service';
 import { ArtistService } from '../../artists/artist-service';
-import { ArtistFull } from '../../artists/models/artist-full';
+import { Artist } from '../../artists/models/artist';
 import { MatIcon } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatTooltip } from '@angular/material/tooltip';
@@ -36,7 +36,7 @@ export class SongView {
   private readonly song = signal<Song | null>(null);
   protected readonly song$ = this.song.asReadonly();
 
-  private readonly artist = signal<ArtistFull | null>(null);
+  private readonly artist = signal<Artist | null>(null);
   protected readonly artist$ = this.artist.asReadonly();
 
   private readonly isLoading = signal(false);

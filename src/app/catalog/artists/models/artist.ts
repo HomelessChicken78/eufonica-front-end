@@ -1,4 +1,4 @@
-export interface ArtistFull {
+export interface Artist {
   id: string;
   name: string;
   registrationTimestamp: string;
