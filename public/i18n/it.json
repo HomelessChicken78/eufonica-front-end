@@ -170,6 +170,7 @@
     "artistRequests": {
       "singular": "Richiesta artista",
       "plural": "Richieste artisti",
+      "empty": "Non hai alcuna richiesta di diventare artista",
       "search": {
         "errorNotAdmin": "Non hai il permesso di cercare le richieste artisti."
       },
@@ -182,6 +183,7 @@
         "errorSelfEvaluation": "Non puoi valutare le tue stesse richieste artista."
       },
       "send": {
+        "name": "Invia nuova richiesta artista",
         "errorAlreadyAnArtist": "Sei già un artista.",
         "errorAlreadyPending": "Hai già una richiesta artista in attesa.",
         "errorArtistNotFound": "Artista non trovato.",

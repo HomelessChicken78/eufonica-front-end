@@ -169,6 +169,7 @@
     "artistRequests": {
       "singular": "Artist request",
       "plural": "Artist requests",
+      "empty": "You don't have any request to become an artist.",
       "search": {
         "errorNotAdmin": "You are not allowed to search artist requests."
       },
@@ -181,6 +182,7 @@
         "errorSelfEvaluation": "You cannot evaluate your own artist requests."
       },
       "send": {
+        "name": "Send a new artist request",
         "errorAlreadyAnArtist": "You are already an artist.",
         "errorAlreadyPending": "You already have a pending artist request.",
         "errorArtistNotFound": "Artist not found.",

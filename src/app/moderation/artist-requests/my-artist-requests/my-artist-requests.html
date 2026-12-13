@@ -1,1 +1,32 @@
 <eufonica-back-button></eufonica-back-button>
+
+<div class="card-list-own">
+  @if (!isLoading$() && ownedRequests$().length === 0) {
+    <p class="empty-state">{{ 'moderation.artistRequests.empty' | translate }}</p>
+  }
+
+  @for (artistRequest of ownedRequests$(); track artistRequest.id) {
+    <eufonica-artist-request-card></eufonica-artist-request-card>
+  }
+
+  <eufonica-add-card
+    [text]="'moderation.artistRequests.send.name' | translate"
+  ></eufonica-add-card>
+</div>
+
+@if (hasMorePages()) {
+  <button
+    mat-stroked-button
+    class="load-more-button"
+    [disabled]="isLoading$()"
+  >
+    @if (isLoading$()) {
+      <mat-progress-spinner mode="indeterminate" diameter="18"></mat-progress-spinner>
+    } @else {
+      <ng-container>
+        <mat-icon>expand_more</mat-icon>
+        {{ 'shared.loadMore' | translate }}
+      </ng-container>
+    }
+  </button>
+}
