@@ -1,4 +1,4 @@
-import { Component, effect, input, signal } from '@angular/core';
+import { Component, effect, input, output, signal } from '@angular/core';
 import { ArtistRequestShort } from '../models/artist-request-short';
 import { ArtistService } from '../../../catalog/artists/artist-service';
 import { Artist } from '../../../catalog/artists/models/artist';
@@ -7,6 +7,7 @@ import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';
 import { AppUserService } from '../../../auth/app-users/app-user-service';
 import { AppUser } from '../../../auth/models/app-user';
+import { RequestStatus } from '../models/request-status';
 
 @Component({
   selector: 'eufonica-artist-request-card',
@@ -44,7 +45,7 @@ export class ArtistRequestCard {
       const userId = this.artistRequest().requestingUserId;
 
       if (this.isAdmin()) {
-        userService.find(userId)
+        this.userService.find(userId)
           .subscribe({
             next: ((result) => {
               this.user.set(result);
