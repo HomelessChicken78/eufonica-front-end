@@ -1,0 +1,31 @@
+.convert-to-existing-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  max-width: 420px;
+}
+
+.convert-to-existing-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+.convert-to-existing-message {
+  font-size: 15px;
+  color: #555;
+  line-height: 1.4;
+}
+
+.convert-to-existing-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.convert-to-existing-yes-button {
+  background-color: #3f51b5;
+  color: white;
+}
