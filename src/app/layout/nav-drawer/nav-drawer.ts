@@ -29,6 +29,7 @@ export class NavDrawer {
     this.dialog.open(BecomeArtistModal, {
       width: '800px',
       maxWidth: '90vw',
+      autoFocus: false,
     });
   }
 }
