@@ -9,6 +9,9 @@ import { AppUserService } from '../../../auth/app-users/app-user-service';
 import { AppUser } from '../../../auth/models/app-user';
 import { RequestStatus } from '../models/request-status';
 import { ArtistRequestsService } from '../artist-requests-service';
+import { MatDialog } from '@angular/material/dialog';
+import { ConvertToExistingRequestModal } from '../convert-to-existing-request-modal/convert-to-existing-request-modal';
+import { ArtistRequest } from '../models/artist-request';
 
 @Component({
   selector: 'eufonica-artist-request-card',
@@ -33,6 +36,7 @@ export class ArtistRequestCard {
     private artistService: ArtistService,
     private userService: AppUserService,
     private requestService: ArtistRequestsService,
+    private dialog: MatDialog,
   ) {
     effect(() => {
       const artistId = this.artistRequest().requestedArtistId;
@@ -62,7 +66,38 @@ export class ArtistRequestCard {
     const requestId = this.artistRequest().id;
 
     this.requestService.evaluate(requestId, true).subscribe({
-      next: () => this.evaluated.emit({ requestId, status: 'ACCEPTED' }),
+      next: (result) => {
+        if (result.convertedToExistingArtist) {
+          this.handleConvertedToExistingArtist(result.createdRequest);
+        } else {
+          this.evaluated.emit({ requestId, status: 'ACCEPTED' });
+        }
+      },
+    });
+  }
+
+  private handleConvertedToExistingArtist(convertedRequest: ArtistRequest): void {
+    const artistId = convertedRequest.requestedArtistId;
+    if (!artistId) return;
+
+    this.artistService.getArtistById(artistId).subscribe({
+      next: (existingArtist) => {
+        const dialogRef = this.dialog.open(ConvertToExistingRequestModal, {
+          data: { artistName: existingArtist.name },
+        });
+
+        dialogRef.afterClosed().subscribe((confirmed: boolean | undefined) => {
+          if (confirmed === undefined) return;
+
+          this.requestService.evaluate(convertedRequest.id, confirmed).subscribe({
+            next: () =>
+              this.evaluated.emit({
+                requestId: convertedRequest.id,
+                status: confirmed ? 'ACCEPTED' : 'REJECTED',
+              }),
+          });
+        });
+      },
     });
   }
 
