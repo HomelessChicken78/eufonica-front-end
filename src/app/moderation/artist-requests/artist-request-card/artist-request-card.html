@@ -30,16 +30,20 @@
     }
 
     @if (isAdmin() && !isOwner() && artistRequest().status === 'PENDING') {
-      <mat-icon
-        class="artist-request-accept-button"
-        [matTooltip]="'moderation.artistRequests.evaluate.accept' | translate"
-        (click)="onAcceptClick($event)"
-      >check_circle</mat-icon>
-      <mat-icon
-        class="artist-request-reject-button"
-        [matTooltip]="'moderation.artistRequests.evaluate.reject' | translate"
-        (click)="onRejectClick($event)"
-      >cancel</mat-icon>
+      @if (isEvaluating$()) {
+        <mat-progress-spinner class="artist-request-evaluating-spinner" mode="indeterminate" diameter="20"></mat-progress-spinner>
+      } @else {
+        <mat-icon
+          class="artist-request-accept-button"
+          [matTooltip]="'moderation.artistRequests.evaluate.accept' | translate"
+          (click)="onAcceptClick($event)"
+        >check_circle</mat-icon>
+        <mat-icon
+          class="artist-request-reject-button"
+          [matTooltip]="'moderation.artistRequests.evaluate.reject' | translate"
+          (click)="onRejectClick($event)"
+        >cancel</mat-icon>
+      }
     }
   </div>
 </div>

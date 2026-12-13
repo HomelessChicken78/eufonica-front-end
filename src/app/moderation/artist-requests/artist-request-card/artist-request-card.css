@@ -39,3 +39,7 @@
   color: var(--mat-sys-error);
   transition: color 150ms ease;
 }
+
+.artist-request-evaluating-spinner {
+  margin: 0 2px;
+}

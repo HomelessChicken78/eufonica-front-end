@@ -12,10 +12,11 @@ import { ArtistRequestsService } from '../artist-requests-service';
 import { MatDialog } from '@angular/material/dialog';
 import { ConvertToExistingRequestModal } from '../convert-to-existing-request-modal/convert-to-existing-request-modal';
 import { ArtistRequest } from '../models/artist-request';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 
 @Component({
   selector: 'eufonica-artist-request-card',
-  imports: [TranslatePipe, MatIcon, MatTooltip],
+  imports: [TranslatePipe, MatIcon, MatTooltip, MatProgressSpinner],
   templateUrl: './artist-request-card.html',
   styleUrl: './artist-request-card.css',
 })
@@ -31,6 +32,9 @@ export class ArtistRequestCard {
 
   private readonly user = signal<AppUser | null>(null);
   protected readonly user$ = this.user.asReadonly();
+
+  private readonly isEvaluating = signal(false);
+  protected readonly isEvaluating$ = this.isEvaluating.asReadonly();
 
   constructor(
     private artistService: ArtistService,
@@ -63,25 +67,33 @@ export class ArtistRequestCard {
 
   onAcceptClick(e: MouseEvent): void {
     e.stopPropagation();
+    if (this.isEvaluating()) return;
     const requestId = this.artistRequest().id;
 
+    this.isEvaluating.set(true);
     this.requestService.evaluate(requestId, true).subscribe({
       next: (result) => {
         if (result.convertedToExistingArtist) {
           this.handleConvertedToExistingArtist(result.createdRequest);
         } else {
+          this.isEvaluating.set(false);
           this.evaluated.emit({ requestId, status: 'ACCEPTED' });
         }
       },
+      error: () => this.isEvaluating.set(false),
     });
   }
 
   private handleConvertedToExistingArtist(convertedRequest: ArtistRequest): void {
     const artistId = convertedRequest.requestedArtistId;
-    if (!artistId) return;
+    if (!artistId) {
+      this.isEvaluating.set(false);
+      return;
+    }
 
     this.artistService.getArtistById(artistId).subscribe({
       next: (existingArtist) => {
+        this.isEvaluating.set(false);
         const dialogRef = this.dialog.open(ConvertToExistingRequestModal, {
           data: { artistName: existingArtist.name },
           disableClose: true,
@@ -90,24 +102,35 @@ export class ArtistRequestCard {
         dialogRef.afterClosed().subscribe((confirmed: boolean | undefined) => {
           if (confirmed === undefined) return;
 
+          this.isEvaluating.set(true);
           this.requestService.evaluate(convertedRequest.id, confirmed).subscribe({
-            next: () =>
+            next: () => {
+              this.isEvaluating.set(false);
               this.evaluated.emit({
                 requestId: convertedRequest.id,
                 status: confirmed ? 'ACCEPTED' : 'REJECTED',
-              }),
+              });
+            },
+            error: () => this.isEvaluating.set(false),
           });
         });
       },
+      error: () => this.isEvaluating.set(false),
     });
   }
 
   onRejectClick(e: MouseEvent): void {
     e.stopPropagation();
+    if (this.isEvaluating()) return;
     const requestId = this.artistRequest().id;
 
+    this.isEvaluating.set(true);
     this.requestService.evaluate(requestId, false).subscribe({
-      next: () => this.evaluated.emit({ requestId, status: 'REJECTED' }),
+      next: () => {
+        this.isEvaluating.set(false);
+        this.evaluated.emit({ requestId, status: 'REJECTED' });
+      },
+      error: () => this.isEvaluating.set(false),
     });
   }
 }
