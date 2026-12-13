@@ -1,1 +1,46 @@
-<p>new-artist-form works!</p>
+<eufonica-back-button></eufonica-back-button>
+
+<div class="send-request">
+  <mat-card class="send-request-card">
+    <h1>{{ 'moderation.artistRequests.send.new' | translate }}</h1>
+
+    <form [formGroup]="sendRequestForm">
+      <mat-form-field appearance="outline" class="send-request-field">
+        <mat-label>{{ 'moderation.artistRequests.send.nameLabel' | translate }}</mat-label>
+        <input matInput formControlName="titleControl" maxlength="20" />
+        @if (sendRequestForm.controls.titleControl.hasError('required')) {
+          <mat-error>{{ 'shared.errorMessages.required' | translate }}</mat-error>
+        } @else if (sendRequestForm.controls.titleControl.hasError('minlength')) {
+          <mat-error>{{ 'shared.errorMessages.minLength' | translate: { min: 3 } }}</mat-error>
+        } @else if (sendRequestForm.controls.titleControl.hasError('maxlength')) {
+          <mat-error>{{ 'shared.errorMessages.maxLength' | translate: { max: 20 } }}</mat-error>
+        } @else if (sendRequestForm.controls.titleControl.hasError('pattern')) {
+          <mat-error>{{ 'catalog.playlists.edit.nameInvalidCharacters' | translate }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="send-request-field">
+        <mat-label>{{ 'moderation.artistRequests.send.foundationDateLabel' | translate }}</mat-label>
+        <input matInput type="date" formControlName="foundationDateControl" />
+        @if (sendRequestForm.controls.foundationDateControl.hasError('required')) {
+          <mat-error>{{ 'shared.errorMessages.required' | translate }}</mat-error>
+        } @else if (sendRequestForm.controls.foundationDateControl.hasError('futureDate')) {
+          <mat-error>{{ 'shared.errorMessages.futureDate' | translate }}</mat-error>
+        }
+      </mat-form-field>
+    </form>
+
+    <button
+      mat-raised-button
+      class="send-request-submit"
+      (click)="onSubmit()"
+      [disabled]="!canSubmit()"
+    >
+      @if (isSubmitting$()) {
+        <mat-progress-spinner mode="indeterminate" diameter="18"></mat-progress-spinner>
+      } @else {
+        {{ 'moderation.artistRequests.send.name' | translate }}
+      }
+    </button>
+  </mat-card>
+</div>
