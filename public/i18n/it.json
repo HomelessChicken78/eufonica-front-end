@@ -193,7 +193,9 @@
         "errorNotAdmin": "Non hai il permesso per valutare richieste.",
         "errorUnexpected": "Errore inaspettato durante la valutazione della richiesta.",
         "errorAlreadyEvaluated": "La richiesta artista è già stata valutata.",
-        "errorSelfEvaluation": "Non puoi valutare le tue stesse richieste artista."
+        "errorSelfEvaluation": "Non puoi valutare le tue stesse richieste artista.",
+        "accept": "Accetta",
+        "reject": "Rifiuta"
       },
       "send": {
         "name": "Invia nuova richiesta artista",

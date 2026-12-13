@@ -192,7 +192,9 @@
         "errorNotAdmin": "You are not allowed to evaluate artist requests.",
         "errorUnexpected": "Unexpected error while evaluating the artist request.",
         "errorAlreadyEvaluated": "The artist request has already been evaluated.",
-        "errorSelfEvaluation": "You cannot evaluate your own artist requests."
+        "errorSelfEvaluation": "You cannot evaluate your own artist requests.",
+        "accept": "Accept",
+        "reject": "Reject"
       },
       "send": {
         "name": "Send a new artist request",
