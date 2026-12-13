@@ -60,7 +60,8 @@
       "singular": "Artista",
       "plural": "Artisti",
       "search": {
-        "nothingFound": "Nessun artista trovato."
+        "nothingFound": "Nessun artista trovato.",
+        "errorNotFound": "L'artista non è stato trovato."
       }
     },
     "playlists": {

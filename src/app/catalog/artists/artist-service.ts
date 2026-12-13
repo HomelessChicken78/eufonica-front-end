@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { HttpClient, HttpContext } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpErrorResponse } from '@angular/common/http';
 import { catchError, Observable, tap, throwError } from 'rxjs';
 import { PageResponse } from '../../core/models/page-response';
 import { toHttpParams } from '../../shared/utils/http-params.util';
@@ -48,6 +48,16 @@ export class ArtistService {
   }
 
   getArtistById(artistId: string): Observable<Artist> {
-    return this.http.get<Artist>(`/artists/${artistId}`);
+    return this.http.get<Artist>(`/artists/${artistId}`)
+      .pipe(
+        catchError((err: HttpErrorResponse) => {
+          if (err.status === 404) {
+            this.toast.error(this.translate.instant('catalog.artists.search.errorNotFound'));
+          } else if (err.status >= 400 && err.status < 500) {
+            this.toast.error(this.translate.instant('shared.errorMessages.unexpectedFetch'));
+          }
+          return throwError(() => err);
+        })
+      )
   }
 }

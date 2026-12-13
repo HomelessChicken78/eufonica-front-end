@@ -60,7 +60,8 @@
       "singular": "Artist",
       "plural": "Artists",
       "search": {
-        "nothingFound": "No artists found."
+        "nothingFound": "No artists found.",
+        "errorNotFound": "The artist could not be found."
       }
     },
     "playlists": {
