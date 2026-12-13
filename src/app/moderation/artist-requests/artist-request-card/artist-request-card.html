@@ -33,12 +33,12 @@
       <mat-icon
         class="artist-request-accept-button"
         [matTooltip]="'moderation.artistRequests.evaluate.accept' | translate"
-        (click)="onRejectClick($event)"
+        (click)="onAcceptClick($event)"
       >check_circle</mat-icon>
       <mat-icon
         class="artist-request-reject-button"
         [matTooltip]="'moderation.artistRequests.evaluate.reject' | translate"
-        (click)="onAcceptClick($event)"
+        (click)="onRejectClick($event)"
       >cancel</mat-icon>
     }
   </div>
