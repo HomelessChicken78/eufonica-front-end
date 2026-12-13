@@ -34,14 +34,16 @@ export class ArtistRequestsService {
 
   search(
     filters: CommonArtistRequestFilters,
-    requestingUserId: string,
+    requestingUserId?: string | null,
     pageNumber = 1,
     pageSize = 50,
   ): Observable<PageResponse<ArtistRequestShort>> {
     const params = toHttpParams(filters)
-      .set('requestingUserId', requestingUserId)
       .set('pageSize', pageSize)
       .set('pageNumber', pageNumber);
+    if (requestingUserId)
+      params.set('requestingUserId', requestingUserId);
+
     return this.http
       .get<PageResponse<ArtistRequestShort>>('/artists/requests', {
         params,
