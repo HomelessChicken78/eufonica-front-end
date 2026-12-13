@@ -8,6 +8,8 @@ import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { ArtistRequestsService } from '../artist-requests-service';
+import { BecomeArtistModal } from '../become-artist-modal/become-artist-modal';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
   selector: 'eufonica-my-artist-requests',
@@ -38,7 +40,10 @@ export class MyArtistRequests {
 
   private readonly currentPage = signal<number>(1);
 
-  constructor(private requestService: ArtistRequestsService) {}
+  constructor(
+    private requestService: ArtistRequestsService,
+    private dialog: MatDialog,
+  ) {}
 
   ngOnInit() {
     this.fetchPage(1, false);
@@ -72,5 +77,13 @@ export class MyArtistRequests {
   loadMore(): void {
     if (!this.hasMorePages()) return;
     this.fetchPage(this.currentPage() + 1, true);
+  }
+
+  onAddClicked(): void {
+    this.dialog.open(BecomeArtistModal, {
+      width: '800px',
+      maxWidth: '90vw',
+      autoFocus: false,
+    });
   }
 }

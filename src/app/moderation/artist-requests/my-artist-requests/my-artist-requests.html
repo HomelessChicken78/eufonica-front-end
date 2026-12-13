@@ -14,6 +14,7 @@
   @if (!hasAcceptedRequest() && !hasPendingRequest()) {
     <eufonica-add-card
       [text]="'moderation.artistRequests.send.name' | translate"
+      (cardClicked)="onAddClicked()"
     ></eufonica-add-card>
   }
 </div>
