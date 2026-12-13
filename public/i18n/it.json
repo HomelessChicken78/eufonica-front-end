@@ -172,6 +172,11 @@
       "singular": "Richiesta artista",
       "plural": "Richieste artisti",
       "empty": "Non hai alcuna richiesta di diventare artista",
+      "status": {
+        "pending": "In attesa...",
+        "accepted": "Accettata",
+        "rejected": "Rifiutata"
+      },
       "search": {
         "errorNotAdmin": "Non hai il permesso di cercare le richieste artisti."
       },

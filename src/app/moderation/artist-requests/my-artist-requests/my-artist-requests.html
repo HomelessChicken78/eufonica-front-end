@@ -6,7 +6,9 @@
   }
 
   @for (artistRequest of ownedRequests$(); track artistRequest.id) {
-    <eufonica-artist-request-card></eufonica-artist-request-card>
+    <eufonica-artist-request-card
+      [artistRequest]="artistRequest"
+    ></eufonica-artist-request-card>
   }
 
   <eufonica-add-card

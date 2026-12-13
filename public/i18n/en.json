@@ -171,6 +171,11 @@
       "singular": "Artist request",
       "plural": "Artist requests",
       "empty": "You don't have any request to become an artist.",
+      "status": {
+        "pending": "Pending...",
+        "accepted": "Accepted",
+        "rejected": "Rejected"
+      },
       "search": {
         "errorNotAdmin": "You are not allowed to search artist requests."
       },
