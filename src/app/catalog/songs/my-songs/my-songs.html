@@ -20,7 +20,7 @@
 
 <div class="card-list-own">
   @if (!isLoading$() && ownedSongs$().length === 0) {
-    <p class="my-songs-empty">{{ 'catalog.songs.search.nothingFound' | translate }}</p>
+    <p class="empty-state">{{ 'catalog.songs.search.nothingFound' | translate }}</p>
   } @else {
     @for (song of ownedSongs$(); track song.id) {
       <eufonica-song-card
