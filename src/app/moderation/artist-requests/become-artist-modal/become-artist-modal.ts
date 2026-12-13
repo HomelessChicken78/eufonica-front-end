@@ -12,6 +12,5 @@ import { MatButton } from '@angular/material/button';
   styleUrl: './become-artist-modal.css',
 })
 export class BecomeArtistModal {
-  //  private readonly dialogRef = inject(MatDialogRef<BecomeArtistModal>);
-  protected readonly MatTooltip = MatTooltip;
+  private readonly dialogRef = inject(MatDialogRef<BecomeArtistModal>);
 }
