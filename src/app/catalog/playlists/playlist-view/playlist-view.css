@@ -119,18 +119,6 @@
   transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
 }
 
-.load-more-button {
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  width: fit-content;
-  margin: 1.5rem auto 0;
-  border-radius: 20px;
-  --mdc-outlined-button-outline-color: #B2E5DC;
-  --mdc-outlined-button-label-text-color: var(--mat-sys-secondary);
-}
-
 .load-more-button .mdc-button__label {
   display: inline-flex;
   align-items: center;
