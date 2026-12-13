@@ -13,6 +13,13 @@
         "reservedDisplayName": "Il nome visualizzato non può essere {{displayName}}.",
         "displayNameAlreadyInUse": "Nome visualizzato già in utilizzo da un altro utente.",
         "alreadySignedUp": "Sei già registrato/a."
+      },
+      "users": {
+        "singular": "Utente",
+        "plural": "Utenti",
+        "search": {
+          "errorNotAdmin": "Non sei autorizzato a cercare utenti."
+        }
       }
     }
   },

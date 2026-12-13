@@ -8,6 +8,7 @@ import { catchError, Observable, tap, throwError } from 'rxjs';
 import { SKIP_ERROR_INTERCEPTOR } from '../../shared/http/http-context-tokens';
 import { NgxMatToastService } from 'ngx-mat-toast';
 import { TranslateService } from '@ngx-translate/core';
+import { AppUser } from '../models/app-user';
 
 @Injectable({
   providedIn: 'root',
@@ -43,5 +44,16 @@ export class AppUserService {
           return throwError(() => err);
         }),
       );
+  }
+
+  find(userId: string): Observable<AppUser> {
+    return this.http.get<AppUser>(`/users/${userId}`).pipe(
+      catchError((err: HttpErrorResponse) => {
+        if (err.status === 403)
+          this.toast.error(this.translate.instant('auth.users.search.errorNotAdmin'));
+        else this.toast.error(this.translate.instant('shared.errorMessages.unexpectedFetch'));
+        return throwError(() => err);
+      }),
+    );
   }
 }
