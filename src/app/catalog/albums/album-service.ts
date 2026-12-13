@@ -1,5 +1,5 @@
 import { Injectable, signal } from '@angular/core';
-import { HttpClient, HttpContext } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpErrorResponse } from '@angular/common/http';
 import { catchError, Observable, tap, throwError } from 'rxjs';
 import { PageResponse } from '../../core/models/page-response';
 import { toHttpParams } from '../../shared/utils/http-params.util';
@@ -8,6 +8,8 @@ import { AlbumSearchFilters } from './models/album-search-filters';
 import { SKIP_ERROR_INTERCEPTOR } from '../../shared/http/http-context-tokens';
 import { TranslateService } from '@ngx-translate/core';
 import { NgxMatToastService } from 'ngx-mat-toast';
+import { AlbumCreationRequest } from './models/album-creation-request';
+import { GeneralErrorResponse } from '../../core/models/general-error-response';
 
 @Injectable({
   providedIn: 'root',
@@ -43,6 +45,39 @@ export class AlbumService {
           );
           return throwError(() => err);
         }),
+      );
+  }
+
+  create(request: AlbumCreationRequest): Observable<AlbumShort> {
+    return this.http.post<AlbumShort>(`/albums`, request)
+      .pipe(
+        catchError(
+          ((err: HttpErrorResponse) => {
+            const body: GeneralErrorResponse = err.error;
+            let handled = false;
+
+            if (err.status === 403 && body.reason === 'NOT_AN_ARTIST') {
+              this.toast.error(this.translate.instant('catalog.albums.publish.errorNotArtist'));
+            } else if (err.status === 403 && body.reason === 'NOT_AN_USER') {
+              this.toast.error(this.translate.instant('catalog.albums.publish.errorNotUser'));
+            } else if (err.status === 404) {
+              this.toast.error(this.translate.instant('catalog.albums.publish.errorArtistOrSongNotFound'));
+            } else if (err.status === 409 && body.reason === 'ALBUM_RELEASE_DATE_AFTER_PUBLICATION_DATE') {
+              this.toast.error(this.translate.instant('catalog.albums.publish.errorReleaseDateAfterPublicationDate'));
+            } else if (err.status === 409 && body.reason === 'ARTIST_FOUNDED_AFTER_ALBUM_RELEASE') {
+              this.toast.error(this.translate.instant('catalog.albums.publish.errorArtistFoundedAfterRelease'));
+            } else if (err.status === 409 && body.reason === 'ARTIST_REGISTERED_AFTER_ALBUM_PUBLICATION') {
+              this.toast.error(this.translate.instant('catalog.albums.publish.errorArtistRegisteredAfterPublication'));
+            } else if (err.status === 409 && body.reason === 'ARTIST_FOUNDED_AFTER_ALBUM_PUBLICATION') {
+              this.toast.error(this.translate.instant('catalog.albums.publish.errorArtistFoundedAfterPublication'));
+            } else if (err.status === 409 && body.reason === 'ALBUM_MISSING_COMMON_CREDITED_ARTIST') {
+              this.toast.error(this.translate.instant('catalog.albums.publish.errorMissingCommonCreditedArtist'));
+            } else if (!handled && err.status < 500)
+              this.toast.error(this.translate.instant('catalog.albums.publish.errorUnexpected'));
+
+            return throwError(() => err);
+          })
+        )
       );
   }
 }

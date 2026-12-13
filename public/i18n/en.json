@@ -61,7 +61,18 @@
       }
     },
     "albums": {
-      "plural": "Albums"
+      "plural": "Albums",
+      "publish": {
+        "errorNotArtist": "Only artists can publish albums.",
+        "errorNotUser": "You must be a registered user to publish an album.",
+        "errorArtistOrSongNotFound": "An artist or a song does not exist.",
+        "errorReleaseDateAfterPublicationDate": "The album's original release date cannot be after its publication date.",
+        "errorArtistFoundedAfterRelease": "One of the artists was founded after the album's original release date.",
+        "errorArtistRegisteredAfterPublication": "One of the artists registered after the album's publication date.",
+        "errorArtistFoundedAfterPublication": "One of the artists was founded after the album's publication date.",
+        "errorMissingCommonCreditedArtist": "There must be at least one artist credited on every song of the album.",
+        "errorUnexpected": "Unexpected error while creating the album."
+      }
     },
     "artists": {
       "singular": "Artist",
