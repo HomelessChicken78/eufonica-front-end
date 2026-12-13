@@ -14,6 +14,7 @@ import { EvaluateArtistRequest } from './models/evaluate-artist-request';
 import { GeneralErrorResponse } from '../../core/models/general-error-response';
 import { SendNewArtistRequest } from './models/send-new-artist-request';
 import { SendExistingArtistRequest } from './models/send-existing-artist-request';
+import { RequestStatus } from './models/request-status';
 
 @Injectable({
   providedIn: 'root',
@@ -90,6 +91,21 @@ export class ArtistRequestsService {
           return throwError(() => err);
         }),
       );
+  }
+
+  hasStatus(status: RequestStatus): Observable<boolean> {
+    return this.http.get<boolean>(`/artists/requests/me/status/${status}`).pipe(
+      catchError((err: HttpErrorResponse) => {
+        if (err.status >= 400 && err.status < 500) {
+          this.toast.error(
+            this.translate.instant('shared.errorMessages.unexpected', {
+              resource: this.translate.instant('catalog.artistRequests.singular').toLowerCase(),
+            }),
+          );
+        }
+        return throwError(() => err);
+      })
+    );
   }
 
   find(requestId: string): Observable<ArtistRequest> {
