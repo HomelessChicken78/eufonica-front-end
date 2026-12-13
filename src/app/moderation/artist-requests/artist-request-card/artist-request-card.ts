@@ -84,6 +84,7 @@ export class ArtistRequestCard {
       next: (existingArtist) => {
         const dialogRef = this.dialog.open(ConvertToExistingRequestModal, {
           data: { artistName: existingArtist.name },
+          disableClose: true,
         });
 
         dialogRef.afterClosed().subscribe((confirmed: boolean | undefined) => {
