@@ -198,6 +198,7 @@
       },
       "send": {
         "name": "Send a new artist request",
+        "selectType": "Which type of artist would you like to become?",
         "errorAlreadyAnArtist": "You are already an artist.",
         "errorAlreadyPending": "You already have a pending artist request.",
         "errorArtistNotFound": "Artist not found.",

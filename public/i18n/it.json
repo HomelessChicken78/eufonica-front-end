@@ -199,6 +199,7 @@
       },
       "send": {
         "name": "Invia nuova richiesta artista",
+        "selectType": "Quale tipo di artista vuoi diventare?",
         "errorAlreadyAnArtist": "Sei già un artista.",
         "errorAlreadyPending": "Hai già una richiesta artista in attesa.",
         "errorArtistNotFound": "Artista non trovato.",
