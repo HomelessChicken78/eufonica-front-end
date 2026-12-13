@@ -10,6 +10,8 @@ import { MySongs } from './catalog/songs/my-songs/my-songs';
 import { PublishSong } from './catalog/songs/publish-song/publish-song';
 import { MyArtistRequests } from './moderation/artist-requests/my-artist-requests/my-artist-requests';
 import { ArtistRequestsList } from './moderation/artist-requests/artist-requests-list/artist-requests-list';
+import { NewArtistForm } from './moderation/artist-requests/new-artist-form/new-artist-form';
+import { ExistingArtistForm } from './moderation/artist-requests/existing-artist-form/existing-artist-form';
 
 export const routes: Routes = [
   { path: '', component: CatalogHome },
@@ -23,6 +25,8 @@ export const routes: Routes = [
   { path: 'not-found', component: NotFound },
   { path: 'artists/requests/me', component: MyArtistRequests },
   { path: 'artists/requests', component: ArtistRequestsList },
+  { path: 'artists/requests/send/new', component: NewArtistForm },
+  { path: 'artists/requests/send/existing', component: ExistingArtistForm },
   { path: 'auth/callback', component: CatalogHome },
   { path: '**', component: NotFound },
 ];

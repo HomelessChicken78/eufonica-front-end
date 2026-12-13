@@ -4,13 +4,13 @@
   </button>
   <div class="become-artist-title">{{ 'moderation.artistRequests.send.selectType' | translate }}</div>
   <div class="new-artist-card">
-    <button mat-raised-button class="new-artist-button">
+    <button mat-raised-button class="new-artist-button" (click)="onNewClick()">
       <mat-icon [matTooltip]="'moderation.artistRequests.type.new' | translate">person_add</mat-icon>
     </button>
     <div class="new-artist-title">{{ 'moderation.artistRequests.type.new' | translate }}</div>
   </div>
   <div class="existing-artist-card">
-    <button mat-raised-button class="existing-artist-button">
+    <button mat-raised-button class="existing-artist-button" (click)="onExistingClick()">
       <mat-icon [matTooltip]="'moderation.artistRequests.type.existing' | translate">how_to_reg</mat-icon>
     </button>
     <div class="existing-artist-title">{{ 'moderation.artistRequests.type.existing' | translate }}</div>
