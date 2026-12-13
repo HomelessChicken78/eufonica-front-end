@@ -82,8 +82,9 @@ export class Signup {
         )
         .subscribe({
           next: () => {
-            this.auth.refreshCurrentUser();
-            this.router.navigate(['/']);
+            this.auth.refreshSession().then(() => {
+              this.router.navigate(['/']);
+            });
           },
           error: (err: HttpErrorResponse) => {
             const body = err.error as GeneralErrorResponse | null;

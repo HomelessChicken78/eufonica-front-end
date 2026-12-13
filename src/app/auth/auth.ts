@@ -65,8 +65,13 @@ export class Auth {
     }
   }
 
+  async refreshSession(): Promise<void> {
+    await fetchAuthSession({ forceRefresh: true });
+    await this.checkSession();
+  }
+
   async login() {
-    const session = await fetchAuthSession();
+    const session = await fetchAuthSession({ forceRefresh: true });
     if (session.tokens !== undefined) {
       await this.checkSession();
     } else {
