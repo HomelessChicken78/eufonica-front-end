@@ -1,6 +1,13 @@
-import { Component, signal } from '@angular/core';
+import { Component, effect, signal } from '@angular/core';
 import { BackButton } from '../../../shared/components/back-button/back-button';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators,
+} from '@angular/forms';
 import { MatButton } from '@angular/material/button';
 import { MatCard } from '@angular/material/card';
 import { MatError, MatFormField, MatInput, MatLabel } from '@angular/material/input';
@@ -40,17 +47,32 @@ const NAME_PATTERN = /^\S(?:.*\S)?$/;
   styleUrl: './publish-album.css',
 })
 export class PublishAlbum {
+  private readonly selectedSongs = signal<SongShort[]>([]);
+  protected readonly selectedSongs$ = this.selectedSongs.asReadonly();
+
   publishAlbumForm = new FormGroup({
     nameControl: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.maxLength(100), Validators.minLength(1), Validators.pattern(NAME_PATTERN)],
+      validators: [
+        Validators.required,
+        Validators.maxLength(100),
+        Validators.minLength(1),
+        Validators.pattern(NAME_PATTERN),
+      ],
     }),
     releaseDateControl: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required, notFutureDateValidator()],
     }),
     artistSearchControl: new FormControl('', { nonNullable: true }),
-    songSearchControl: new FormControl('', { nonNullable: true }),
+    songSearchControl: new FormControl('', {
+      nonNullable: true,
+      validators: [
+        (): ValidationErrors | null => {
+          return this.selectedSongs().length === 0 ? { minLength: true } : null;
+        },
+      ],
+    }),
   });
 
   private readonly isSubmitting = signal(false);
@@ -60,6 +82,7 @@ export class PublishAlbum {
     this.publishAlbumForm.controls.nameControl.valid &&
     this.publishAlbumForm.controls.releaseDateControl.valid &&
     this.publishAlbumForm.controls.artistSearchControl.valid &&
+    this.publishAlbumForm.controls.songSearchControl.valid &&
     !this.isSubmitting();
 
   private readonly artistResults = signal<ArtistShort[]>([]);
@@ -75,9 +98,6 @@ export class PublishAlbum {
   private readonly isSearchingSongs = signal(false);
   protected readonly isSearchingSongs$ = this.isSearchingSongs.asReadonly();
 
-  private readonly selectedSongs = signal<SongShort[]>([]);
-  protected readonly selectedSongs$ = this.selectedSongs.asReadonly();
-
   constructor(
     private albumService: AlbumService,
     private artistService: ArtistService,
@@ -85,6 +105,13 @@ export class PublishAlbum {
     protected auth: Auth,
     private router: Router,
   ) {
+    effect(() => {
+      this.selectedSongs$();
+      this.publishAlbumForm.controls.songSearchControl.updateValueAndValidity({
+        emitEvent: false,
+      });
+    });
+
     this.publishAlbumForm.controls.artistSearchControl.valueChanges
       .pipe(
         startWith(''),
@@ -135,9 +162,7 @@ export class PublishAlbum {
   onSubmit(): void {
     if (!this.canSubmit()) return;
 
-    const featArtists = [
-      ...this.selectedFeatArtists().map((a) => a.id),
-    ];
+    const featArtists = [...this.selectedFeatArtists().map((a) => a.id)];
 
     const request: AlbumCreationRequest = {
       name: this.publishAlbumForm.controls.nameControl.value.trim(),
@@ -160,9 +185,7 @@ export class PublishAlbum {
 
   isArtistFeatured(artistId: string): boolean {
     const ownArtistId = this.auth.affiliatedArtist()?.id;
-    return (
-      artistId === ownArtistId || this.selectedFeatArtists().some((a) => a.id === artistId)
-    );
+    return artistId === ownArtistId || this.selectedFeatArtists().some((a) => a.id === artistId);
   }
 
   onToggleArtist(artist: ArtistShort): void {

@@ -79,6 +79,11 @@
           />
         </mat-form-field>
 
+        @if (publishAlbumForm.controls.songSearchControl.hasError('minLength') &&
+        publishAlbumForm.controls.songSearchControl.touched) {
+          <mat-error>{{ 'shared.errorMessages.required' | translate }}</mat-error>
+        }
+
         @if (isSearchingSongs$()) {
           <div class="publish-album-songs-status">
             <mat-progress-spinner mode="indeterminate" diameter="24"></mat-progress-spinner>
