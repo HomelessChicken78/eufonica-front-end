@@ -49,35 +49,47 @@ export class AlbumService {
   }
 
   create(request: AlbumCreationRequest): Observable<AlbumShort> {
-    return this.http.post<AlbumShort>(`/albums`, request)
-      .pipe(
-        catchError(
-          ((err: HttpErrorResponse) => {
-            const body: GeneralErrorResponse = err.error;
-            let handled = false;
+    return this.http.post<AlbumShort>(`/albums`, request).pipe(
+      catchError((err: HttpErrorResponse) => {
+        const body: GeneralErrorResponse = err.error;
+        let handled = false;
 
-            if (err.status === 403 && body.reason === 'NOT_AN_ARTIST') {
-              this.toast.error(this.translate.instant('catalog.albums.publish.errorNotArtist'));
-            } else if (err.status === 403 && body.reason === 'NOT_AN_USER') {
-              this.toast.error(this.translate.instant('catalog.albums.publish.errorNotUser'));
-            } else if (err.status === 404) {
-              this.toast.error(this.translate.instant('catalog.albums.publish.errorArtistOrSongNotFound'));
-            } else if (err.status === 409 && body.reason === 'ALBUM_RELEASE_DATE_AFTER_PUBLICATION_DATE') {
-              this.toast.error(this.translate.instant('catalog.albums.publish.errorReleaseDateAfterPublicationDate'));
-            } else if (err.status === 409 && body.reason === 'ARTIST_FOUNDED_AFTER_ALBUM_RELEASE') {
-              this.toast.error(this.translate.instant('catalog.albums.publish.errorArtistFoundedAfterRelease'));
-            } else if (err.status === 409 && body.reason === 'ARTIST_REGISTERED_AFTER_ALBUM_PUBLICATION') {
-              this.toast.error(this.translate.instant('catalog.albums.publish.errorArtistRegisteredAfterPublication'));
-            } else if (err.status === 409 && body.reason === 'ARTIST_FOUNDED_AFTER_ALBUM_PUBLICATION') {
-              this.toast.error(this.translate.instant('catalog.albums.publish.errorArtistFoundedAfterPublication'));
-            } else if (err.status === 409 && body.reason === 'ALBUM_MISSING_COMMON_CREDITED_ARTIST') {
-              this.toast.error(this.translate.instant('catalog.albums.publish.errorMissingCommonCreditedArtist'));
-            } else if (!handled && err.status < 500)
-              this.toast.error(this.translate.instant('catalog.albums.publish.errorUnexpected'));
-
-            return throwError(() => err);
-          })
+        if (err.status === 403 && body.reason === 'NOT_AN_ARTIST')
+          this.toast.error(this.translate.instant('catalog.albums.publish.errorNotArtist'));
+        else if (err.status === 403 && body.reason === 'NOT_AN_USER')
+          this.toast.error(this.translate.instant('catalog.albums.publish.errorNotUser'));
+        else if (err.status === 404)
+          this.toast.error(
+            this.translate.instant('catalog.albums.publish.errorArtistOrSongNotFound'),
+          );
+        else if (err.status === 409 && body.reason === 'ALBUM_RELEASE_DATE_AFTER_PUBLICATION_DATE')
+          this.toast.error(
+            this.translate.instant('catalog.albums.publish.errorReleaseDateAfterPublicationDate'),
+          );
+        else if (err.status === 409 && body.reason === 'ARTIST_FOUNDED_AFTER_ALBUM_RELEASE') {
+          this.toast.error(
+            this.translate.instant('catalog.albums.publish.errorArtistFoundedAfterRelease'),
+          );
+        } else if (
+          err.status === 409 &&
+          body.reason === 'ARTIST_REGISTERED_AFTER_ALBUM_PUBLICATION'
         )
-      );
+          this.toast.error(
+            this.translate.instant('catalog.albums.publish.errorArtistRegisteredAfterPublication'),
+          );
+        else if (err.status === 409 && body.reason === 'ARTIST_FOUNDED_AFTER_ALBUM_PUBLICATION')
+          this.toast.error(
+            this.translate.instant('catalog.albums.publish.errorArtistFoundedAfterPublication'),
+          );
+        else if (err.status === 409 && body.reason === 'ALBUM_MISSING_COMMON_CREDITED_ARTIST')
+          this.toast.error(
+            this.translate.instant('catalog.albums.publish.errorMissingCommonCreditedArtist'),
+          );
+        else if (!handled && err.status < 500)
+          this.toast.error(this.translate.instant('catalog.albums.publish.errorUnexpected'));
+
+        return throwError(() => err);
+      }),
+    );
   }
 }
