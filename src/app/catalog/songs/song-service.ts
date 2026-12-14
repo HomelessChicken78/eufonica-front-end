@@ -189,6 +189,9 @@ export class SongService {
       amountListens: song.amountListens,
       amountLikes: song.amountLikes,
       artistOwnerId: song.artistOwnerId,
+      // Song (full model) only has creditedArtistsIds, not the resolved ArtistShort objects.
+      // Left empty here since nothing currently reading a SongShort built this way needs it.
+      creditedArtists: [],
     };
   }
 }

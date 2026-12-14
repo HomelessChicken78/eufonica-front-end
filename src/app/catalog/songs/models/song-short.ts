@@ -1,3 +1,5 @@
+import { ArtistShort } from '../../artists/models/artist-short';
+
 export interface SongShort {
   id: string;
 
@@ -10,4 +12,6 @@ export interface SongShort {
   amountLikes: number;
 
   artistOwnerId: string;
+
+  creditedArtists: ArtistShort[];
 }
