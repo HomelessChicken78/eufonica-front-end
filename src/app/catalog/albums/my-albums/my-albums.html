@@ -1,1 +1,7 @@
-<p>my-albums works!</p>
+<eufonica-back-button />
+
+<div class="card-list-own">
+  @for (album of ownedAlbums$(); track album.id) {
+    <eufonica-album-card [album]="album"></eufonica-album-card>
+  }
+</div>
