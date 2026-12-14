@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { SongShort } from '../../../songs/models/song-short';
 import { MatIcon } from '@angular/material/icon';
 
@@ -13,6 +13,10 @@ export class SongSelectRow {
   isSelected = input.required<boolean>();
 
   toggled = output<string>();
+
+  protected readonly artistNames = computed(() =>
+    this.song().creditedArtists.map((a) => a.name).join(', '),
+  );
 
   onToggle(): void {
     this.toggled.emit(this.song().id);
