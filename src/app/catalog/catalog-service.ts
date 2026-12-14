@@ -32,7 +32,7 @@ export class CatalogService {
           ? this.artists.search({ name: term }, pageSize)
           : undefined,
       albums:
-        tabIndex === 0 || tabIndex === 4 ? this.albums.search({ name: term }, pageSize) : undefined,
+        tabIndex === 0 || tabIndex === 4 ? this.albums.search({ name: term }, undefined, pageSize) : undefined,
     };
   }
 }

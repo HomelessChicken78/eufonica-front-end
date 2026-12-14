@@ -26,10 +26,17 @@ export class AlbumService {
 
   search(
     filters: AlbumSearchFilters,
+    artistName?: string | null,
     pageSize = 10,
     pageNumber = 1,
   ): Observable<PageResponse<AlbumShort>> {
-    const params = toHttpParams(filters).set('pageSize', pageSize).set('pageNumber', pageNumber);
+    const params = toHttpParams(filters)
+      .set('pageSize', pageSize)
+      .set('pageNumber', pageNumber);
+
+    if (artistName)
+      params.set('artistName', artistName);
+
     return this.http
       .get<PageResponse<AlbumShort>>('/albums', {
         params,
