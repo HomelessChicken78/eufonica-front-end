@@ -90,12 +90,11 @@
             maxlength="100"
             formControlName="songSearchControl"
           />
+          @if (publishAlbumForm.controls.songSearchControl.hasError('minLength') &&
+          publishAlbumForm.controls.songSearchControl.touched) {
+            <mat-error>{{ 'catalog.albums.publish.errorAtLeastOneSong' | translate }}</mat-error>
+          }
         </mat-form-field>
-
-        @if (publishAlbumForm.controls.songSearchControl.hasError('minLength') &&
-        publishAlbumForm.controls.songSearchControl.touched) {
-          <mat-error>{{ 'catalog.albums.publish.errorAtLeastOneSong' | translate }}</mat-error>
-        }
 
         @if (isSearchingSongs$()) {
           <div class="publish-album-songs-status">
