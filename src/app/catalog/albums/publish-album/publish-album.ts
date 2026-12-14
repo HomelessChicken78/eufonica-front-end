@@ -24,6 +24,7 @@ import { Router } from '@angular/router';
 import { debounceTime, distinctUntilChanged, of, startWith, switchMap } from 'rxjs';
 import { AlbumCreationRequest } from '../models/album-creation-request';
 import { AlbumService } from '../album-service';
+import { MatChip, MatChipSet } from '@angular/material/chips';
 
 const NAME_PATTERN = /^\S(?:.*\S)?$/;
 
@@ -42,6 +43,8 @@ const NAME_PATTERN = /^\S(?:.*\S)?$/;
     MatProgressSpinner,
     ReactiveFormsModule,
     TranslatePipe,
+    MatChipSet,
+    MatChip,
   ],
   templateUrl: './publish-album.html',
   styleUrl: './publish-album.css',
