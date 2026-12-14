@@ -148,7 +148,13 @@ export class PublishAlbum {
           if (!term) return of(null);
 
           this.isSearchingSongs.set(true);
-          return this.songService.search({ title: term });
+
+          const ownArtistId = this.auth.affiliatedArtist()?.id;
+          const selectedArtistIds = new Set([
+            ...(ownArtistId ? [ownArtistId] : []),
+            ...this.selectedFeatArtists().map((a) => a.id),
+          ]);
+          return this.songService.search({ title: term, artistIds: [...selectedArtistIds] });
         }),
       )
       .subscribe({
