@@ -4,10 +4,14 @@ import { AlbumService } from '../album-service';
 import { AlbumShort } from '../models/album-short';
 import { AlbumCard } from '../album-card/album-card';
 import { BackButton } from '../../../shared/components/back-button/back-button';
+import { MatButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'eufonica-my-albums',
-  imports: [AlbumCard, BackButton],
+  imports: [AlbumCard, BackButton, MatButton, MatIcon, MatProgressSpinner, TranslatePipe],
   templateUrl: './my-albums.html',
   styleUrl: './my-albums.css',
 })
