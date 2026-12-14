@@ -79,6 +79,7 @@
         "errorArtistRegisteredAfterPublication": "One of the artists registered after the album's publication date.",
         "errorArtistFoundedAfterPublication": "One of the artists was founded after the album's publication date.",
         "errorMissingCommonCreditedArtist": "There must be at least one artist credited on every song of the album.",
+        "errorAtLeastOneSong": "You must select at least one song.",
         "errorUnexpected": "Unexpected error while creating the album."
       }
     },
