@@ -1,3 +1,84 @@
 <eufonica-back-button />
 
-<p>publish-album works!</p>
+<div class="form-card-wrapper">
+  <mat-card class="form-card">
+    <h1>{{ 'catalog.albums.publish.name' | translate }}</h1>
+
+    <form [formGroup]="publishAlbumForm">
+      <mat-form-field appearance="outline" class="form-card-field">
+        <mat-label>{{ 'catalog.albums.publish.nameLabel' | translate }}</mat-label>
+        <input matInput formControlName="nameControl" maxlength="100" />
+        @if (publishAlbumForm.controls.nameControl.hasError('required')) {
+          <mat-error>{{ 'shared.errorMessages.required' | translate }}</mat-error>
+        } @else if (publishAlbumForm.controls.nameControl.hasError('maxlength')) {
+          <mat-error>{{ 'shared.errorMessages.maxLength' | translate: { max: 100 } }}</mat-error>
+        } @else if (publishAlbumForm.controls.nameControl.hasError('minlength')) {
+          <mat-error>{{ 'shared.errorMessages.minLength' | translate: { min: 1 } }}</mat-error>
+        } @else if (publishAlbumForm.controls.nameControl.hasError('pattern')) {
+          <mat-error>{{ 'shared.errorMessages.illegalCharacters.notTrimmed' | translate }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="form-card-field">
+        <mat-label>{{ 'catalog.albums.publish.releaseDateLabel' | translate }}</mat-label>
+        <input matInput type="date" formControlName="releaseDateControl" />
+        @if (publishAlbumForm.controls.releaseDateControl.hasError('required')) {
+          <mat-error>{{ 'shared.errorMessages.required' | translate }}</mat-error>
+        } @else if (publishAlbumForm.controls.releaseDateControl.hasError('futureDate')) {
+          <mat-error>{{ 'shared.errorMessages.futureDate' | translate }}</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="publish-album-artists">
+        <div class="publish-album-artists-label">{{ 'catalog.albums.publish.featArtistsLabel' | translate }}</div>
+
+        <mat-form-field appearance="outline" class="form-card-field">
+          <mat-label>{{ 'catalog.albums.publish.searchArtistsLabel' | translate }}</mat-label>
+          <input
+            matInput
+            maxlength="100"
+            formControlName="artistSearchControl"
+          />
+        </mat-form-field>
+
+        @if (isSearchingArtists$()) {
+          <div class="publish-album-artists-status">
+            <mat-progress-spinner mode="indeterminate" diameter="24"></mat-progress-spinner>
+          </div>
+        } @else if (publishAlbumForm.controls.artistSearchControl.value && artistResults$().length === 0) {
+          <p class="publish-album-artists-status">{{ 'catalog.artists.search.nothingFound' | translate }}</p>
+        } @else if (artistResults$().length > 0) {
+          @for (artist of artistResults$(); track artist.id) {
+            <button
+              type="button"
+              class="catalog-card publish-song-artist-row"
+              [class.publish-song-artist-row--selected]="isArtistFeatured(artist.id)"
+              [disabled]="artist.id === auth.affiliatedArtist()?.id"
+              (click)="onToggleArtist(artist)"
+            >
+              <div class="catalog-card-main">
+                <mat-icon>{{ isArtistFeatured(artist.id) ? 'check_circle' : 'add_circle_outline' }}</mat-icon>
+                <div class="catalog-card-text">
+                  <div class="catalog-card-title">{{ artist.name }}</div>
+                </div>
+              </div>
+            </button>
+          }
+        }
+      </div>
+    </form>
+
+    <button
+      mat-raised-button
+      class="form-card-submit"
+      (click)="onSubmit()"
+      [disabled]="!canSubmit()"
+    >
+      @if (isSubmitting$()) {
+        <mat-progress-spinner mode="indeterminate" diameter="18"></mat-progress-spinner>
+      } @else {
+        {{ 'catalog.albums.publish.sendButtonLabel' | translate }}
+      }
+    </button>
+  </mat-card>
+</div>

@@ -1,10 +1,144 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { BackButton } from '../../../shared/components/back-button/back-button';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { MatButton } from '@angular/material/button';
+import { MatCard } from '@angular/material/card';
+import { MatError, MatFormField, MatInput, MatLabel } from '@angular/material/input';
+import { MatIcon } from '@angular/material/icon';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { TranslatePipe } from '@ngx-translate/core';
+import { notFutureDateValidator } from '../../../shared/validators/date-validators';
+import { ArtistShort } from '../../artists/models/artist-short';
+import { SongService } from '../../songs/song-service';
+import { ArtistService } from '../../artists/artist-service';
+import { Auth } from '../../../auth/auth';
+import { Router } from '@angular/router';
+import { debounceTime, distinctUntilChanged, of, startWith, switchMap } from 'rxjs';
+import { AlbumCreationRequest } from '../models/album-creation-request';
+import { AlbumService } from '../album-service';
+
+const NAME_PATTERN = /^\S(?:.*\S)?$/;
 
 @Component({
   selector: 'eufonica-publish-album',
-  imports: [BackButton],
+  imports: [
+    BackButton,
+    FormsModule,
+    MatButton,
+    MatCard,
+    MatError,
+    MatFormField,
+    MatIcon,
+    MatInput,
+    MatLabel,
+    MatProgressSpinner,
+    ReactiveFormsModule,
+    TranslatePipe,
+  ],
   templateUrl: './publish-album.html',
   styleUrl: './publish-album.css',
 })
-export class PublishAlbum {}
+export class PublishAlbum {
+  publishAlbumForm = new FormGroup({
+    nameControl: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.maxLength(100), Validators.minLength(1), Validators.pattern(NAME_PATTERN)],
+    }),
+    releaseDateControl: new FormControl('', {
+      nonNullable: true,
+      validators: [Validators.required, notFutureDateValidator()],
+    }),
+    artistSearchControl: new FormControl('', { nonNullable: true }),
+  });
+
+  private readonly isSubmitting = signal(false);
+  protected readonly isSubmitting$ = this.isSubmitting.asReadonly();
+
+  protected readonly canSubmit = (): boolean =>
+    this.publishAlbumForm.controls.nameControl.valid &&
+    this.publishAlbumForm.controls.releaseDateControl.valid &&
+    this.publishAlbumForm.controls.artistSearchControl.valid &&
+    !this.isSubmitting();
+
+  private readonly artistResults = signal<ArtistShort[]>([]);
+  protected readonly artistResults$ = this.artistResults.asReadonly();
+  private readonly isSearchingArtists = signal(false);
+  protected readonly isSearchingArtists$ = this.isSearchingArtists.asReadonly();
+
+  private readonly selectedFeatArtists = signal<ArtistShort[]>([]);
+  protected readonly selectedFeatArtists$ = this.selectedFeatArtists.asReadonly();
+
+  constructor(
+    private albumService: AlbumService,
+    private artistService: ArtistService,
+    protected auth: Auth,
+    private router: Router,
+  ) {
+    this.publishAlbumForm.controls.artistSearchControl.valueChanges
+      .pipe(
+        startWith(''),
+        debounceTime(300),
+        distinctUntilChanged(),
+        switchMap((term) => {
+          if (!term) return of(null);
+
+          this.isSearchingArtists.set(true);
+          return this.artistService.search({ name: term });
+        }),
+      )
+      .subscribe({
+        next: (result) => {
+          if (result) this.artistResults.set(result.content);
+          else this.artistResults.set([]);
+          this.isSearchingArtists.set(false);
+        },
+        error: () => {
+          this.isSearchingArtists.set(false);
+        },
+      });
+  }
+
+  onSubmit(): void {
+    if (!this.canSubmit()) return;
+
+    const featArtists = [
+      ...this.selectedFeatArtists().map((a) => a.id),
+    ];
+
+    const request: AlbumCreationRequest = {
+      name: this.publishAlbumForm.controls.nameControl.value.trim(),
+      originalReleaseDate: this.publishAlbumForm.controls.releaseDateControl.value,
+      featuredArtists: featArtists,
+      songs: [],
+    };
+
+    this.isSubmitting.set(true);
+    this.albumService.create(request).subscribe({
+      next: (album) => {
+        this.isSubmitting.set(false);
+        this.router.navigate(['/albums/me']);
+      },
+      error: () => {
+        this.isSubmitting.set(false);
+      },
+    });
+  }
+
+  isArtistFeatured(artistId: string): boolean {
+    const ownArtistId = this.auth.affiliatedArtist()?.id;
+    return (
+      artistId === ownArtistId || this.selectedFeatArtists().some((a) => a.id === artistId)
+    );
+  }
+
+  onToggleArtist(artist: ArtistShort): void {
+    if (artist.id === this.auth.affiliatedArtist()?.id) return;
+
+    this.selectedFeatArtists.update((current) => {
+      if (current.some((a) => a.id === artist.id)) {
+        return current.filter((a) => a.id !== artist.id);
+      }
+      return [...current, artist];
+    });
+  }
+}

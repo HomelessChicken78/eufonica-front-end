@@ -64,6 +64,11 @@
       "plural": "Album",
       "publish": {
         "name": "Pubblica nuovo album",
+        "nameLabel": "Nome",
+        "releaseDateLable": "Data di rilascio",
+        "featArtistsLabel": "Artisti featured",
+        "searchArtistsLabel": "Cerca un artista...",
+        "sendButtonLabel": "Pubblica album",
         "errorNotArtist": "Solo gli artisti possono pubblicare album.",
         "errorNotUser": "Devi essere un utente registrato per pubblicare un album.",
         "errorArtistOrSongNotFound": "Un artista o una canzone non esiste.",
