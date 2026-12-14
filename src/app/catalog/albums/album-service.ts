@@ -30,12 +30,9 @@ export class AlbumService {
     pageSize = 10,
     pageNumber = 1,
   ): Observable<PageResponse<AlbumShort>> {
-    const params = toHttpParams(filters)
-      .set('pageSize', pageSize)
-      .set('pageNumber', pageNumber);
+    const params = toHttpParams(filters).set('pageSize', pageSize).set('pageNumber', pageNumber);
 
-    if (artistName)
-      params.set('artistName', artistName);
+    if (artistName) params.set('artistName', artistName);
 
     return this.http
       .get<PageResponse<AlbumShort>>('/albums', {
@@ -50,6 +47,37 @@ export class AlbumService {
               resource: this.translate.instant('catalog.albums.plural').toLowerCase(),
             }),
           );
+          return throwError(() => err);
+        }),
+      );
+  }
+
+  searchOwn(
+    filters: AlbumSearchFilters,
+    pageSize = 10,
+    pageNumber = 1,
+  ): Observable<PageResponse<AlbumShort>> {
+    const params = toHttpParams(filters).set('pageSize', pageSize).set('pageNumber', pageNumber);
+    return this.http
+      .get<PageResponse<AlbumShort>>('/albums/me', {
+        params,
+        context: new HttpContext().set(SKIP_ERROR_INTERCEPTOR, true),
+      })
+      .pipe(
+        tap((result) => this.albumResults.set(result)),
+        catchError((err: HttpErrorResponse) => {
+          const body: GeneralErrorResponse = err.error;
+
+          if (err.status === 403 && body.reason === 'NOT_AN_ARTIST')
+            this.toast.error(this.translate.instant('catalog.albums.publish.errorNotArtist'));
+          else if (err.status === 403 && body.reason === 'NOT_AN_USER')
+            this.toast.error(this.translate.instant('catalog.albums.publish.errorNotUser'));
+          else
+            this.toast.error(
+              this.translate.instant('shared.errorMessages.unexpectedSearch', {
+                resource: this.translate.instant('catalog.albums.plural').toLowerCase(),
+              }),
+            );
           return throwError(() => err);
         }),
       );
