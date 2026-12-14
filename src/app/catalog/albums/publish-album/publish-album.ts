@@ -201,6 +201,20 @@ export class PublishAlbum {
       }
       return [...current, artist];
     });
+
+    this.removeSongsWithNoSelectedArtist();
+  }
+
+  private removeSongsWithNoSelectedArtist(): void {
+    const ownArtistId = this.auth.affiliatedArtist()?.id;
+    const selectedArtistIds = new Set([
+      ...(ownArtistId ? [ownArtistId] : []),
+      ...this.selectedFeatArtists().map((a) => a.id),
+    ]);
+
+    this.selectedSongs.update((current) =>
+      current.filter((song) => song.creditedArtists.some((a) => selectedArtistIds.has(a.id))),
+    );
   }
 
   isSongSelected(songId: string): boolean {
