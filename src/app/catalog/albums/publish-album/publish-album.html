@@ -73,8 +73,11 @@
         @if (selectedSongs$().length > 0) {
           <mat-chip-set class="publish-album-songs-chips">
             @for (song of selectedSongs$(); track song.id) {
-              <mat-chip>
+              <mat-chip (removed)="onRemoveSong(song.id)">
                 {{ song.title }}
+                <button matChipRemove>
+                  <mat-icon>cancel</mat-icon>
+                </button>
               </mat-chip>
             }
           </mat-chip-set>
