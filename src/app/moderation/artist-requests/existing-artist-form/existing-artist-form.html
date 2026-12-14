@@ -1,11 +1,11 @@
 <eufonica-back-button></eufonica-back-button>
 
-<div class="existing-artist">
-  <mat-card class="existing-artist-card">
+<div class="form-card-wrapper">
+  <mat-card class="form-card">
     <h1>{{ 'moderation.artistRequests.send.existingName' | translate }}</h1>
 
     <form [formGroup]="sendRequestForm">
-      <mat-form-field appearance="outline" class="existing-artist-field">
+      <mat-form-field appearance="outline" class="form-card-field">
         <mat-label>{{ 'moderation.artistRequests.send.searchArtistLabel' | translate }}</mat-label>
         <input
           matInput
@@ -41,7 +41,7 @@
 
     <button
       mat-raised-button
-      class="existing-artist-submit"
+      class="form-card-submit"
       (click)="onSubmit()"
       [disabled]="!canSubmit()"
     >

@@ -179,3 +179,34 @@ eufonica-home-button {
 .catalog-play-button {
   background-color: var(--mat-sys-secondary) !important;
 }
+
+.form-card-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 640px;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-card h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.form-card-field {
+  width: 100%;
+}
+
+.form-card-submit {
+  margin-top: 0.5rem;
+  align-self: flex-end;
+}

@@ -1,11 +1,11 @@
 <eufonica-back-button></eufonica-back-button>
 
-<div class="publish-song">
-  <mat-card class="publish-song-card">
+<div class="form-card-wrapper">
+  <mat-card class="form-card">
     <h1>{{ 'catalog.songs.publish.name' | translate }}</h1>
 
     <form [formGroup]="publishSongForm">
-      <mat-form-field appearance="outline" class="publish-song-field">
+      <mat-form-field appearance="outline" class="form-card-field">
         <mat-label>{{ 'catalog.songs.publish.titleLabel' | translate }}</mat-label>
         <input matInput formControlName="titleControl" maxlength="50" />
         @if (publishSongForm.controls.titleControl.hasError('required')) {
@@ -17,7 +17,7 @@
         }
       </mat-form-field>
 
-      <mat-form-field appearance="outline" class="publish-song-field">
+      <mat-form-field appearance="outline" class="form-card-field">
         <mat-label>{{ 'catalog.songs.publish.publishedDateLabel' | translate }}</mat-label>
         <input matInput type="date" formControlName="publishedDateControl" />
         @if (publishSongForm.controls.publishedDateControl.hasError('required')) {
@@ -48,7 +48,7 @@
       <div class="publish-song-artists">
         <div class="publish-song-artists-label">{{ 'catalog.songs.publish.creditedArtistsLabel' | translate }}</div>
 
-        <mat-form-field appearance="outline" class="publish-song-field">
+        <mat-form-field appearance="outline" class="form-card-field">
           <mat-label>{{ 'catalog.songs.publish.searchArtistsLabel' | translate }}</mat-label>
           <input
             matInput
@@ -86,7 +86,7 @@
 
     <button
       mat-raised-button
-      class="publish-song-submit"
+      class="form-card-submit"
       (click)="onSubmit()"
       [disabled]="!canSubmit()"
     >

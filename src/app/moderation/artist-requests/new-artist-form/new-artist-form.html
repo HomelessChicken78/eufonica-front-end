@@ -1,11 +1,11 @@
 <eufonica-back-button></eufonica-back-button>
 
-<div class="send-request">
-  <mat-card class="send-request-card">
+<div class="form-card-wrapper">
+  <mat-card class="form-card">
     <h1>{{ 'moderation.artistRequests.send.new' | translate }}</h1>
 
     <form [formGroup]="sendRequestForm">
-      <mat-form-field appearance="outline" class="send-request-field">
+      <mat-form-field appearance="outline" class="form-card-field">
         <mat-label>{{ 'moderation.artistRequests.send.nameLabel' | translate }}</mat-label>
         <input matInput formControlName="titleControl" maxlength="20" />
         @if (sendRequestForm.controls.titleControl.hasError('required')) {
@@ -19,7 +19,7 @@
         }
       </mat-form-field>
 
-      <mat-form-field appearance="outline" class="send-request-field">
+      <mat-form-field appearance="outline" class="form-card-field">
         <mat-label>{{ 'moderation.artistRequests.send.foundationDateLabel' | translate }}</mat-label>
         <input matInput type="date" formControlName="foundationDateControl" />
         @if (sendRequestForm.controls.foundationDateControl.hasError('required')) {
@@ -32,7 +32,7 @@
 
     <button
       mat-raised-button
-      class="send-request-submit"
+      class="form-card-submit"
       (click)="onSubmit()"
       [disabled]="!canSubmit()"
     >
