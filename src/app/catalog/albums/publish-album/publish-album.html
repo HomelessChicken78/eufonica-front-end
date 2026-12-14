@@ -66,6 +66,43 @@
           }
         }
       </div>
+
+      <div class="publish-album-songs">
+        <div class="publish-album-songs-label">{{ 'catalog.albums.publish.songsLabel' | translate }}</div>
+
+        <mat-form-field appearance="outline" class="form-card-field">
+          <mat-label>{{ 'catalog.albums.publish.searchSongsLabel' | translate }}</mat-label>
+          <input
+            matInput
+            maxlength="100"
+            formControlName="songSearchControl"
+          />
+        </mat-form-field>
+
+        @if (isSearchingSongs$()) {
+          <div class="publish-album-songs-status">
+            <mat-progress-spinner mode="indeterminate" diameter="24"></mat-progress-spinner>
+          </div>
+        } @else if (publishAlbumForm.controls.songSearchControl.value && songResults$().length === 0) {
+          <p class="publish-album-songs-status">{{ 'catalog.songs.search.nothingFound' | translate }}</p>
+        } @else if (songResults$().length > 0) {
+          @for (song of songResults$(); track song.id) {
+            <button
+              type="button"
+              class="catalog-card publish-song-artist-row"
+              [class.publish-song-artist-row--selected]="isSongSelected(song.id)"
+              (click)="onToggleSong(song)"
+            >
+              <div class="catalog-card-main">
+                <mat-icon>{{ isSongSelected(song.id) ? 'check_circle' : 'add_circle_outline' }}</mat-icon>
+                <div class="catalog-card-text">
+                  <div class="catalog-card-title">{{ song.title }}</div>
+                </div>
+              </div>
+            </button>
+          }
+        }
+      </div>
     </form>
 
     <button

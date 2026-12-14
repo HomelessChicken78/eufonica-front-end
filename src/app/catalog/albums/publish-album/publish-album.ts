@@ -10,6 +10,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { notFutureDateValidator } from '../../../shared/validators/date-validators';
 import { ArtistShort } from '../../artists/models/artist-short';
 import { SongService } from '../../songs/song-service';
+import { SongShort } from '../../songs/models/song-short';
 import { ArtistService } from '../../artists/artist-service';
 import { Auth } from '../../../auth/auth';
 import { Router } from '@angular/router';
@@ -49,6 +50,7 @@ export class PublishAlbum {
       validators: [Validators.required, notFutureDateValidator()],
     }),
     artistSearchControl: new FormControl('', { nonNullable: true }),
+    songSearchControl: new FormControl('', { nonNullable: true }),
   });
 
   private readonly isSubmitting = signal(false);
@@ -68,9 +70,18 @@ export class PublishAlbum {
   private readonly selectedFeatArtists = signal<ArtistShort[]>([]);
   protected readonly selectedFeatArtists$ = this.selectedFeatArtists.asReadonly();
 
+  private readonly songResults = signal<SongShort[]>([]);
+  protected readonly songResults$ = this.songResults.asReadonly();
+  private readonly isSearchingSongs = signal(false);
+  protected readonly isSearchingSongs$ = this.isSearchingSongs.asReadonly();
+
+  private readonly selectedSongs = signal<SongShort[]>([]);
+  protected readonly selectedSongs$ = this.selectedSongs.asReadonly();
+
   constructor(
     private albumService: AlbumService,
     private artistService: ArtistService,
+    private songService: SongService,
     protected auth: Auth,
     private router: Router,
   ) {
@@ -96,6 +107,29 @@ export class PublishAlbum {
           this.isSearchingArtists.set(false);
         },
       });
+
+    this.publishAlbumForm.controls.songSearchControl.valueChanges
+      .pipe(
+        startWith(''),
+        debounceTime(300),
+        distinctUntilChanged(),
+        switchMap((term) => {
+          if (!term) return of(null);
+
+          this.isSearchingSongs.set(true);
+          return this.songService.search({ title: term });
+        }),
+      )
+      .subscribe({
+        next: (result) => {
+          if (result) this.songResults.set(result.content);
+          else this.songResults.set([]);
+          this.isSearchingSongs.set(false);
+        },
+        error: () => {
+          this.isSearchingSongs.set(false);
+        },
+      });
   }
 
   onSubmit(): void {
@@ -109,7 +143,7 @@ export class PublishAlbum {
       name: this.publishAlbumForm.controls.nameControl.value.trim(),
       originalReleaseDate: this.publishAlbumForm.controls.releaseDateControl.value,
       featuredArtists: featArtists,
-      songs: [],
+      songs: this.selectedSongs().map((s) => s.id),
     };
 
     this.isSubmitting.set(true);
@@ -139,6 +173,19 @@ export class PublishAlbum {
         return current.filter((a) => a.id !== artist.id);
       }
       return [...current, artist];
+    });
+  }
+
+  isSongSelected(songId: string): boolean {
+    return this.selectedSongs().some((s) => s.id === songId);
+  }
+
+  onToggleSong(song: SongShort): void {
+    this.selectedSongs.update((current) => {
+      if (current.some((s) => s.id === song.id)) {
+        return current.filter((s) => s.id !== song.id);
+      }
+      return [...current, song];
     });
   }
 }

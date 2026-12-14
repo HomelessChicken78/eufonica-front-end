@@ -11,3 +11,22 @@
   gap: 0.5rem;
   margin-bottom: 0.75rem;
 }
+
+.publish-album-songs-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.publish-album-songs-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.publish-album-songs-status {
+  font-size: 0.85rem;
+  color: #666;
+}

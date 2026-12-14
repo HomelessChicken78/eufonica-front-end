@@ -68,6 +68,8 @@
         "releaseDateLable": "Data di rilascio",
         "featArtistsLabel": "Artisti featured",
         "searchArtistsLabel": "Cerca un artista...",
+        "songsLabel": "Canzoni",
+        "searchSongsLabel": "Cerca una canzone...",
         "sendButtonLabel": "Pubblica album",
         "errorNotArtist": "Solo gli artisti possono pubblicare album.",
         "errorNotUser": "Devi essere un utente registrato per pubblicare un album.",
