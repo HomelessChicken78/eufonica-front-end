@@ -121,7 +121,6 @@
         "modalTitle": "Modifica playlist",
         "nameLabel": "Nome",
         "visibilityLabel": "Visibilità",
-        "nameInvalidCharacters": "Non può iniziare o finire con spazi, né contenere \\, {, }, ^, `, [, ], <, >, o |.",
         "success": "Playlist aggiornata.",
         "errorNotOwner": "Non hai il permesso di modificare questa playlist."
       }
@@ -161,7 +160,8 @@
       "maxLength": "Non deve superare {{max}} caratteri.",
       "illegalCharacters": {
         "onlyAlphanumeric": "Può contenere solo lettere, numeri e trattini bassi (_).",
-        "onlyLetters": "Può contenere solo lettere."
+        "onlyLetters": "Può contenere solo lettere.",
+        "hasSpecialCharactersOrNotTrimmed": "Non può iniziare o finire con spazi, né contenere \\, {, }, ^, `, [, ], <, >, o |."
       },
       "unexpected": "Si è verificato un errore imprevisto.",
       "unexpectedSearch": "Si è verificato un errore imprevisto durante la ricerca di {{resource}}.",
