@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { SongShort } from '../models/song-short';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MatIcon } from '@angular/material/icon';
@@ -22,6 +22,10 @@ export class SongCard {
 
   likeToggled = output<{ songId: string; delta: number }>();
   removeClicked = output<string>();
+
+  protected readonly artistNames = computed(() =>
+    this.song().creditedArtists.map((a) => a.name).join(', '),
+  );
 
   constructor(
     public likeService: LikeService,
