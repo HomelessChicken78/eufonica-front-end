@@ -4,6 +4,11 @@
   @for (album of ownedAlbums$(); track album.id) {
     <eufonica-album-card [album]="album"></eufonica-album-card>
   }
+
+  <eufonica-add-card
+    [text]="'catalog.albums.publish.name' | translate"
+    (cardClicked)="onAddAlbum()"
+  ></eufonica-add-card>
 </div>
 
 @if (hasMorePages()) {

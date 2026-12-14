@@ -63,6 +63,7 @@
     "albums": {
       "plural": "Album",
       "publish": {
+        "name": "Pubblica nuovo album",
         "errorNotArtist": "Solo gli artisti possono pubblicare album.",
         "errorNotUser": "Devi essere un utente registrato per pubblicare un album.",
         "errorArtistOrSongNotFound": "Un artista o una canzone non esiste.",

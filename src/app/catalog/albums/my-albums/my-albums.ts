@@ -8,10 +8,12 @@ import { MatButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { TranslatePipe } from '@ngx-translate/core';
+import { AddCard } from '../../../shared/components/add-card/add-card';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'eufonica-my-albums',
-  imports: [AlbumCard, BackButton, MatButton, MatIcon, MatProgressSpinner, TranslatePipe],
+  imports: [AlbumCard, BackButton, MatButton, MatIcon, MatProgressSpinner, TranslatePipe, AddCard],
   templateUrl: './my-albums.html',
   styleUrl: './my-albums.css',
 })
@@ -28,6 +30,7 @@ export class MyAlbums {
   private readonly currentPage = signal<number>(1);
 
   constructor(
+    private router: Router,
     private albumService: AlbumService,
     public likeService: LikeService,
   ) {}
@@ -54,5 +57,9 @@ export class MyAlbums {
   loadMore(): void {
     if (!this.hasMorePages()) return;
     this.fetchPage(this.currentPage() + 1, true);
+  }
+
+  onAddAlbum() {
+    this.router.navigate(['/albums/publish']);
   }
 }
