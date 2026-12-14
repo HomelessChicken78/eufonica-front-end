@@ -1,7 +1,7 @@
 export interface SongSearchFilters {
   title?: string | null;
 
-  artistIds?: Set<string> | null;
+  artistIds?: string[] | null;
 
   minDurationSec?: number | null;
 
