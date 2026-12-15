@@ -95,6 +95,10 @@
         "errorNotOwner": "Non hai il permesso di rimuovere canzoni da questo album.",
         "errorUnexpected": "Errore inaspettato durante la rimozione della canzone dall'album.",
         "errorLastSong": "Non puoi rimuovere l'ultima canzone dell'album."
+      },
+      "delete": {
+        "errorNotOwner": "Non hai il permesso di eliminare questo album.",
+        "errorUnexpected": "Errore inaspettato durante l'eliminazione dell'album."
       }
     },
     "artists": {

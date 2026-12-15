@@ -138,6 +138,23 @@ export class AlbumService {
     );
   }
 
+  delete(albumId: string): Observable<void> {
+    return this.http.delete<void>(`/albums/${albumId}`).pipe(
+      catchError((err: HttpErrorResponse) => {
+        const body: GeneralErrorResponse = err.error;
+
+        if (err.status === 403 && body.reason === 'NOT_RESOURCE_OWNER')
+          this.toast.error(this.translate.instant('catalog.albums.delete.errorNotOwner'));
+        else if (err.status === 404)
+          this.toast.error(this.translate.instant('shared.errorMessages.resourceNotFound'));
+        else if (err.status < 500)
+          this.toast.error(this.translate.instant('catalog.albums.delete.errorUnexpected'));
+
+        return throwError(() => err);
+      }),
+    );
+  }
+
   create(request: AlbumCreationRequest): Observable<AlbumSummary> {
     return this.http.post<AlbumSummary>(`/albums`, request).pipe(
       catchError((err: HttpErrorResponse) => {

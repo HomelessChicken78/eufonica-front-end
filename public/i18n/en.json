@@ -95,6 +95,10 @@
         "errorNotOwner": "You are not allowed to remove songs from this album.",
         "errorUnexpected": "Unexpected error while removing the song from the album.",
         "errorLastSong": "You can't remove the last song of the album."
+      },
+      "delete": {
+        "errorNotOwner": "You are not allowed to delete this album.",
+        "errorUnexpected": "Unexpected error while deleting the album."
       }
     },
     "artists": {
