@@ -84,6 +84,8 @@
       },
       "addSongs": {
         "name": "Add a song",
+        "modalTitle": "Add songs to the album",
+        "confirmButton": "Add ({{count}})",
         "errorNotOwner": "You are not allowed to add songs to this album."
       }
     },

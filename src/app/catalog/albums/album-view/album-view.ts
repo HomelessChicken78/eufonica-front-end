@@ -143,13 +143,26 @@ export class AlbumView {
       AddSongsToAlbumModalData,
       string[] | undefined
     >(AddSongsToAlbumModal, {
-      data: { artistIds: album.artistIds },
+      data: { artistIds: album.artistIds, excludedSongIds: album.songIds },
     });
 
     dialogRef.afterClosed().subscribe((songIds) => {
       (document.activeElement as HTMLElement | null)?.blur();
 
-      console.log("Closed");
+      if (songIds && songIds.length > 0) {
+        this.addSongs(songIds);
+      }
+    });
+  }
+
+  private addSongs(songIds: string[]): void {
+    const id = this.albumId();
+    if (!id) return;
+
+    forkJoin(songIds.map((songId) => this.albumService.addSongToAlbum(id, songId))).subscribe({
+      next: () => {
+        this.fetchAlbum();
+      },
     });
   }
 }

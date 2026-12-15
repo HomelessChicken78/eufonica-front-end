@@ -1,0 +1,26 @@
+.add-songs-search-field {
+  width: 100%;
+}
+
+.clear-button {
+  background-color: gray;
+  margin-right: 8px;
+  border-radius: 8px;
+  width: 48px;
+}
+
+.add-songs-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.add-songs-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 0;
+  color: var(--mat-sys-outline);
+}
