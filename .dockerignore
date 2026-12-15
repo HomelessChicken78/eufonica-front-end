@@ -1,0 +1,46 @@
+# Compiled output
+dist/
+tmp/
+out-tsc/
+bazel-out/
+.angular/
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Testing
+coverage/
+__screenshots__/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Docker
+.dockerignore
+
+# Miscellaneous
+.sass-cache/
+connect.lock
+typings/
+testem.log
+libpeerconnection.log
