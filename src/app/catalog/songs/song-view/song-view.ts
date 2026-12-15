@@ -101,7 +101,17 @@ export class SongView {
   }
 
   ngOnInit() {
-    this.songId.set(this.route.snapshot.paramMap.get('id'));
+    const id = this.route.snapshot.paramMap.get('id');
+    this.songId.set(id);
+
+    const navigatedSong = history.state?.song as Song | undefined;
+    if (navigatedSong && navigatedSong.id === id) {
+      this.song.set(navigatedSong);
+      this.likeService.checkLikedSongs([navigatedSong.id]).subscribe();
+      this.fetchArtist(navigatedSong.artistOwnerId);
+      return;
+    }
+
     this.fetchSong();
   }
 

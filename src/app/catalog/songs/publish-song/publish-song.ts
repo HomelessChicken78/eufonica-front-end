@@ -134,7 +134,7 @@ export class PublishSong {
     this.songService.publishSong(request, audio).subscribe({
       next: (song) => {
         this.isSubmitting.set(false);
-        this.router.navigate(['/songs', song.id]);
+        this.router.navigate(['/songs', song.id], { state: { song } });
       },
       error: () => {
         this.isSubmitting.set(false);
