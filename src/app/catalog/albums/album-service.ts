@@ -10,6 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { NgxMatToastService } from 'ngx-mat-toast';
 import { AlbumCreationRequest } from './models/album-creation-request';
 import { GeneralErrorResponse } from '../../core/models/general-error-response';
+import { Album } from './models/album';
 
 @Injectable({
   providedIn: 'root',
@@ -81,6 +82,21 @@ export class AlbumService {
           return throwError(() => err);
         }),
       );
+  }
+
+  findAlbum(albumId: string): Observable<Album> {
+    return this.http.get<Album>(`/albums/${albumId}`).pipe(
+      catchError((err: HttpErrorResponse) => {
+        if (err.status === 404) {
+          this.toast.error(this.translate.instant('shared.errorMessages.resourceNotFound'));
+        } else if (err.status >= 400 && err.status < 500) {
+          this.toast.error(
+            this.translate.instant('shared.errorMessages.unexpectedFetch'),
+          );
+        }
+        return throwError(() => err);
+      }),
+    );
   }
 
   create(request: AlbumCreationRequest): Observable<AlbumShort> {
