@@ -238,6 +238,7 @@ export class AlbumView {
       this.albumService.delete(id).subscribe({
         next: () => {
           this.toast.success(this.translate.instant('catalog.albums.delete.success'));
+          this.albumService.removeOwnAlbum(id);
           this.router.navigate(['/albums/me']);
         },
       });
