@@ -25,7 +25,8 @@
     @if (showDeleteButton()) {
       <mat-icon
         class="song-card-remove-button"
-        [matTooltip]="'shared.delete' | translate"
+        [class.song-card-remove-button-disabled]="isLastSongInAlbum()"
+        [matTooltip]="isLastSongInAlbum() ? ('catalog.albums.removeSongs.errorLastSong' | translate) : ('shared.delete' | translate)"
         (click)="onRemoveClick($event)"
       >delete</mat-icon>
     }

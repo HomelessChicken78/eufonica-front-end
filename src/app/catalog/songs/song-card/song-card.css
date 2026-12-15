@@ -24,3 +24,8 @@
   color: var(--mat-sys-error);
   transition: color 150ms ease;
 }
+
+.song-card-remove-button-disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}

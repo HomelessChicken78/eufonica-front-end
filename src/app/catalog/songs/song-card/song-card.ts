@@ -29,6 +29,11 @@ export class SongCard {
     () => this.auth.isAdmin() || this.isOwner() || this.album() !== null,
   );
 
+  protected readonly isLastSongInAlbum = computed(() => {
+    const album = this.album();
+    return album !== null && album.songIds.length <= 1;
+  });
+
   protected readonly artistNames = computed(() =>
     this.song().creditedArtists.map((a) => a.name).join(', '),
   );
@@ -55,6 +60,8 @@ export class SongCard {
 
   onRemoveClick(e: MouseEvent): void {
     e.stopPropagation();
+
+    if (this.isLastSongInAlbum()) return;
 
     const album = this.album();
     this.removeClicked.emit({ songId: this.song().id, albumId: album?.id });

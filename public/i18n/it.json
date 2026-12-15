@@ -93,7 +93,8 @@
         "message": "La canzone verrà rimossa da questo album.",
         "success": "Canzone rimossa dall'album.",
         "errorNotOwner": "Non hai il permesso di rimuovere canzoni da questo album.",
-        "errorUnexpected": "Errore inaspettato durante la rimozione della canzone dall'album."
+        "errorUnexpected": "Errore inaspettato durante la rimozione della canzone dall'album.",
+        "errorLastSong": "Non puoi rimuovere l'ultima canzone dell'album."
       }
     },
     "artists": {
