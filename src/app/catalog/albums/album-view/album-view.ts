@@ -7,7 +7,7 @@ import { Artist } from '../../artists/models/artist';
 import { SongService } from '../../songs/song-service';
 import { SongShort } from '../../songs/models/song-short';
 import { UuidService } from '../../../shared/utils/uuid-service';
-import { LikeService } from '../../likes/like-service';
+import { LikeService } from '../../../engagement/likes/like-service';
 import { Auth } from '../../../auth/auth';
 import { forkJoin } from 'rxjs';
 import { MatCardModule } from '@angular/material/card';

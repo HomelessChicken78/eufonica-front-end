@@ -2,7 +2,7 @@ import { Component, computed, signal } from '@angular/core';
 import { SongService } from '../song-service';
 import { SongShort } from '../models/song-short';
 import { SongCard } from '../song-card/song-card';
-import { LikeService } from '../../likes/like-service';
+import { LikeService } from '../../../engagement/likes/like-service';
 import { Auth } from '../../../auth/auth';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatButton, MatIconButton } from '@angular/material/button';

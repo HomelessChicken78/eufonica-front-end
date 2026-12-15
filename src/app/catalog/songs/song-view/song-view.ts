@@ -4,7 +4,7 @@ import { Auth } from '../../../auth/auth';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UuidService } from '../../../shared/utils/uuid-service';
 import { SongService } from '../song-service';
-import { LikeService } from '../../likes/like-service';
+import { LikeService } from '../../../engagement/likes/like-service';
 import { ArtistService } from '../../artists/artist-service';
 import { Artist } from '../../artists/models/artist';
 import { MatIcon } from '@angular/material/icon';

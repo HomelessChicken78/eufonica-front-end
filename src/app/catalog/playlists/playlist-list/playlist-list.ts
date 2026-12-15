@@ -2,7 +2,7 @@ import { Component, computed, input } from '@angular/core';
 import { PlaylistCard } from '../playlist-card/playlist-card';
 import { PlaylistShort } from '../models/playlist-short';
 import { PlaylistService } from '../playlist-service';
-import { LikeService } from '../../likes/like-service';
+import { LikeService } from '../../../engagement/likes/like-service';
 
 @Component({
   selector: 'eufonica-playlist-list',

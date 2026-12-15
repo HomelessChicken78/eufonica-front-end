@@ -2,7 +2,7 @@ import { Component, computed, signal } from '@angular/core';
 import { PlaylistService } from '../playlist-service';
 import { PlaylistShort } from '../models/playlist-short';
 import { PlaylistCard } from '../playlist-card/playlist-card';
-import { LikeService } from '../../likes/like-service';
+import { LikeService } from '../../../engagement/likes/like-service';
 import { MatDialog } from '@angular/material/dialog';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatButton } from '@angular/material/button';

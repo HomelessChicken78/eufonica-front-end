@@ -1,5 +1,5 @@
 import { Component, computed, signal } from '@angular/core';
-import { LikeService } from '../../likes/like-service';
+import { LikeService } from '../../../engagement/likes/like-service';
 import { AlbumService } from '../album-service';
 import { AlbumCard } from '../album-card/album-card';
 import { BackButton } from '../../../shared/components/back-button/back-button';

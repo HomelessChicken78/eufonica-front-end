@@ -4,8 +4,8 @@ import { HttpClient, HttpContext, HttpErrorResponse } from '@angular/common/http
 import { NgxMatToastService } from 'ngx-mat-toast';
 import { TranslateService } from '@ngx-translate/core';
 import { SKIP_ERROR_INTERCEPTOR } from '../../shared/http/http-context-tokens';
-import { SongService } from '../songs/song-service';
-import { PlaylistService } from '../playlists/playlist-service';
+import { SongService } from '../../catalog/songs/song-service';
+import { PlaylistService } from '../../catalog/playlists/playlist-service';
 import { Auth } from '../../auth/auth';
 
 @Injectable({

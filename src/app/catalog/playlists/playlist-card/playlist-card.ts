@@ -3,7 +3,7 @@ import { PlaylistShort } from '../models/playlist-short';
 import { MatIcon } from '@angular/material/icon';
 import { TranslatePipe } from '@ngx-translate/core';
 import { MatTooltip } from '@angular/material/tooltip';
-import { LikeService } from '../../likes/like-service';
+import { LikeService } from '../../../engagement/likes/like-service';
 import { Auth } from '../../../auth/auth';
 import { Router } from '@angular/router';
 

@@ -1,6 +1,6 @@
 import { Component, effect, ElementRef, ViewChild } from '@angular/core';
 import { PlayerService } from '../player-service';
-import { LikeService } from '../../catalog/likes/like-service';
+import { LikeService } from '../../engagement/likes/like-service';
 import { MatIcon } from '@angular/material/icon';
 import { Auth } from '../../auth/auth';
 import { MatSlider, MatSliderThumb } from '@angular/material/slider';

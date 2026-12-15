@@ -16,7 +16,7 @@ import { ArtistList } from '../artists/artist-list/artist-list';
 import { AlbumList } from '../albums/album-list/album-list';
 import { CatalogSection } from '../catalog-section/catalog-section';
 import { switchMap } from 'rxjs/operators';
-import { LikeService } from '../likes/like-service';
+import { LikeService } from '../../engagement/likes/like-service';
 
 @Component({
   selector: 'eufonica-app-catalog-home',

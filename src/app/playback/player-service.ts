@@ -1,7 +1,7 @@
 import { computed, effect, Injectable, signal } from '@angular/core';
 import { SongShort } from '../catalog/songs/models/song-short';
 import { PlaylistEntry } from '../catalog/playlists/models/playlist-entry';
-import { LikeService } from '../catalog/likes/like-service';
+import { LikeService } from '../engagement/likes/like-service';
 import { SongAudioService } from '../catalog/songs/song-audio-service';
 import { ListenService } from '../engagement/listens/listen-service';
 import { ArtistService } from '../catalog/artists/artist-service';

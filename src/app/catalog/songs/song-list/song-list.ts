@@ -1,6 +1,6 @@
 import { Component, computed } from '@angular/core';
 import { SongCard } from '../song-card/song-card';
-import { LikeService } from '../../likes/like-service';
+import { LikeService } from '../../../engagement/likes/like-service';
 import { SongService } from '../song-service';
 import { Auth } from '../../../auth/auth';
 import { MatDialog } from '@angular/material/dialog';
