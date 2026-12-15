@@ -14,6 +14,7 @@ import { NewArtistForm } from './moderation/artist-requests/new-artist-form/new-
 import { ExistingArtistForm } from './moderation/artist-requests/existing-artist-form/existing-artist-form';
 import { MyAlbums } from './catalog/albums/my-albums/my-albums';
 import { PublishAlbum } from './catalog/albums/publish-album/publish-album';
+import { AlbumView } from './catalog/albums/album-view/album-view';
 
 export const routes: Routes = [
   { path: '', component: CatalogHome },
@@ -26,6 +27,7 @@ export const routes: Routes = [
   { path: 'playlist/me', component: MyPlaylists },
   { path: 'albums/me', component: MyAlbums },
   { path: 'albums/publish', component: PublishAlbum },
+  { path: 'albums/:id', component: AlbumView },
   { path: 'artists/requests/me', component: MyArtistRequests },
   { path: 'artists/requests', component: ArtistRequestsList },
   { path: 'artists/requests/send/new', component: NewArtistForm },
