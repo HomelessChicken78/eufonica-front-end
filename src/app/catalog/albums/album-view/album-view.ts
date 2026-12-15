@@ -23,6 +23,11 @@ import {
   AddSongsToAlbumModalData,
 } from '../add-songs-to-album-modal/add-songs-to-album-modal';
 import { AddCard } from '../../../shared/components/add-card/add-card';
+import {
+  ConfirmActionModal,
+  ConfirmActionData,
+} from '../../../shared/components/confirm-delete-modal/confirm-action-modal';
+import { NgxMatToastService } from 'ngx-mat-toast';
 
 @Component({
   selector: 'eufonica-album-view',
@@ -76,6 +81,8 @@ export class AlbumView {
     private router: Router,
     private route: ActivatedRoute,
     private dialog: MatDialog,
+    private translate: TranslateService,
+    private toast: NgxMatToastService,
   ) {}
 
   private fetchAlbum(): void {
@@ -165,5 +172,30 @@ export class AlbumView {
   }
 
   onRemoveSongClick(event: { songId: string; albumId?: string }): void {
+    const albumId = event.albumId;
+    if (!albumId) return;
+
+    const dialogRef = this.dialog.open<ConfirmActionModal, ConfirmActionData, boolean>(
+      ConfirmActionModal,
+      {
+        data: {
+          title: this.translate.instant('catalog.albums.removeSongs.title'),
+          message: this.translate.instant('catalog.albums.removeSongs.message'),
+        },
+      },
+    );
+
+    dialogRef.afterClosed().subscribe((confirmed) => {
+      (document.activeElement as HTMLElement | null)?.blur();
+
+      if (!confirmed) return;
+
+      this.albumService.removeSongFromAlbum(albumId, event.songId).subscribe({
+        next: () => {
+          this.toast.success(this.translate.instant('catalog.albums.removeSongs.success'));
+          this.fetchAlbum();
+        },
+      });
+    });
   }
 }

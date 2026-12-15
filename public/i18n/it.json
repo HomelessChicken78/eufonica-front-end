@@ -89,6 +89,9 @@
         "errorNotOwner": "Non hai il permesso di aggiungere canzoni a questo album."
       },
       "removeSongs": {
+        "title": "Rimuovere la canzone dall'album?",
+        "message": "La canzone verrà rimossa da questo album.",
+        "success": "Canzone rimossa dall'album.",
         "errorNotOwner": "Non hai il permesso di rimuovere canzoni da questo album.",
         "errorUnexpected": "Errore inaspettato durante la rimozione della canzone dall'album."
       }
