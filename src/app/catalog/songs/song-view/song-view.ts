@@ -22,6 +22,9 @@ import {
   ConfirmActionModal,
   ConfirmActionData,
 } from '../../../shared/components/confirm-delete-modal/confirm-action-modal';
+import { HttpErrorResponse } from '@angular/common/http';
+import { SongDeletionCascadeResponse } from '../models/song-deletion-cascade-response';
+import { AlbumRef } from '../../albums/models/album-ref';
 
 @Component({
   selector: 'eufonica-song-view',
@@ -148,12 +151,45 @@ export class SongView {
 
       if (!confirmed) return;
 
-      this.songService.delete(s.id).subscribe({
-        next: () => {
-          this.toast.success(this.translate.instant('catalog.songs.delete.success'));
-          this.router.navigate(['/']);
+      this.deleteSong(s.id, false);
+    });
+  }
+
+  private deleteSong(songId: string, confirmCascade: boolean): void {
+    this.songService.delete(songId, confirmCascade).subscribe({
+      next: () => {
+        this.toast.success(this.translate.instant('catalog.songs.delete.success'));
+        this.router.navigate(['/']);
+      },
+      error: (err: HttpErrorResponse) => {
+        const body: SongDeletionCascadeResponse | undefined = err.error;
+        if (err.status !== 409 || body?.reason !== 'ALBUM_EMPTY_AFTER_SONG_DELETION') return;
+
+        this.confirmCascadeDelete(songId, body.albumsAtRisk);
+      },
+    });
+  }
+
+  private confirmCascadeDelete(songId: string, albumsAtRisk: AlbumRef[]): void {
+    const albumNames = albumsAtRisk.map((a) => a.name).join(', ');
+
+    const dialogRef = this.dialog.open<ConfirmActionModal, ConfirmActionData, boolean>(
+      ConfirmActionModal,
+      {
+        data: {
+          title: this.translate.instant('catalog.songs.delete.cascade.title'),
+          message: this.translate.instant('catalog.songs.delete.cascade.message', { albumNames }),
+          confirmLabel: this.translate.instant('catalog.songs.delete.cascade.confirmLabel'),
         },
-      });
+      },
+    );
+
+    dialogRef.afterClosed().subscribe((confirmed) => {
+      (document.activeElement as HTMLElement | null)?.blur();
+
+      if (!confirmed) return;
+
+      this.deleteSong(songId, true);
     });
   }
 }

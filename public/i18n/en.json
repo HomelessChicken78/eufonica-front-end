@@ -57,7 +57,12 @@
         "message": "This action is permanent and irreversible.",
         "success": "Song deleted.",
         "errorNotOwner": "You are not allowed to delete this song.",
-        "errorNotFound": "This song no longer exists."
+        "errorNotFound": "This song no longer exists.",
+        "cascade": {
+          "title": "Warning: this will also delete albums",
+          "message": "This song is the last one left in the following albums, which will be deleted along with it: {{albumNames}}. This action cannot be undone.",
+          "confirmLabel": "Delete anyway"
+        }
       }
     },
     "albums": {
