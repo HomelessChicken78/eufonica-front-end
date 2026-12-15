@@ -1,1 +1,29 @@
-<p>listen-history works!</p>
+<eufonica-back-button></eufonica-back-button>
+
+<div class="card-list-own">
+  @if (!isLoading$() && listens$().length === 0) {
+    <p class="empty-state">{{ 'engagement.listens.empty' | translate }}</p>
+  }
+
+  @for (listen of listens$(); track $index) {
+    <eufonica-listen-card></eufonica-listen-card>
+  }
+</div>
+
+@if (hasMorePages()) {
+  <button
+    mat-stroked-button
+    class="load-more-button"
+    (click)="loadMore()"
+    [disabled]="isLoading$()"
+  >
+    @if (isLoading$()) {
+      <mat-progress-spinner mode="indeterminate" diameter="18"></mat-progress-spinner>
+    } @else {
+      <ng-container>
+        <mat-icon>expand_more</mat-icon>
+        {{ 'shared.loadMore' | translate }}
+      </ng-container>
+    }
+  </button>
+}

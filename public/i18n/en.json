@@ -163,7 +163,8 @@
   "engagement": {
     "listens": {
       "singular": "Listen",
-      "plural": "Listens"
+      "plural": "Listens",
+      "empty": "You didn't listen to any song yet."
     },
     "likes": {
       "singular": "Like",
