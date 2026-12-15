@@ -87,6 +87,10 @@
         "modalTitle": "Add songs to the album",
         "confirmButton": "Add ({{count}})",
         "errorNotOwner": "You are not allowed to add songs to this album."
+      },
+      "removeSongs": {
+        "errorNotOwner": "You are not allowed to remove songs from this album.",
+        "errorUnexpected": "Unexpected error while removing the song from the album."
       }
     },
     "artists": {
