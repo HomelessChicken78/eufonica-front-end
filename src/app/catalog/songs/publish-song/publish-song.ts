@@ -134,7 +134,9 @@ export class PublishSong {
     this.songService.publishSong(request, audio).subscribe({
       next: (song) => {
         this.isSubmitting.set(false);
-        this.router.navigate(['/songs', song.id], { state: { song } });
+
+        const ownArtist = this.auth.affiliatedArtist();
+        this.router.navigate(['/songs', song.id], { state: { song, ownArtist } });
       },
       error: () => {
         this.isSubmitting.set(false);

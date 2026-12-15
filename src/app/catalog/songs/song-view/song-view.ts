@@ -6,7 +6,7 @@ import { UuidService } from '../../../shared/utils/uuid-service';
 import { SongService } from '../song-service';
 import { LikeService } from '../../../engagement/likes/like-service';
 import { ArtistService } from '../../artists/artist-service';
-import { Artist } from '../../artists/models/artist';
+import { ArtistShort } from '../../artists/models/artist-short';
 import { MatIcon } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatTooltip } from '@angular/material/tooltip';
@@ -39,7 +39,9 @@ export class SongView {
   private readonly song = signal<Song | null>(null);
   protected readonly song$ = this.song.asReadonly();
 
-  private readonly artist = signal<Artist | null>(null);
+  // ArtistShort (not Artist) since the router-state fast path only has id+name available
+  // (see ngOnInit) - Artist's extra fields aren't used by the template anyway.
+  private readonly artist = signal<ArtistShort | null>(null);
   protected readonly artist$ = this.artist.asReadonly();
 
   private readonly isLoading = signal(false);
@@ -111,7 +113,13 @@ export class SongView {
     if (navigatedSong && navigatedSong.id === id) {
       this.song.set(navigatedSong);
       this.likeService.checkLikedSongs([navigatedSong.id]).subscribe();
-      this.fetchArtist(navigatedSong.artistOwnerId);
+
+      const ownArtist = history.state?.ownArtist as ArtistShort | undefined;
+      if (ownArtist) {
+        this.artist.set(ownArtist);
+      } else {
+        this.fetchArtist(navigatedSong.artistOwnerId);
+      }
       return;
     }
 
