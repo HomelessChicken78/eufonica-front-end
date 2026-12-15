@@ -5,6 +5,13 @@
       <div class="album-header-title">
         <h1>{{ album.name }}</h1>
       </div>
+      @if (isOwner()) {
+        <mat-icon
+          class="album-view-delete-button"
+          [matTooltip]="'shared.delete' | translate"
+          (click)="onDeleteAlbumClick()"
+        >delete</mat-icon>
+      }
     </div>
     <div class="album-meta">
       @if (artistNames()) {

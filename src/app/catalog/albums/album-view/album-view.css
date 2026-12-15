@@ -35,6 +35,12 @@
   position: relative;
 }
 
+.album-view-delete-button {
+  cursor: pointer;
+  color: var(--mat-sys-error);
+  transition: color 150ms ease;
+}
+
 .album-view-loading {
   display: flex;
   justify-content: center;

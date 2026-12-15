@@ -18,6 +18,8 @@ import { BackButton } from '../../../shared/components/back-button/back-button';
 import { SongCard } from '../../songs/song-card/song-card';
 import { parseIsoDate } from '../../../shared/utils/date.util';
 import { MatDialog } from '@angular/material/dialog';
+import { MatIcon } from '@angular/material/icon';
+import { MatTooltip } from '@angular/material/tooltip';
 import {
   AddSongsToAlbumModal,
   AddSongsToAlbumModalData,
@@ -39,6 +41,8 @@ import { NgxMatToastService } from 'ngx-mat-toast';
     BackButton,
     SongCard,
     AddCard,
+    MatIcon,
+    MatTooltip,
   ],
   templateUrl: './album-view.html',
   styleUrl: './album-view.css',
@@ -207,6 +211,34 @@ export class AlbumView {
               ? { ...current, songIds: current.songIds.filter((id) => id !== event.songId) }
               : current,
           );
+        },
+      });
+    });
+  }
+
+  onDeleteAlbumClick(): void {
+    const id = this.albumId();
+    if (!id) return;
+
+    const dialogRef = this.dialog.open<ConfirmActionModal, ConfirmActionData, boolean>(
+      ConfirmActionModal,
+      {
+        data: {
+          title: this.translate.instant('catalog.albums.delete.title'),
+          message: this.translate.instant('catalog.albums.delete.message'),
+        },
+      },
+    );
+
+    dialogRef.afterClosed().subscribe((confirmed) => {
+      (document.activeElement as HTMLElement | null)?.blur();
+
+      if (!confirmed) return;
+
+      this.albumService.delete(id).subscribe({
+        next: () => {
+          this.toast.success(this.translate.instant('catalog.albums.delete.success'));
+          this.router.navigate(['/albums/me']);
         },
       });
     });
