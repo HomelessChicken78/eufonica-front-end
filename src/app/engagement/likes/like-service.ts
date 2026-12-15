@@ -58,7 +58,7 @@ export class LikeService {
           this.likedSongIds.set(updated);
         }),
         catchError((err: HttpErrorResponse) => {
-          this.toast.error(this.translate.instant('catalog.errorMessages.failedLike'));
+          this.toast.error(this.translate.instant('engagement.likes.errorMessages.failedLike'));
           return throwError(() => err);
         }),
       );
@@ -77,7 +77,7 @@ export class LikeService {
           this.likedSongIds.set(updated);
         }),
         catchError((err: HttpErrorResponse) => {
-          this.toast.error(this.translate.instant('catalog.errorMessages.failedUnlike'));
+          this.toast.error(this.translate.instant('engagement.likes.errorMessages.failedUnlike'));
           return throwError(() => err);
         }),
       );
@@ -114,7 +114,7 @@ export class LikeService {
           this.likedPlaylistIds.set(updated);
         }),
         catchError((err: HttpErrorResponse) => {
-          this.toast.error(this.translate.instant('catalog.errorMessages.failedLike'));
+          this.toast.error(this.translate.instant('engagement.likes.errorMessages.failedLike'));
           return throwError(() => err);
         }),
       );
@@ -133,7 +133,7 @@ export class LikeService {
           this.likedPlaylistIds.set(updated);
         }),
         catchError((err: HttpErrorResponse) => {
-          this.toast.error(this.translate.instant('catalog.errorMessages.failedUnlike'));
+          this.toast.error(this.translate.instant('engagement.likes.errorMessages.failedUnlike'));
           return throwError(() => err);
         }),
       );

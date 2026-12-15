@@ -10,12 +10,12 @@
     <span class="catalog-stat">{{ song().durationSec }}s</span>
     <span class="catalog-stat">{{ song().amountListens }}
       <mat-icon
-        [matTooltip]="song().amountListens === 1 ? ('catalog.listens.singular' | translate) : ('catalog.listens.plural' | translate)"
+        [matTooltip]="song().amountListens === 1 ? ('engagement.listens.singular' | translate) : ('engagement.listens.plural' | translate)"
       >headphones</mat-icon>
     </span>
     <span class="catalog-stat">{{ song().amountLikes }}
       <mat-icon
-        [matTooltip]="song().amountLikes === 1 ? ('catalog.likes.singular' | translate) : ('catalog.likes.plural' | translate)"
+        [matTooltip]="song().amountLikes === 1 ? ('engagement.likes.singular' | translate) : ('engagement.likes.plural' | translate)"
         [style.color]="isLiked() ? 'red' : null" style="cursor: pointer;"
         [style.cursor]="auth.isLoggedIn() ? 'pointer' : 'default'"
         [style.opacity]="auth.isLoggedIn() ? 1 : 0.5"

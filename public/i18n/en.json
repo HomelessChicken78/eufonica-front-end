@@ -153,23 +153,25 @@
         "errorNotOwner": "You are not allowed to edit this playlist."
       }
     },
-    "listens": {
-      "singular": "Listen",
-      "plural": "Listens"
-    },
     "entries": {
       "singular": "Entry",
       "plural": "Entries",
       "notAvailable": "Entry no longer available",
       "remove": "Remove from playlist"
+    }
+  },
+  "engagement": {
+    "listens": {
+      "singular": "Listen",
+      "plural": "Listens"
     },
     "likes": {
       "singular": "Like",
-      "plural": "Likes"
-    },
-    "errorMessages": {
-      "failedLike": "Failed to like due to unknown reason.",
-      "failedUnlike": "Failed to remove like due to unknown reason."
+      "plural": "Likes",
+      "errorMessages": {
+        "failedLike": "Failed to like due to unknown reason.",
+        "failedUnlike": "Failed to remove like due to unknown reason."
+      }
     }
   },
   "shared": {

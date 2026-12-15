@@ -154,23 +154,25 @@
         "errorNotOwner": "Non hai il permesso di modificare questa playlist."
       }
     },
-    "listens": {
-      "singular": "Ascolto",
-      "plural": "Ascolti"
-    },
     "entries": {
       "singular": "Brano",
       "plural": "Brani",
       "notAvailable": "Brano non più disponibile",
       "remove": "Rimuovi dalla playlist"
+    }
+  },
+  "engagement": {
+    "listens": {
+      "singular": "Ascolto",
+      "plural": "Ascolti"
     },
     "likes": {
       "singular": "Like",
-      "plural": "Like"
-    },
-    "errorMessages": {
-      "failedLike": "Impossibile mettere 'Mi Piace' per un motivo sconosciuto.",
-      "failedUnlike": "Impossibile rimuovere il 'Mi Piace' per un motivo sconosciuto."
+      "plural": "Like",
+      "errorMessages": {
+        "failedLike": "Impossibile mettere 'Mi Piace' per un motivo sconosciuto.",
+        "failedUnlike": "Impossibile rimuovere il 'Mi Piace' per un motivo sconosciuto."
+      }
     }
   },
   "shared": {
