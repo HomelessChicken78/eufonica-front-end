@@ -18,3 +18,10 @@
   outline: 2px solid var(--mat-sys-secondary);
   outline-offset: 2px;
 }
+
+.album-card-delete-button {
+  cursor: pointer;
+  color: var(--mat-sys-error);
+  transition: color 150ms ease;
+  flex: 0 0 auto;
+}

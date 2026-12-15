@@ -5,4 +5,11 @@
       <div class="catalog-card-subtitle">{{ artistNames() }}</div>
     }
   </div>
+  @if (isOwner()) {
+    <mat-icon
+      class="album-card-delete-button"
+      [matTooltip]="'shared.delete' | translate"
+      (click)="onDeleteClick($event)"
+    >delete</mat-icon>
+  }
 </div>
