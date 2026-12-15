@@ -3,7 +3,7 @@
     <eufonica-song-card
       [song]="song"
       [isLiked]="likeService.isSongLiked(song.id)"
-      [isOwner]="isOwner(song.artistOwnerId)"
+      [isOwner]="false"
       (removeClicked)="onRemoveClick($event)"
     ></eufonica-song-card>
   }

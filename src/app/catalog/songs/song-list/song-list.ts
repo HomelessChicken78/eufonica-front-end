@@ -29,10 +29,6 @@ export class SongList {
 
   songs = computed(() => this.songService.songResults$()?.content ?? []);
 
-  isOwner(artistOwnerId: string): boolean {
-    return this.auth.affiliatedArtist()?.id === artistOwnerId;
-  }
-
   onRemoveClick(event: { songId: string }): void {
     const dialogRef = this.dialog.open<ConfirmActionModal, ConfirmActionData, boolean>(
       ConfirmActionModal,
