@@ -18,6 +18,12 @@ import { DatePipe } from '@angular/common';
 import { BackButton } from '../../../shared/components/back-button/back-button';
 import { SongCard } from '../../songs/song-card/song-card';
 import { parseIsoDate } from '../../../shared/utils/date.util';
+import { MatDialog } from '@angular/material/dialog';
+import {
+  AddSongsToAlbumModal,
+  AddSongsToAlbumModalData,
+} from '../add-songs-to-album-modal/add-songs-to-album-modal';
+import { AddCard } from '../../../shared/components/add-card/add-card';
 
 @Component({
   selector: 'eufonica-album-view',
@@ -29,6 +35,7 @@ import { parseIsoDate } from '../../../shared/utils/date.util';
     DatePipe,
     BackButton,
     SongCard,
+    AddCard,
   ],
   templateUrl: './album-view.html',
   styleUrl: './album-view.css',
@@ -53,6 +60,12 @@ export class AlbumView {
     this.artists().map((a) => a.name).join(', '),
   );
 
+  protected readonly isOwner = computed(() => {
+    const ownArtistId = this.auth.affiliatedArtist()?.id;
+    const album = this.album();
+    return !!ownArtistId && !!album && album.artistIds.includes(ownArtistId);
+  });
+
   protected readonly parseIsoDate = parseIsoDate;
 
   constructor(
@@ -64,6 +77,7 @@ export class AlbumView {
     protected likeService: LikeService,
     private router: Router,
     private route: ActivatedRoute,
+    private dialog: MatDialog,
   ) {}
 
   private fetchAlbum(): void {
@@ -118,5 +132,24 @@ export class AlbumView {
           : song,
       ),
     );
+  }
+
+  onAddSongsClick(): void {
+    const album = this.album();
+    if (!album) return;
+
+    const dialogRef = this.dialog.open<
+      AddSongsToAlbumModal,
+      AddSongsToAlbumModalData,
+      string[] | undefined
+    >(AddSongsToAlbumModal, {
+      data: { artistIds: album.artistIds },
+    });
+
+    dialogRef.afterClosed().subscribe((songIds) => {
+      (document.activeElement as HTMLElement | null)?.blur();
+
+      console.log("Closed");
+    });
   }
 }

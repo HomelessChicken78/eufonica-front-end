@@ -24,6 +24,13 @@
         (likeToggled)="onLikeToggled($event)"
       ></eufonica-song-card>
     }
+
+    @if (isOwner()) {
+      <eufonica-add-card
+        [text]="'catalog.albums.addSongs.name' | translate"
+        (cardClicked)="onAddSongsClick()"
+      ></eufonica-add-card>
+    }
   </div>
 } @else if (isLoading$()) {
   <div class="album-view-loading">

@@ -81,6 +81,10 @@
         "errorMissingCommonCreditedArtist": "There must be at least one artist credited on every song of the album.",
         "errorAtLeastOneSong": "You must select at least one song.",
         "errorUnexpected": "Unexpected error while creating the album."
+      },
+      "addSongs": {
+        "name": "Add a song",
+        "errorNotOwner": "You are not allowed to add songs to this album."
       }
     },
     "artists": {

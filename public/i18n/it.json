@@ -81,6 +81,10 @@
         "errorMissingCommonCreditedArtist": "Deve esserci almeno un artista accreditato su tutte le canzoni dell'album.",
         "errorAtLeastOneSong": "Devi selezionare almeno una canzone.",
         "errorUnexpected": "Errore inaspettato durante la creazione dell'album."
+      },
+      "addSongs": {
+        "name": "Aggiungi un brano",
+        "errorNotOwner": "Non hai il permesso di aggiungere canzoni a questo album."
       }
     },
     "artists": {
