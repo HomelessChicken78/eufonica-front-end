@@ -1,1 +1,32 @@
-<p>album-view works!</p>
+@if (album$(); as album) {
+  <div class="album-header">
+    <eufonica-back-button></eufonica-back-button>
+    <div class="album-header-first-row">
+      <div class="album-header-title">
+        <h1>{{ album.name }}</h1>
+      </div>
+    </div>
+    <div class="album-meta">
+      @if (artistNames()) {
+        <span>{{ artistNames() }}</span>
+      }
+      <span>{{ parseIsoDate(album.originalReleaseDate) | date: 'longDate' }}</span>
+      <span>{{ songs$().length }} {{ 'catalog.songs.plural' | translate }}</span>
+    </div>
+  </div>
+
+  <div class="song-list">
+    @for (song of songs$(); track song.id) {
+      <eufonica-song-card
+        [song]="song"
+        [isLiked]="likeService.isSongLiked(song.id)"
+        [isOwner]="false"
+        (likeToggled)="onLikeToggled($event)"
+      ></eufonica-song-card>
+    }
+  </div>
+} @else if (isLoading$()) {
+  <div class="album-view-loading">
+    <mat-progress-spinner mode="indeterminate" diameter="32"></mat-progress-spinner>
+  </div>
+}

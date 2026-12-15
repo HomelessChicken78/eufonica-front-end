@@ -1,9 +1,122 @@
-import { Component } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Album } from '../models/album';
+import { AlbumService } from '../album-service';
+import { ArtistService } from '../../artists/artist-service';
+import { Artist } from '../../artists/models/artist';
+import { SongService } from '../../songs/song-service';
+import { SongShort } from '../../songs/models/song-short';
+import { UuidService } from '../../../shared/utils/uuid-service';
+import { LikeService } from '../../likes/like-service';
+import { Auth } from '../../../auth/auth';
+import { forkJoin } from 'rxjs';
+import { MatIcon } from '@angular/material/icon';
+import { MatCardModule } from '@angular/material/card';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
+import { TranslatePipe } from '@ngx-translate/core';
+import { DatePipe } from '@angular/common';
+import { BackButton } from '../../../shared/components/back-button/back-button';
+import { SongCard } from '../../songs/song-card/song-card';
+import { parseIsoDate } from '../../../shared/utils/date.util';
 
 @Component({
   selector: 'eufonica-album-view',
-  imports: [],
+  imports: [
+    MatIcon,
+    MatCardModule,
+    MatProgressSpinner,
+    TranslatePipe,
+    DatePipe,
+    BackButton,
+    SongCard,
+  ],
   templateUrl: './album-view.html',
   styleUrl: './album-view.css',
 })
-export class AlbumView {}
+export class AlbumView {
+  private readonly albumId = signal<string | null>(null);
+  protected readonly albumId$ = this.albumId.asReadonly();
+
+  private readonly album = signal<Album | null>(null);
+  protected readonly album$ = this.album.asReadonly();
+
+  private readonly artists = signal<Artist[]>([]);
+  protected readonly artists$ = this.artists.asReadonly();
+
+  private readonly songs = signal<SongShort[]>([]);
+  protected readonly songs$ = this.songs.asReadonly();
+
+  private readonly isLoading = signal(false);
+  protected readonly isLoading$ = this.isLoading.asReadonly();
+
+  protected readonly artistNames = computed(() =>
+    this.artists().map((a) => a.name).join(', '),
+  );
+
+  protected readonly parseIsoDate = parseIsoDate;
+
+  constructor(
+    private uuidService: UuidService,
+    protected auth: Auth,
+    private albumService: AlbumService,
+    private artistService: ArtistService,
+    private songService: SongService,
+    protected likeService: LikeService,
+    private router: Router,
+    private route: ActivatedRoute,
+  ) {}
+
+  private fetchAlbum(): void {
+    const id = this.albumId();
+    if (!id) return;
+
+    if (!this.uuidService.isValid(id)) {
+      this.router.navigate(['/not-found']);
+      return;
+    }
+
+    this.isLoading.set(true);
+    this.albumService.findAlbum(id).subscribe({
+      next: (result) => {
+        this.album.set(result);
+        this.fetchArtistsAndSongs(result);
+      },
+      error: () => {
+        this.isLoading.set(false);
+      },
+    });
+  }
+
+  private fetchArtistsAndSongs(album: Album): void {
+    const artists = forkJoin(album.artistIds.map((id) => this.artistService.getArtistById(id)));
+    const songs = forkJoin(album.songIds.map((id) => this.songService.findSong(id)));
+
+    forkJoin([artists, songs]).subscribe({
+      next: ([artists, songs]) => {
+        this.artists.set(artists);
+        this.songs.set(songs.map((song) => this.songService.toShort(song)));
+        this.isLoading.set(false);
+
+        if (songs.length > 0) this.likeService.checkLikedSongs(songs.map((s) => s.id)).subscribe();
+      },
+      error: () => {
+        this.isLoading.set(false);
+      },
+    });
+  }
+
+  ngOnInit() {
+    this.albumId.set(this.route.snapshot.paramMap.get('id'));
+    this.fetchAlbum();
+  }
+
+  onLikeToggled(event: { songId: string; delta: number }): void {
+    this.songs.update((current) =>
+      current.map((song) =>
+        song.id === event.songId
+          ? { ...song, amountLikes: song.amountLikes + event.delta }
+          : song,
+      ),
+    );
+  }
+}
