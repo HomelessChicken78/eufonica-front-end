@@ -10,7 +10,6 @@ import { UuidService } from '../../../shared/utils/uuid-service';
 import { LikeService } from '../../likes/like-service';
 import { Auth } from '../../../auth/auth';
 import { forkJoin } from 'rxjs';
-import { MatIcon } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -28,7 +27,6 @@ import { AddCard } from '../../../shared/components/add-card/add-card';
 @Component({
   selector: 'eufonica-album-view',
   imports: [
-    MatIcon,
     MatCardModule,
     MatProgressSpinner,
     TranslatePipe,
