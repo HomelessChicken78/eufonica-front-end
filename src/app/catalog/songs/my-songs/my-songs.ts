@@ -124,7 +124,7 @@ export class MySongs {
 
   loadMore(): void {
     if (!this.hasMorePages()) return;
-    this.fetchPage(this.currentPage() + 1, true, this.searchValue);
+    this.fetchPage(this.currentPage() + 1, true, this.searchValue).subscribe();
   }
 
   onPublishClick() {
