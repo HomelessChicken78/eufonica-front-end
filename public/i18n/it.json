@@ -97,6 +97,9 @@
         "errorLastSong": "Non puoi rimuovere l'ultima canzone dell'album."
       },
       "delete": {
+        "title": "Eliminare l'album?",
+        "message": "L'album e tutte le sue canzoni verranno rimossi. Questa azione non può essere annullata.",
+        "success": "Album eliminato.",
         "errorNotOwner": "Non hai il permesso di eliminare questo album.",
         "errorUnexpected": "Errore inaspettato durante l'eliminazione dell'album."
       }

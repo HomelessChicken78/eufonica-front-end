@@ -97,6 +97,9 @@
         "errorLastSong": "You can't remove the last song of the album."
       },
       "delete": {
+        "title": "Delete the album?",
+        "message": "The album and all its songs will be removed. This action cannot be undone.",
+        "success": "Album deleted.",
         "errorNotOwner": "You are not allowed to delete this album.",
         "errorUnexpected": "Unexpected error while deleting the album."
       }
