@@ -135,8 +135,13 @@ export class PublishSong {
       next: (song) => {
         this.isSubmitting.set(false);
 
+        // SongResponseDTO (the POST /songs response) doesn't carry creditedArtistsIds either
+        // (see SongMapper on the backend), so song-view can't resolve the credited artists'
+        // names from the response alone. They're already known client-side (selected in this
+        // form), so pass them along the same way ownArtist is passed.
         const ownArtist = this.auth.affiliatedArtist();
-        this.router.navigate(['/songs', song.id], { state: { song, ownArtist } });
+        const creditedArtists = this.selectedCreditedArtists();
+        this.router.navigate(['/songs', song.id], { state: { song, ownArtist, creditedArtists } });
       },
       error: () => {
         this.isSubmitting.set(false);

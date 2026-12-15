@@ -7,6 +7,7 @@ import { SongService } from '../song-service';
 import { LikeService } from '../../../engagement/likes/like-service';
 import { ArtistService } from '../../artists/artist-service';
 import { ArtistShort } from '../../artists/models/artist-short';
+import { forkJoin } from 'rxjs';
 import { MatIcon } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { MatTooltip } from '@angular/material/tooltip';
@@ -39,10 +40,11 @@ export class SongView {
   private readonly song = signal<Song | null>(null);
   protected readonly song$ = this.song.asReadonly();
 
-  // ArtistShort (not Artist) since the router-state fast path only has id+name available
-  // (see ngOnInit) - Artist's extra fields aren't used by the template anyway.
   private readonly artist = signal<ArtistShort | null>(null);
   protected readonly artist$ = this.artist.asReadonly();
+
+  private readonly creditedArtists = signal<ArtistShort[]>([]);
+  protected readonly creditedArtists$ = this.creditedArtists.asReadonly();
 
   private readonly isLoading = signal(false);
   protected readonly isLoading$ = this.isLoading.asReadonly();
@@ -60,6 +62,12 @@ export class SongView {
 
   protected readonly parseIsoDate = parseIsoDate;
   protected readonly formatDuration = formatDuration;
+
+  protected readonly creditedArtistsNames = computed(() =>
+    this.creditedArtists()
+      .map((a) => a.name)
+      .join(', '),
+  );
 
   constructor(
     private uuidService: UuidService,
@@ -90,6 +98,7 @@ export class SongView {
         this.isLoading.set(false);
         this.likeService.checkLikedSongs([result.id]).subscribe();
         this.fetchArtist(result.artistOwnerId);
+        this.fetchCreditedArtists(result.creditedArtistsIds, result.artistOwnerId);
       },
       error: () => {
         this.isLoading.set(false);
@@ -102,6 +111,18 @@ export class SongView {
       next: (result) => {
         this.artist.set(result);
       },
+    });
+  }
+
+  private fetchCreditedArtists(creditedArtistsIds: Set<string> | undefined, ownArtistId: string) {
+    const ids = [...(creditedArtistsIds ?? [])].filter((id) => id !== ownArtistId);
+    if (ids.length === 0) {
+      this.creditedArtists.set([]);
+      return;
+    }
+
+    forkJoin(ids.map((id) => this.artistService.getArtistById(id))).subscribe({
+      next: (artists) => this.creditedArtists.set(artists),
     });
   }
 
@@ -120,6 +141,10 @@ export class SongView {
       } else {
         this.fetchArtist(navigatedSong.artistOwnerId);
       }
+
+      const creditedArtists = history.state?.creditedArtists as ArtistShort[] | undefined;
+      this.creditedArtists.set(creditedArtists ?? []);
+
       return;
     }
 

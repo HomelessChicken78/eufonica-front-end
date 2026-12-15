@@ -21,7 +21,7 @@
           @if (artist$(); as artist) {
             <div class="artist-badge">
               <mat-icon>mic</mat-icon>
-              {{ artist.name }}
+              {{ artist.name }}@if (creditedArtistsNames()) { feat {{ creditedArtistsNames() }} }
             </div>
           }
           <eufonica-play-song-button [song]="songShort()!" />
