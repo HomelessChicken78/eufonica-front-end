@@ -61,6 +61,7 @@ export class AlbumService {
     filters: AlbumSearchFilters,
     pageSize = 10,
     pageNumber = 1,
+    append = false,
   ): Observable<PageResponse<AlbumShort>> {
     const params = toHttpParams(filters).set('pageSize', pageSize).set('pageNumber', pageNumber);
     return this.http
@@ -71,7 +72,10 @@ export class AlbumService {
       .pipe(
         tap((result) => {
           const current = this.ownAlbumResults();
-          if (pageNumber === 1 && current) {
+
+          if (append && current) {
+            this.ownAlbumResults.set({ ...result, content: [...current.content, ...result.content] });
+          } else if (pageNumber === 1 && current) {
             const fetchedIds = new Set(result.content.map((a) => a.id));
             const missingLocal = current.content.filter((a) => !fetchedIds.has(a.id));
             this.ownAlbumResults.set({ ...result, content: [...missingLocal, ...result.content] });

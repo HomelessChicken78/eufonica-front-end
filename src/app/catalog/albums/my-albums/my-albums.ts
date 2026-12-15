@@ -1,7 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { LikeService } from '../../likes/like-service';
 import { AlbumService } from '../album-service';
-import { AlbumShort } from '../models/album-short';
 import { AlbumCard } from '../album-card/album-card';
 import { BackButton } from '../../../shared/components/back-button/back-button';
 import { MatButton } from '@angular/material/button';
@@ -24,8 +23,9 @@ import { NgxMatToastService } from 'ngx-mat-toast';
   styleUrl: './my-albums.css',
 })
 export class MyAlbums {
-  private readonly ownedAlbums = signal<AlbumShort[]>([]);
-  protected readonly ownedAlbums$ = this.ownedAlbums.asReadonly();
+  protected readonly ownedAlbums$ = computed(
+    () => this.albumService.ownAlbumResults$()?.content ?? [],
+  );
 
   private readonly isLoading = signal<boolean>(false);
   protected readonly isLoading$ = this.isLoading.asReadonly();
@@ -46,12 +46,11 @@ export class MyAlbums {
 
   private fetchPage(pageNumber: number, append: boolean): void {
     this.isLoading.set(true);
-    this.albumService.searchOwn({}, undefined, undefined).subscribe({
+    this.albumService.searchOwn({}, undefined, pageNumber, append).subscribe({
       next: (result) => {
         this.currentPage.set(result.currentPage);
         this.totalPages.set(result.totalPages);
         this.isLoading.set(false);
-        this.ownedAlbums.update((prev) => (append ? [...prev, ...result.content] : result.content));
       },
       error: () => {
         this.isLoading.set(false);
@@ -91,7 +90,7 @@ export class MyAlbums {
       this.albumService.delete(albumId).subscribe({
         next: () => {
           this.toast.success(this.translate.instant('catalog.albums.delete.success'));
-          this.ownedAlbums.update((current) => current.filter((album) => album.id !== albumId));
+          this.albumService.removeOwnAlbum(albumId);
         },
       });
     });
