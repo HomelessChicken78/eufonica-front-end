@@ -8,6 +8,7 @@ import { Auth } from '../../../auth/auth';
 import { PlayerService } from '../../../playback/player-service';
 import { PlaySongButton } from '../play-song-button/play-song-button';
 import { Router } from '@angular/router';
+import { Album } from '../../albums/models/album';
 
 @Component({
   selector: 'eufonica-song-card',
@@ -19,9 +20,14 @@ export class SongCard {
   song = input.required<SongShort>();
   isLiked = input.required<boolean>();
   isOwner = input(false);
+  album = input<Album | null>(null);
 
   likeToggled = output<{ songId: string; delta: number }>();
-  removeClicked = output<string>();
+  removeClicked = output<{ songId: string; albumId?: string }>();
+
+  protected readonly showDeleteButton = computed(
+    () => this.auth.isAdmin() || this.isOwner() || this.album() !== null,
+  );
 
   protected readonly artistNames = computed(() =>
     this.song().creditedArtists.map((a) => a.name).join(', '),
@@ -49,6 +55,8 @@ export class SongCard {
 
   onRemoveClick(e: MouseEvent): void {
     e.stopPropagation();
-    this.removeClicked.emit(this.song().id);
+
+    const album = this.album();
+    this.removeClicked.emit({ songId: this.song().id, albumId: album?.id });
   }
 }

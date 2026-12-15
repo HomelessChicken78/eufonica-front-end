@@ -21,7 +21,9 @@
         [song]="song"
         [isLiked]="likeService.isSongLiked(song.id)"
         [isOwner]="false"
+        [album]="album"
         (likeToggled)="onLikeToggled($event)"
+        (removeClicked)="onRemoveSongClick($event)"
       ></eufonica-song-card>
     }
 

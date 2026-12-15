@@ -33,7 +33,7 @@ export class SongList {
     return this.auth.affiliatedArtist()?.id === artistOwnerId;
   }
 
-  onRemoveClick(songId: string): void {
+  onRemoveClick(event: { songId: string }): void {
     const dialogRef = this.dialog.open<ConfirmActionModal, ConfirmActionData, boolean>(
       ConfirmActionModal,
       {
@@ -49,10 +49,10 @@ export class SongList {
 
       if (!confirmed) return;
 
-      this.songService.delete(songId).subscribe({
+      this.songService.delete(event.songId).subscribe({
         next: () => {
           this.toast.success(this.translate.instant('catalog.songs.delete.success'));
-          this.songService.removeFromResults(songId);
+          this.songService.removeFromResults(event.songId);
         },
       });
     });

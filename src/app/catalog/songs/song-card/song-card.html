@@ -22,7 +22,7 @@
         (click)="onLikeClick($event)"
       >favorite</mat-icon>
     </span>
-    @if (auth.isAdmin() || isOwner()) {
+    @if (showDeleteButton()) {
       <mat-icon
         class="song-card-remove-button"
         [matTooltip]="'shared.delete' | translate"

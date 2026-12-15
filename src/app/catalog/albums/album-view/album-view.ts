@@ -12,7 +12,7 @@ import { Auth } from '../../../auth/auth';
 import { forkJoin } from 'rxjs';
 import { MatCardModule } from '@angular/material/card';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { DatePipe } from '@angular/common';
 import { BackButton } from '../../../shared/components/back-button/back-button';
 import { SongCard } from '../../songs/song-card/song-card';
@@ -162,5 +162,8 @@ export class AlbumView {
         this.fetchAlbum();
       },
     });
+  }
+
+  onRemoveSongClick(event: { songId: string; albumId?: string }): void {
   }
 }
