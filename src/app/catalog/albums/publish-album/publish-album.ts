@@ -21,10 +21,11 @@ import { SongShort } from '../../songs/models/song-short';
 import { ArtistService } from '../../artists/artist-service';
 import { Auth } from '../../../auth/auth';
 import { Router } from '@angular/router';
-import { debounceTime, distinctUntilChanged, of, startWith, switchMap } from 'rxjs';
+import { debounceTime, distinctUntilChanged, Observable, of, startWith, switchMap } from 'rxjs';
 import { AlbumCreationRequest } from '../models/album-creation-request';
 import { AlbumService } from '../album-service';
 import { MatChip, MatChipRemove, MatChipSet } from '@angular/material/chips';
+import { PageResponse } from '../../../core/models/page-response';
 
 const NAME_PATTERN = /^\S(?:.*\S)?$/;
 
@@ -144,18 +145,7 @@ export class PublishAlbum {
         startWith(''),
         debounceTime(300),
         distinctUntilChanged(),
-        switchMap((term) => {
-          if (!term) return of(null);
-
-          this.isSearchingSongs.set(true);
-
-          const ownArtistId = this.auth.affiliatedArtist()?.id;
-          const selectedArtistIds = new Set([
-            ...(ownArtistId ? [ownArtistId] : []),
-            ...this.selectedFeatArtists().map((a) => a.id),
-          ]);
-          return this.songService.search({ title: term, artistIds: [...selectedArtistIds] });
-        }),
+        switchMap((term) => this.searchSongs(term)),
       )
       .subscribe({
         next: (result) => {
@@ -167,6 +157,33 @@ export class PublishAlbum {
           this.isSearchingSongs.set(false);
         },
       });
+  }
+
+  private searchSongs(term: string): Observable<PageResponse<SongShort> | null> {
+    if (!term) return of(null);
+
+    this.isSearchingSongs.set(true);
+
+    const ownArtistId = this.auth.affiliatedArtist()?.id;
+    const selectedArtistIds = new Set([
+      ...(ownArtistId ? [ownArtistId] : []),
+      ...this.selectedFeatArtists().map((a) => a.id),
+    ]);
+    return this.songService.search({ title: term, artistIds: [...selectedArtistIds] });
+  }
+
+  private refreshSongSearch(): void {
+    const term = this.publishAlbumForm.controls.songSearchControl.value;
+    this.searchSongs(term).subscribe({
+      next: (result) => {
+        if (result) this.songResults.set(result.content);
+        else this.songResults.set([]);
+        this.isSearchingSongs.set(false);
+      },
+      error: () => {
+        this.isSearchingSongs.set(false);
+      },
+    });
   }
 
   onSubmit(): void {
@@ -209,6 +226,7 @@ export class PublishAlbum {
     });
 
     this.removeSongsWithNoSelectedArtist();
+    this.refreshSongSearch();
   }
 
   private removeSongsWithNoSelectedArtist(): void {
