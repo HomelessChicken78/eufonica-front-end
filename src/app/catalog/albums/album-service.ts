@@ -20,6 +20,9 @@ export class AlbumService {
   private readonly albumResults = signal<PageResponse<AlbumShort> | null>(null);
   readonly albumResults$ = this.albumResults.asReadonly();
 
+  private readonly ownAlbumResults = signal<PageResponse<AlbumShort> | null>(null);
+  readonly ownAlbumResults$ = this.ownAlbumResults.asReadonly();
+
   constructor(
     private http: HttpClient,
     private translate: TranslateService,
@@ -66,7 +69,16 @@ export class AlbumService {
         context: new HttpContext().set(SKIP_ERROR_INTERCEPTOR, true),
       })
       .pipe(
-        tap((result) => this.albumResults.set(result)),
+        tap((result) => {
+          const current = this.ownAlbumResults();
+          if (pageNumber === 1 && current) {
+            const fetchedIds = new Set(result.content.map((a) => a.id));
+            const missingLocal = current.content.filter((a) => !fetchedIds.has(a.id));
+            this.ownAlbumResults.set({ ...result, content: [...missingLocal, ...result.content] });
+          } else {
+            this.ownAlbumResults.set(result);
+          }
+        }),
         catchError((err: HttpErrorResponse) => {
           const body: GeneralErrorResponse = err.error;
 
@@ -85,21 +97,31 @@ export class AlbumService {
       );
   }
 
-  addAlbumToResults(album: AlbumShort): void {
-    const current = this.albumResults();
-    if (!current) return;
+  addOwnAlbum(album: AlbumShort): void {
+    const current = this.ownAlbumResults();
 
-    this.albumResults.set({
+    if (!current) {
+      this.ownAlbumResults.set({
+        content: [album],
+        currentPage: 1,
+        totalPages: 1,
+        totalElements: 1,
+        pageSize: 10,
+      });
+      return;
+    }
+
+    this.ownAlbumResults.set({
       ...current,
       content: [album, ...current.content],
     });
   }
 
-  removeAlbumFromResults(albumId: string): void {
-    const current = this.albumResults();
+  removeOwnAlbum(albumId: string): void {
+    const current = this.ownAlbumResults();
     if (!current) return;
 
-    this.albumResults.set({
+    this.ownAlbumResults.set({
       ...current,
       content: current.content.filter((album) => album.id !== albumId),
     });
