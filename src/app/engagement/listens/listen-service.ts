@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
-import { SongListenRequest } from './models/song-listen-request';
-import { SongService } from './song-service';
+import { SongListenRequest } from '../../catalog/songs/models/song-listen-request';
+import { SongService } from '../../catalog/songs/song-service';
 
 @Injectable({
   providedIn: 'root',
