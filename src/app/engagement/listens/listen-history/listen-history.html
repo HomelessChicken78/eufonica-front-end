@@ -6,7 +6,7 @@
   }
 
   @for (listen of listens$(); track $index) {
-    <eufonica-listen-card></eufonica-listen-card>
+    <eufonica-listen-card [listen]="listen"></eufonica-listen-card>
   }
 </div>
 

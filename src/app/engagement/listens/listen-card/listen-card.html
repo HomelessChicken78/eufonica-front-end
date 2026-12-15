@@ -1,1 +1,12 @@
-<p>listen-card works!</p>
+<div class="catalog-card" (click)="onCardClick()">
+  <div class="catalog-card-text">
+    <div class="catalog-card-title">{{ listen().songTitle }}</div>
+    <div class="catalog-card-subtitle">{{ listen().songArtistOwnerName }}</div>
+  </div>
+  <div class="catalog-card-data">
+    <span class="catalog-stat">{{ formatDuration(listen().secPlayed) }}
+      <mat-icon>schedule</mat-icon>
+    </span>
+    <span class="listen-card-timestamp">{{ playedAt | date: 'medium' }}</span>
+  </div>
+</div>
