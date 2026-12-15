@@ -1,3 +1,8 @@
 <div class="catalog-card" (click)="onCardClick()">
-  <div class="catalog-card-title">{{ album().name }}</div>
+  <div class="catalog-card-text">
+    <div class="catalog-card-title">{{ album().name }}</div>
+    @if (artistNames()) {
+      <div class="catalog-card-subtitle">{{ artistNames() }}</div>
+    }
+  </div>
 </div>

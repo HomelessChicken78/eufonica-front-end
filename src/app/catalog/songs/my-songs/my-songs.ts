@@ -128,7 +128,7 @@ export class MySongs {
     this.router.navigate(['/songs/publish']);
   }
 
-  onRemoveClick(songId: string): void {
+  onRemoveClick(event: { songId: string }): void {
     const dialogRef = this.dialog.open<ConfirmActionModal, ConfirmActionData, boolean>(
       ConfirmActionModal,
       {
@@ -144,10 +144,10 @@ export class MySongs {
 
       if (!confirmed) return;
 
-      this.songService.delete(songId).subscribe({
+      this.songService.delete(event.songId).subscribe({
         next: () => {
           this.toast.success(this.translate.instant('catalog.songs.delete.success'));
-          this.ownedSongs.update((current) => current.filter((song) => song.id !== songId));
+          this.ownedSongs.update((current) => current.filter((song) => song.id !== event.songId));
         },
       });
     });

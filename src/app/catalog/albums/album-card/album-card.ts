@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { AlbumShort } from '../models/album-short';
 import { Router } from '@angular/router';
 
@@ -10,6 +10,8 @@ import { Router } from '@angular/router';
 })
 export class AlbumCard {
   album = input.required<AlbumShort>();
+
+  protected readonly artistNames = computed(() => this.album().artistNames.join(', '));
 
   constructor(private router: Router) {}
 
