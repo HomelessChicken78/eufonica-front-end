@@ -33,8 +33,14 @@ export class LikeService {
 
   checkLikedSongs(songIds: string[]): Observable<string[]> {
     return this.http
-      .post<string[]>('/songs/likes/check', songIds)
-      .pipe(tap((likedIds) => this.likedSongIds.set(new Set(likedIds))));
+      .post<string[]>('/songs/likes/check', songIds, {
+        context: new HttpContext().set(SKIP_ERROR_INTERCEPTOR, true),
+      })
+      .pipe(
+        tap((likedIds) => this.likedSongIds.set(new Set(likedIds))),
+        // A song just created may not be in engagement-service's projection
+        catchError(() => EMPTY),
+      );
   }
 
   toggleSongLike(songId: string): Observable<void> {
