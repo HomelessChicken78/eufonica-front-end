@@ -44,8 +44,8 @@ export class AddSongsToAlbumModal implements OnDestroy {
   private readonly isLoading = signal(false);
   protected readonly isLoading$ = this.isLoading.asReadonly();
 
-  private readonly selectedIds = signal<Set<string>>(new Set());
-  protected readonly selectedIds$ = this.selectedIds.asReadonly();
+  private readonly selectedSongs = signal<Map<string, SongShort>>(new Map());
+  protected readonly selectedSongs$ = this.selectedSongs.asReadonly();
 
   private readonly searchInput$ = new Subject<string>();
   readonly searchTermChanged = this.searchInput$.pipe(
@@ -90,16 +90,17 @@ export class AddSongsToAlbumModal implements OnDestroy {
   }
 
   isSelected(songId: string): boolean {
-    return this.selectedIds().has(songId);
+    return this.selectedSongs().has(songId);
   }
 
   onToggle(songId: string): void {
-    this.selectedIds.update((current) => {
-      const updated = new Set(current);
+    this.selectedSongs.update((current) => {
+      const updated = new Map(current);
       if (updated.has(songId)) {
         updated.delete(songId);
       } else {
-        updated.add(songId);
+        const song = this.results().find((s) => s.id === songId);
+        if (song) updated.set(songId, song);
       }
       return updated;
     });
@@ -110,7 +111,7 @@ export class AddSongsToAlbumModal implements OnDestroy {
   }
 
   onConfirm(): void {
-    this.dialogRef.close([...this.selectedIds()]);
+    this.dialogRef.close([...this.selectedSongs().values()]);
   }
 
   ngOnDestroy(): void {

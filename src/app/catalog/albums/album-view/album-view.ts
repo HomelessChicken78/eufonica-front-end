@@ -146,27 +146,35 @@ export class AlbumView {
     const dialogRef = this.dialog.open<
       AddSongsToAlbumModal,
       AddSongsToAlbumModalData,
-      string[] | undefined
+      SongShort[] | undefined
     >(AddSongsToAlbumModal, {
       data: { artistIds: album.artistIds, excludedSongIds: album.songIds },
     });
 
-    dialogRef.afterClosed().subscribe((songIds) => {
+    dialogRef.afterClosed().subscribe((songs) => {
       (document.activeElement as HTMLElement | null)?.blur();
 
-      if (songIds && songIds.length > 0) {
-        this.addSongs(songIds);
+      if (songs && songs.length > 0) {
+        this.addSongs(songs);
       }
     });
   }
 
-  private addSongs(songIds: string[]): void {
+  private addSongs(songsToAdd: SongShort[]): void {
     const id = this.albumId();
     if (!id) return;
 
-    forkJoin(songIds.map((songId) => this.albumService.addSongToAlbum(id, songId))).subscribe({
+    forkJoin(songsToAdd.map((song) => this.albumService.addSongToAlbum(id, song.id))).subscribe({
       next: () => {
-        this.fetchAlbum();
+        const updatedSongs = [...this.songs(), ...songsToAdd];
+        this.songs.set(updatedSongs);
+        this.album.update((current) =>
+          current
+            ? { ...current, songIds: [...current.songIds, ...songsToAdd.map((s) => s.id)] }
+            : current,
+        );
+
+        this.likeService.checkLikedSongs(updatedSongs.map((s) => s.id)).subscribe();
       },
     });
   }
@@ -193,7 +201,12 @@ export class AlbumView {
       this.albumService.removeSongFromAlbum(albumId, event.songId).subscribe({
         next: () => {
           this.toast.success(this.translate.instant('catalog.albums.removeSongs.success'));
-          this.fetchAlbum();
+          this.songs.update((current) => current.filter((song) => song.id !== event.songId));
+          this.album.update((current) =>
+            current
+              ? { ...current, songIds: current.songIds.filter((id) => id !== event.songId) }
+              : current,
+          );
         },
       });
     });

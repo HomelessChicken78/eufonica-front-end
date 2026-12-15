@@ -42,9 +42,9 @@
   <button mat-button (click)="onCancel()">{{ 'shared.cancel' | translate }}</button>
   <button
     mat-raised-button
-    [disabled]="selectedIds$().size === 0"
+    [disabled]="selectedSongs$().size === 0"
     (click)="onConfirm()"
   >
-    {{ 'catalog.albums.addSongs.confirmButton' | translate: { count: selectedIds$().size } }}
+    {{ 'catalog.albums.addSongs.confirmButton' | translate: { count: selectedSongs$().size } }}
   </button>
 </mat-dialog-actions>
