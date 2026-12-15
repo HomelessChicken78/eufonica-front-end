@@ -12,6 +12,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Song } from './models/song';
 import { PublishSongRequest } from './models/publish-song-request';
 import { GeneralErrorResponse } from '../../core/models/general-error-response';
+import { SongDeletionResult } from './models/song-deletion-result';
 
 @Injectable({
   providedIn: 'root',
@@ -167,18 +168,29 @@ export class SongService {
     );
   }
 
-  delete(songId: string): Observable<void> {
-    return this.http.delete<void>(`/songs/${songId}`).pipe(
-      catchError((err: HttpErrorResponse) => {
-        if (err.status === 403)
-          this.toast.error(this.translate.instant('catalog.songs.delete.errorNotOwner'));
-        else if (err.status === 404)
-          this.toast.error(this.translate.instant('catalog.songs.delete.errorNotFound'));
-        else if (err.status < 500)
-          this.toast.error(this.translate.instant('shared.errorMessages.unexpected'));
-        return throwError(() => err);
-      }),
-    );
+  delete(songId: string, confirmCascade = false): Observable<SongDeletionResult> {
+    const params = new HttpParams().set('confirmCascade', confirmCascade);
+
+    return this.http
+      .delete<SongDeletionResult>(`/songs/${songId}`, {
+        params,
+        context: new HttpContext().set(SKIP_ERROR_INTERCEPTOR, true),
+      })
+      .pipe(
+        catchError((err: HttpErrorResponse) => {
+          const body: GeneralErrorResponse | null = err.error;
+
+          if (body?.reason === 'ALBUM_EMPTY_AFTER_SONG_DELETION') return throwError(() => err);
+
+          if (err.status === 403)
+            this.toast.error(this.translate.instant('catalog.songs.delete.errorNotOwner'));
+          else if (err.status === 404)
+            this.toast.error(this.translate.instant('catalog.songs.delete.errorNotFound'));
+          else if (err.status < 500)
+            this.toast.error(this.translate.instant('shared.errorMessages.unexpected'));
+          return throwError(() => err);
+        }),
+      );
   }
 
   toShort(song: Song): SongShort {
