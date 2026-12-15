@@ -4,6 +4,7 @@ import { catchError, Observable, tap, throwError } from 'rxjs';
 import { PageResponse } from '../../core/models/page-response';
 import { toHttpParams } from '../../shared/utils/http-params.util';
 import { AlbumShort } from './models/album-short';
+import { AlbumSummary } from './models/album-summary';
 import { AlbumSearchFilters } from './models/album-search-filters';
 import { SKIP_ERROR_INTERCEPTOR } from '../../shared/http/http-context-tokens';
 import { TranslateService } from '@ngx-translate/core';
@@ -99,8 +100,8 @@ export class AlbumService {
     );
   }
 
-  addSongToAlbum(albumId: string, songId: string): Observable<void> {
-    return this.http.put<void>(`/albums/${albumId}/songs/${songId}`, {}).pipe(
+  addSongToAlbum(albumId: string, songId: string): Observable<AlbumSummary> {
+    return this.http.put<AlbumSummary>(`/albums/${albumId}/songs/${songId}`, {}).pipe(
       catchError((err: HttpErrorResponse) => {
         const body: GeneralErrorResponse = err.error;
 
@@ -137,8 +138,8 @@ export class AlbumService {
     );
   }
 
-  create(request: AlbumCreationRequest): Observable<AlbumShort> {
-    return this.http.post<AlbumShort>(`/albums`, request).pipe(
+  create(request: AlbumCreationRequest): Observable<AlbumSummary> {
+    return this.http.post<AlbumSummary>(`/albums`, request).pipe(
       catchError((err: HttpErrorResponse) => {
         const body: GeneralErrorResponse = err.error;
         let handled = false;
