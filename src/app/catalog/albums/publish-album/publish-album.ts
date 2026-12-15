@@ -202,6 +202,18 @@ export class PublishAlbum {
     this.albumService.create(request).subscribe({
       next: (album) => {
         this.isSubmitting.set(false);
+
+        const ownArtistName = this.auth.affiliatedArtist()?.name;
+        const artistNames = [
+          ...(ownArtistName ? [ownArtistName] : []),
+          ...this.selectedFeatArtists().map((a) => a.name),
+        ];
+        this.albumService.addOwnAlbum({
+          id: album.id,
+          name: album.name,
+          artistNames,
+        });
+
         this.router.navigate(['/albums/me']);
       },
       error: () => {
