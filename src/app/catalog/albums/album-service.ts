@@ -99,6 +99,27 @@ export class AlbumService {
     );
   }
 
+  addSongToAlbum(albumId: string, songId: string): Observable<void> {
+    return this.http.put<void>(`/albums/${albumId}/songs/${songId}`, {}).pipe(
+      catchError((err: HttpErrorResponse) => {
+        const body: GeneralErrorResponse = err.error;
+
+        if (err.status === 403 && body.reason === 'NOT_RESOURCE_OWNER')
+          this.toast.error(this.translate.instant('catalog.albums.addSongs.errorNotOwner'));
+        else if (err.status === 404)
+          this.toast.error(this.translate.instant('shared.errorMessages.resourceNotFound'));
+        else if (err.status === 409 && body.reason === 'ALBUM_MISSING_COMMON_CREDITED_ARTIST')
+          this.toast.error(
+            this.translate.instant('catalog.albums.publish.errorMissingCommonCreditedArtist'),
+          );
+        else if (err.status < 500)
+          this.toast.error(this.translate.instant('shared.errorMessages.unexpected'));
+
+        return throwError(() => err);
+      }),
+    );
+  }
+
   create(request: AlbumCreationRequest): Observable<AlbumShort> {
     return this.http.post<AlbumShort>(`/albums`, request).pipe(
       catchError((err: HttpErrorResponse) => {
