@@ -85,6 +85,26 @@ export class AlbumService {
       );
   }
 
+  addAlbumToResults(album: AlbumShort): void {
+    const current = this.albumResults();
+    if (!current) return;
+
+    this.albumResults.set({
+      ...current,
+      content: [album, ...current.content],
+    });
+  }
+
+  removeAlbumFromResults(albumId: string): void {
+    const current = this.albumResults();
+    if (!current) return;
+
+    this.albumResults.set({
+      ...current,
+      content: current.content.filter((album) => album.id !== albumId),
+    });
+  }
+
   findAlbum(albumId: string): Observable<Album> {
     return this.http.get<Album>(`/albums/${albumId}`).pipe(
       catchError((err: HttpErrorResponse) => {
