@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { SongService } from './songs/song-service';
 import { AlbumService } from './albums/album-service';
 import { ArtistService } from './artists/artist-service';
@@ -8,12 +8,19 @@ import { PlaylistService } from './playlists/playlist-service';
   providedIn: 'root',
 })
 export class CatalogService {
+  private readonly selectedTabIndex = signal(0);
+  readonly selectedTabIndex$ = this.selectedTabIndex.asReadonly();
+
   constructor(
     private songs: SongService,
     private albums: AlbumService,
     private artists: ArtistService,
     private playlists: PlaylistService,
   ) {}
+
+  setSelectedTabIndex(index: number): void {
+    this.selectedTabIndex.set(index);
+  }
 
   runSearches(term: string, tabIndex: number) {
     const pageSize = tabIndex === 0 ? 5 : 50;

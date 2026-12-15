@@ -5,7 +5,7 @@ import { MatIcon } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { Subject, debounceTime, distinctUntilChanged, startWith } from 'rxjs';
+import { Observable, Subject, debounceTime, distinctUntilChanged, startWith } from 'rxjs';
 import { MatTab, MatTabChangeEvent, MatTabGroup } from '@angular/material/tabs';
 import { NgxMatToastService } from 'ngx-mat-toast';
 import { CatalogService } from '../catalog-service';
@@ -41,8 +41,11 @@ import { LikeService } from '../../engagement/likes/like-service';
 })
 export class CatalogHome implements OnDestroy {
   protected selectedTabIndex$ = new Subject<number>();
-  readonly tabChanged = this.selectedTabIndex$.pipe(startWith(0));
-  selectedTabIndex = 0;
+  readonly tabChanged: Observable<number>;
+
+  get selectedTabIndex(): number {
+    return this.catalogService.selectedTabIndex$();
+  }
 
   private readonly searchInput$ = new Subject<string>();
   readonly searchTermChanged = this.searchInput$.pipe(
@@ -58,6 +61,8 @@ export class CatalogHome implements OnDestroy {
     private translate: TranslateService,
     private toast: NgxMatToastService,
   ) {
+    this.tabChanged = this.selectedTabIndex$.pipe(startWith(this.catalogService.selectedTabIndex$()));
+
     combineLatest({ term: this.searchTermChanged, tab: this.tabChanged }).subscribe(
       ({ term, tab }) => {
         const searches = this.catalogService.runSearches(term, tab);
@@ -97,7 +102,7 @@ export class CatalogHome implements OnDestroy {
   }
 
   onTabChange(e: MatTabChangeEvent) {
-    this.selectedTabIndex = e.index;
+    this.catalogService.setSelectedTabIndex(e.index);
     this.selectedTabIndex$.next(e.index);
   }
 
