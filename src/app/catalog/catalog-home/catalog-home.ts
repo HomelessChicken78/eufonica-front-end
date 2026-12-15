@@ -4,10 +4,9 @@ import { MatInput } from '@angular/material/input';
 import { MatIcon } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Observable, Subject, debounceTime, distinctUntilChanged, startWith } from 'rxjs';
 import { MatTab, MatTabChangeEvent, MatTabGroup } from '@angular/material/tabs';
-import { NgxMatToastService } from 'ngx-mat-toast';
 import { CatalogService } from '../catalog-service';
 import { combineLatest } from 'rxjs';
 import { SongList } from '../songs/song-list/song-list';
@@ -58,8 +57,6 @@ export class CatalogHome implements OnDestroy {
   constructor(
     private catalogService: CatalogService,
     public likeService: LikeService,
-    private translate: TranslateService,
-    private toast: NgxMatToastService,
   ) {
     this.tabChanged = this.selectedTabIndex$.pipe(startWith(this.catalogService.selectedTabIndex$()));
 
